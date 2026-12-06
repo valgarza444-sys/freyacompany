@@ -112,6 +112,7 @@ const cfg = JSON.stringify({
               <li>Scan the code or send to <b id="d-zelle"></b>.</li>
               <li>Send exactly <b id="d-amt"></b>.</li>
               <li>Put <b id="d-ref2"></b> in the memo.</li>
+              <li>Pay within 48 hours, by <b id="d-due2"></b>. Unpaid reservations are released after that.</li>
             </ol>
           </div>
         </div>
@@ -243,7 +244,7 @@ const cfg = JSON.stringify({
     function done(o) {
       const due = new Date(o.due).toLocaleString('en-US', { timeZone: 'America/Chicago', weekday: 'long', month: 'long', day: 'numeric', hour: 'numeric', minute: '2-digit' }) + ' Central Time';
       $('d-name').textContent = v('rh-name').split(/\s+/)[0];
-      $('d-ref').textContent = o.ref; $('d-ref2').textContent = o.ref; $('d-due').textContent = due; $('d-amt').textContent = usd(o.total);
+      $('d-ref').textContent = o.ref; $('d-ref2').textContent = o.ref; $('d-due').textContent = due; $('d-due2').textContent = due; $('d-amt').textContent = usd(o.total);
       const tb = $('d-sum'); tb.textContent = '';
       const rows = [[`Signature HOME installation × ${o.homes}`, usd(o.homes * C.home)]];
       if (o.stacks) rows.push([`Branded balloon stack × ${o.stacks}`, usd(o.stacks * C.stack)]);

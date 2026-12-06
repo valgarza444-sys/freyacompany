@@ -108,14 +108,14 @@ function emailCustomer_(r) {
     '<li>Send to <b>' + esc_(CFG.zelleName) + '</b> (' + esc_(CFG.zelleContact) + '), or scan the code.</li>' +
     '<li>Send exactly <b>' + money_(r.total) + '</b>.</li>' +
     '<li>Put <b>' + esc_(r.ref) + '</b> in the Zelle memo.</li>' +
-    '<li>Pay by <b>' + when_(r.due) + '</b>. Unpaid reservations are released after that.</li></ol>' +
+    '<li>Pay within 48 hours, by <b>' + when_(r.due) + '</b>. Unpaid reservations are released after that.</li></ol>' +
     '<p style="' + p + '">Once we\'ve verified your payment, we\'ll email you to confirm your reservation. No dates, addresses or colors are needed until you schedule.</p>' +
     '<p style="' + p + '"><b>Expiration Date: ' + CFG.expiration + '.</b> Prepaid installations can be scheduled for closings throughout 2027 and must be installed by that date.</p>' +
     '<p style="' + p + ';font-size:13px;color:#6a635a">Promotional terms: <a href="' + CFG.pageUrl + '#terms" style="color:#b89a5e">' + CFG.pageUrl + '#terms</a><br>Questions? Just reply to this email.</p>' +
     '</div></div>';
   const text = 'Your HOME reservation ' + r.ref + '\n\nPAYMENT HAS NOT BEEN VERIFIED YET. Your reservation is confirmed only after we receive and verify your Zelle payment.\n\n' +
     lines_(r).map(l => l[0] + ': ' + money_(l[1])).join('\n') + '\nTotal due: ' + money_(r.total) +
-    '\n\nZelle to ' + CFG.zelleName + ' (' + CFG.zelleContact + '). Memo: ' + r.ref + '. Pay by ' + when_(r.due) + '.' +
+    '\n\nZelle to ' + CFG.zelleName + ' (' + CFG.zelleContact + '). Memo: ' + r.ref + '. Pay within 48 hours, by ' + when_(r.due) + '. Unpaid reservations are released after that.' +
     '\n\nExpiration Date: ' + CFG.expiration + '.\nTerms: ' + CFG.pageUrl + '#terms';
   MailApp.sendEmail({ to: r.email, replyTo: CFG.notify, name: 'Freya & Company', subject: 'Your HOME reservation ' + r.ref + ' — payment not yet verified', htmlBody: html, body: text });
 }
