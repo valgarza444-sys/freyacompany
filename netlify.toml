@@ -4,6 +4,17 @@
   command = "npm run build"
   publish = "dist"
 
+[functions]
+  directory = "netlify/functions"
+  node_bundler = "esbuild"
+
+# Reservation endpoint for /reserve-home (2027 HOME promotion)
+[[redirects]]
+  from = "/api/reserve"
+  to = "/.netlify/functions/reserve"
+  status = 200
+  force = true
+
 [build.environment]
   NODE_VERSION = "20"
 
