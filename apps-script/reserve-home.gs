@@ -94,7 +94,7 @@ const lines_ = r => [['Signature HOME installation × ' + r.homes, r.homes * CFG
 function emailCustomer_(r) {
   const first = esc_(r.name.split(/\s+/)[0]);
   const rows = lines_(r).map(l => '<tr><td style="padding:6px 0">' + l[0] + '</td><td align="right">' + money_(l[1]) + '</td></tr>').join('') +
-    '<tr><td style="padding:10px 0;border-top:2px solid #1c1a17"><b>Total due</b></td><td align="right" style="border-top:2px solid #1c1a17"><b>' + money_(r.total) + '</b></td></tr>';
+    '<tr><td style="padding:10px 0;border-top:2px solid #1c1a17"><b>Total due</b> (includes applicable sales tax)</td><td align="right" style="border-top:2px solid #1c1a17"><b>' + money_(r.total) + '</b></td></tr>';
   const p = 'font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.5';
   const html =
     '<div style="background:#f7f1e8;padding:24px 12px;font-family:Georgia,serif;color:#1c1a17">' +
@@ -120,7 +120,7 @@ function emailCustomer_(r) {
     '<p style="' + p + ';font-size:13px;color:#6a635a">Promotional terms: <a href="' + r.pageUrl + '#terms" style="color:#b89a5e">' + r.pageUrl + '#terms</a><br>Questions? Just reply to this email.</p>' +
     '</div></div>';
   const text = 'Your HOME reservation ' + r.ref + '\n\nPAYMENT HAS NOT BEEN VERIFIED YET. Your reservation is confirmed only after we receive and verify your Zelle payment.\n\n' +
-    lines_(r).map(l => l[0] + ': ' + money_(l[1])).join('\n') + '\nTotal due: ' + money_(r.total) +
+    lines_(r).map(l => l[0] + ': ' + money_(l[1])).join('\n') + '\nTotal due (includes applicable sales tax): ' + money_(r.total) +
     '\n\nOpen Zelle in your mobile banking app and scan the QR code, or enter the recipient\'s phone number manually: ' + r.zelle.name + ' (' + r.zelle.contact + '). Memo: ' + r.ref + '. Pay within 48 hours, by ' + when_(r.due) + '. Unpaid reservations are released after that.' +
     '\n\nExpiration Date: ' + CFG.expiration + '.\nTerms: ' + r.pageUrl + '#terms';
   MailApp.sendEmail({ to: r.email, replyTo: CFG.notify, name: 'Freya & Company', subject: (r.test ? '[TEST] ' : '') + 'Your HOME reservation ' + r.ref + ' — payment not yet verified', htmlBody: html, body: text });

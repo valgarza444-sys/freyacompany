@@ -87,7 +87,7 @@ const cfg = JSON.stringify({
             <div class="rh-step"><button type="button" data-q="stacks" data-d="-1" aria-label="One fewer balloon stack">−</button><output id="rh-stacks" aria-live="polite">0</output><button type="button" data-q="stacks" data-d="1" aria-label="One more balloon stack">+</button></div>
           </div>
           <div class="rh-total"><span>Total due</span><b id="rh-total">${PROMO.priceHome}</b></div>
-          <p class="rh-lines" id="rh-lines">1 HOME installation × ${PROMO.priceHome}</p>
+          <p class="rh-lines" id="rh-lines">1 HOME installation × ${PROMO.priceHome} · Prices include applicable sales tax.</p>
           <p class="rh-exp"><b>Expiration Date: {PROMO.expirationText}.</b> Prepaid installations are intended for use through this date, subject to applicable prepaid service and expiration laws.</p>
 
           <label class="rh-agree"><input type="checkbox" id="rh-agree" /><span>I've read and agree to the <a href="#terms">promotional terms</a>, including that my reservation is confirmed only after payment is received and verified.</span></label>
@@ -129,7 +129,7 @@ const cfg = JSON.stringify({
         <div class="rh-tbody">
           <h4>1. The offer</h4>
           <ul>
-            <li>Signature HOME installation: ${PROMO.priceHome} each. Personalized branded balloon stack (optional): ${PROMO.priceStack} each.</li>
+            <li>Signature HOME installation: ${PROMO.priceHome} each. Personalized branded balloon stack (optional): ${PROMO.priceStack} each. Prices include applicable sales tax.</li>
             <li>Each reservation may include up to {PROMO.maxHomes} HOME installations, and up to one branded balloon stack per HOME installation.</li>
             <li>Reservations must be submitted by {PROMO.deadlineText}. Closing dates, addresses and balloon colors are not needed to reserve.</li>
             <li><b>Expiration Date: {PROMO.expirationText}.</b> Prepaid installations are intended for use through this date, subject to applicable prepaid service and expiration laws.</li>
@@ -195,7 +195,7 @@ const cfg = JSON.stringify({
       q.stacks = Math.max(0, Math.min(q.homes, q.stacks));
       const t = q.homes * C.home + q.stacks * C.stack;
       $('rh-homes').textContent = q.homes; $('rh-stacks').textContent = q.stacks; $('rh-total').textContent = usd(t);
-      $('rh-lines').textContent = `${q.homes} HOME installation${q.homes > 1 ? 's' : ''} × ${usd(C.home)}` + (q.stacks ? ` · ${q.stacks} branded stack${q.stacks > 1 ? 's' : ''} × ${usd(C.stack)}` : '');
+      $('rh-lines').textContent = `${q.homes} HOME installation${q.homes > 1 ? 's' : ''} × ${usd(C.home)}` + (q.stacks ? ` · ${q.stacks} branded stack${q.stacks > 1 ? 's' : ''} × ${usd(C.stack)}` : '') + ' · Prices include applicable sales tax.';
       const b = (k, d) => document.querySelector(`[data-q="${k}"][data-d="${d}"]`);
       b('homes', -1).disabled = q.homes <= 1; b('homes', 1).disabled = q.homes >= C.maxHomes;
       b('stacks', -1).disabled = q.stacks <= 0; b('stacks', 1).disabled = q.stacks >= q.homes;
@@ -247,7 +247,7 @@ const cfg = JSON.stringify({
       const tb = $('d-sum'); tb.textContent = '';
       const rows = [[`Signature HOME installation × ${o.homes}`, usd(o.homes * C.home)]];
       if (o.stacks) rows.push([`Branded balloon stack × ${o.stacks}`, usd(o.stacks * C.stack)]);
-      rows.push(['Total due', usd(o.total)]);
+      rows.push(['Total due (includes applicable sales tax)', usd(o.total)]);
       rows.forEach(([a, b], i) => { const tr = tb.insertRow(); if (i === rows.length - 1) tr.className = 't'; tr.insertCell().textContent = a; tr.insertCell().textContent = b; });
       const z = o.zelle || {};
       $('d-zelle').textContent = [z.name, z.contact && `(${z.contact})`].filter(Boolean).join(' ');
