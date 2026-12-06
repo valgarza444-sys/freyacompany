@@ -116,13 +116,13 @@ function emailCustomer_(r) {
     '<li>Put <b>' + esc_(r.ref) + '</b> in the Zelle memo.</li>' +
     '<li>Pay within 48 hours, by <b>' + when_(r.due) + '</b>. Unpaid reservations are released after that.</li></ol>' +
     '<p style="' + p + '">Once we\'ve verified your payment, we\'ll email you to confirm your reservation. No dates, addresses or colors are needed until you schedule.</p>' +
-    '<p style="' + p + '"><b>Expiration Date: ' + CFG.expiration + '.</b> Prepaid installations can be scheduled for closings throughout 2027 and are intended for use through that date, subject to applicable prepaid service and expiration laws.</p>' +
+    '<p style="' + p + '"><b>Expiration Date: ' + CFG.expiration + '.</b> Prepaid installations can be scheduled for closings throughout 2027. The $150 promotional installation rate is valid through that date. Any unused prepaid amounts after that date convert to a credit toward Freya &amp; Company services at then-current pricing, subject to applicable law.</p>' +
     '<p style="' + p + ';font-size:13px;color:#6a635a">Promotional terms: <a href="' + r.pageUrl + '#terms" style="color:#b89a5e">' + r.pageUrl + '#terms</a><br>Questions? Just reply to this email.</p>' +
     '</div></div>';
   const text = 'Your HOME reservation ' + r.ref + '\n\nPAYMENT HAS NOT BEEN VERIFIED YET. Your reservation is confirmed only after we receive and verify your Zelle payment.\n\n' +
     lines_(r).map(l => l[0] + ': ' + money_(l[1])).join('\n') + '\nTotal due (includes applicable sales tax): ' + money_(r.total) +
     '\n\nOpen Zelle in your mobile banking app and scan the QR code, or enter the recipient\'s phone number manually: ' + r.zelle.name + ' (' + r.zelle.contact + '). Memo: ' + r.ref + '. Pay within 48 hours, by ' + when_(r.due) + '. Unpaid reservations are released after that.' +
-    '\n\nExpiration Date: ' + CFG.expiration + '.\nTerms: ' + r.pageUrl + '#terms';
+    '\n\nExpiration Date: ' + CFG.expiration + '. The $150 promotional installation rate is valid through that date. Any unused prepaid amounts after that date convert to a credit toward Freya & Company services at then-current pricing, subject to applicable law.\nTerms: ' + r.pageUrl + '#terms';
   MailApp.sendEmail({ to: r.email, replyTo: CFG.notify, name: 'Freya & Company', subject: (r.test ? '[TEST] ' : '') + 'Your HOME reservation ' + r.ref + ' — payment not yet verified', htmlBody: html, body: text });
 }
 
