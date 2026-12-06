@@ -107,7 +107,7 @@ function emailCustomer_(r) {
     '<p style="font-size:26px;font-weight:600;letter-spacing:.06em;margin:0 0 14px">' + esc_(r.ref) + '</p>' +
     '<table width="100%" style="' + p + ';border-collapse:collapse">' + rows + '</table>' +
     '<h2 style="font-weight:600;font-size:22px;margin:24px 0 6px">How to pay by Zelle</h2>' +
-    '<img src="' + r.zelle.qrUrl + '" alt="Freya & Company Zelle QR code" width="160" height="160" style="display:block;margin:8px 0">' +
+    '<img src="' + r.zelle.qrUrl + '" alt="Freya & Company Zelle QR code" width="160" style="display:block;margin:8px 0;height:auto;max-width:160px">' +
     '<ol style="' + p + ';padding-left:20px">' +
     '<li>Send to <b>' + esc_(r.zelle.name) + '</b> (' + esc_(r.zelle.contact) + '), or scan the code.</li>' +
     '<li>Send exactly <b>' + money_(r.total) + '</b>.</li>' +
