@@ -1,6 +1,7 @@
 /**
  * Freya & Company — 2027 HOME promotion reservations
- * Paste into the "Outreach and Connections" workbook: Extensions › Apps Script.
+ * Lives in its own Google Apps Script project (script.google.com), separate from the
+ * Outreach and Connections workbook. It only sends emails; it does not read or change any sheet.
  *
  * Called only by the website's reservation function (it must present the shared secret).
  * For each reservation it:
@@ -8,7 +9,8 @@
  *   2. ignores a repeat of the same submission (double tap or retry) and returns the original reference
  *   3. emails Valerie (with the details to enter in Freya HQ) and emails the customer their
  *      reservation summary, booking reference, Zelle instructions and payment deadline
- *   4. ONLY IF CFG.addRows is true (the planned future step): adds one Client Inquiries row per
+ *   4. ONLY IF CFG.addRows is true (a planned future step; it requires moving this script into the
+ *      Outreach and Connections workbook first): adds one Client Inquiries row per
  *      HOME installation with the next FC-#### Event ID, status Retainer Pending. It never writes a
  *      column whose header holds a formula, never touches Payments, and leaves dates blank.
  *
