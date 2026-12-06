@@ -109,9 +109,9 @@ function emailCustomer_(r) {
     '<p style="font-size:26px;font-weight:600;letter-spacing:.06em;margin:0 0 14px">' + esc_(r.ref) + '</p>' +
     '<table width="100%" style="' + p + ';border-collapse:collapse">' + rows + '</table>' +
     '<h2 style="font-weight:600;font-size:22px;margin:24px 0 6px">How to pay by Zelle</h2>' +
-    '<img src="' + r.zelle.qrUrl + '" alt="Freya & Company Zelle QR code" width="160" style="display:block;margin:8px 0;height:auto;max-width:160px">' +
+    '<img src="' + r.zelle.qrUrl + '" alt="Freya & Company Zelle QR code" width="200" height="200" style="display:block;width:200px;height:200px;max-width:200px;margin:8px 0;border:0;outline:none;image-rendering:pixelated;-ms-interpolation-mode:nearest-neighbor">' +
     '<ol style="' + p + ';padding-left:20px">' +
-    '<li>Send to <b>' + esc_(r.zelle.name) + '</b> (' + esc_(r.zelle.contact) + '), or scan the code.</li>' +
+    '<li>Open Zelle in your mobile banking app and scan this QR code, or enter the recipient\'s phone number manually: <b>' + esc_(r.zelle.name) + '</b> (' + esc_(r.zelle.contact) + ').</li>' +
     '<li>Send exactly <b>' + money_(r.total) + '</b>.</li>' +
     '<li>Put <b>' + esc_(r.ref) + '</b> in the Zelle memo.</li>' +
     '<li>Pay within 48 hours, by <b>' + when_(r.due) + '</b>. Unpaid reservations are released after that.</li></ol>' +
@@ -121,7 +121,7 @@ function emailCustomer_(r) {
     '</div></div>';
   const text = 'Your HOME reservation ' + r.ref + '\n\nPAYMENT HAS NOT BEEN VERIFIED YET. Your reservation is confirmed only after we receive and verify your Zelle payment.\n\n' +
     lines_(r).map(l => l[0] + ': ' + money_(l[1])).join('\n') + '\nTotal due: ' + money_(r.total) +
-    '\n\nZelle to ' + r.zelle.name + ' (' + r.zelle.contact + '). Memo: ' + r.ref + '. Pay within 48 hours, by ' + when_(r.due) + '. Unpaid reservations are released after that.' +
+    '\n\nOpen Zelle in your mobile banking app and scan the QR code, or enter the recipient\'s phone number manually: ' + r.zelle.name + ' (' + r.zelle.contact + '). Memo: ' + r.ref + '. Pay within 48 hours, by ' + when_(r.due) + '. Unpaid reservations are released after that.' +
     '\n\nExpiration Date: ' + CFG.expiration + '.\nTerms: ' + r.pageUrl + '#terms';
   MailApp.sendEmail({ to: r.email, replyTo: CFG.notify, name: 'Freya & Company', subject: (r.test ? '[TEST] ' : '') + 'Your HOME reservation ' + r.ref + ' — payment not yet verified', htmlBody: html, body: text });
 }

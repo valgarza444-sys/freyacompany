@@ -71,7 +71,7 @@ export const handler = async (event) => {
     homes: r.homes, stacks: r.stacks, total: r.total, submittedAt: new Date(now).toISOString(), due: due.toISOString(),
     termsVersion: PROMO.termsVersion,
     // One source for payment details: the email script uses exactly what the page shows.
-    zelle: { name: PROMO.zelle.name, contact: PROMO.zelle.contact, qrUrl: site + PROMO.zelle.qr },
+    zelle: { name: PROMO.zelle.name, contact: PROMO.zelle.contact, qrUrl: site + PROMO.zelle.qrEmail },
     test: !LIVE_HOSTS.has(host),
     siteUrl: site,
   };

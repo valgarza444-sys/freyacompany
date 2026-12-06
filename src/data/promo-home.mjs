@@ -15,7 +15,8 @@ export const PROMO = {
   zelle: {
     name: 'Valerie Johnson',                    // exactly as Zelle shows it to customers
     contact: '281-625-2927',
-    qr: '/images/promo/zelle-qr.png',           // TODO: add Valerie's QR image from her banking app
+    qr: '/images/promo/zelle-qr.png',           // shown on the confirmation page
+    qrEmail: '/images/promo/zelle-qr-email.png', // square, high-resolution copy of the same Zelle link, for the email
   },
 };
 
