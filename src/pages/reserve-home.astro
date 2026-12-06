@@ -88,7 +88,7 @@ const cfg = JSON.stringify({
           </div>
           <div class="rh-total"><span>Total due</span><b id="rh-total">${PROMO.priceHome}</b></div>
           <p class="rh-lines" id="rh-lines">1 HOME installation × ${PROMO.priceHome}</p>
-          <p class="rh-exp"><b>Expiration Date: {PROMO.expirationText}.</b> Prepaid installations must be installed by this date.</p>
+          <p class="rh-exp"><b>Expiration Date: {PROMO.expirationText}.</b> Prepaid installations are intended for use through this date, subject to applicable prepaid service and expiration laws.</p>
 
           <label class="rh-agree"><input type="checkbox" id="rh-agree" /><span>I've read and agree to the <a href="#terms">promotional terms</a>, including that my reservation is confirmed only after payment is received and verified.</span></label>
           <div id="rh-err" class="rh-err" role="alert" hidden></div>
@@ -127,13 +127,12 @@ const cfg = JSON.stringify({
       <details id="rh-tdet">
         <summary>Promotional terms</summary>
         <div class="rh-tbody">
-          <!-- TERMS: replaced with the approved wording from the terms doc before launch -->
           <h4>1. The offer</h4>
           <ul>
             <li>Signature HOME installation: ${PROMO.priceHome} each. Personalized branded balloon stack (optional): ${PROMO.priceStack} each.</li>
             <li>Each reservation may include up to {PROMO.maxHomes} HOME installations, and up to one branded balloon stack per HOME installation.</li>
             <li>Reservations must be submitted by {PROMO.deadlineText}. Closing dates, addresses and balloon colors are not needed to reserve.</li>
-            <li><b>Expiration Date: {PROMO.expirationText}.</b> Prepaid installations must be installed by this date.</li>
+            <li><b>Expiration Date: {PROMO.expirationText}.</b> Prepaid installations are intended for use through this date, subject to applicable prepaid service and expiration laws.</li>
           </ul>
           <h4>2. What's included and what costs extra</h4>
           <ul>
@@ -149,20 +148,20 @@ const cfg = JSON.stringify({
           <h4>4. Using your prepaid installations in 2027</h4>
           <ul>
             <li>Each prepaid installation covers one property on one installation date between January 1 and December 31, 2027.</li>
-            <li>To schedule, send us the address, date and preferred colors at least [5] days ahead. Dates are first come, first served.</li>
-            <li>You may reschedule a scheduled installation at no charge, subject to availability.</li>
+            <li>To schedule, send us the address, date and preferred colors at least 7 days ahead. Shorter notice may be accommodated at Freya &amp; Company's discretion.</li>
+            <li>All installation dates are subject to availability. Rescheduling is permitted, subject to availability.</li>
             <li>You're responsible for permission to place the installation at the property and for access details.</li>
-            <li>[Removal wording]</li>
-            <li>Any prepaid installation not installed by {PROMO.expirationText} expires and has no cash value.</li>
+            <li>Standard HOME installations remain with the recipient. Removal is not included.</li>
+            <li><b>Expiration Date: {PROMO.expirationText}.</b> Prepaid installations are intended for use through this date, subject to applicable prepaid service and expiration laws. We'll send a reminder on November 1, 2027 if you have installations left.</li>
           </ul>
           <h4>5. Personalized branded balloon stacks</h4>
           <ul><li>A stack is paired with one HOME installation, at the same property on the same day. We'll collect your logo or wording when you schedule and confirm the design with you first. You're responsible for having the right to use any branding you send.</li></ul>
           <h4>6. Cancellations, refunds and transfers</h4>
           <ul>
             <li>Before payment, you can cancel an unpaid reservation at any time. Nothing is owed.</li>
-            <li>Within [7] days of payment, you can cancel for a full refund of any installations not yet scheduled.</li>
-            <li>After that, prepaid installations are non-refundable, but you can reschedule them or transfer them to another agent in the same brokerage or team named on your reservation.</li>
-            <li>If we can't complete a scheduled installation, we'll offer another date, or refund that installation in full if no date works for you. Refunds are sent by Zelle within [7] days of the request.</li>
+            <li>After payment: all sales are final and non-refundable once payment is verified, except where required by law or if Freya &amp; Company can't provide the service.</li>
+            <li>Transfers to another agent on the same real estate team may be approved at Freya &amp; Company's discretion.</li>
+            <li>If we can't complete a scheduled installation, we'll offer another date, or refund that installation in full if no date works for you. Applicable refunds are processed within 7 business days.</li>
             <li>There are no fees that reduce the value of a prepaid installation. This offer can't be combined with other offers.</li>
           </ul>
           <h4>7. Installation day, weather and safety</h4>

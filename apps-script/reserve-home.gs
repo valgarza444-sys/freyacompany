@@ -116,7 +116,7 @@ function emailCustomer_(r) {
     '<li>Put <b>' + esc_(r.ref) + '</b> in the Zelle memo.</li>' +
     '<li>Pay within 48 hours, by <b>' + when_(r.due) + '</b>. Unpaid reservations are released after that.</li></ol>' +
     '<p style="' + p + '">Once we\'ve verified your payment, we\'ll email you to confirm your reservation. No dates, addresses or colors are needed until you schedule.</p>' +
-    '<p style="' + p + '"><b>Expiration Date: ' + CFG.expiration + '.</b> Prepaid installations can be scheduled for closings throughout 2027 and must be installed by that date.</p>' +
+    '<p style="' + p + '"><b>Expiration Date: ' + CFG.expiration + '.</b> Prepaid installations can be scheduled for closings throughout 2027 and are intended for use through that date, subject to applicable prepaid service and expiration laws.</p>' +
     '<p style="' + p + ';font-size:13px;color:#6a635a">Promotional terms: <a href="' + r.pageUrl + '#terms" style="color:#b89a5e">' + r.pageUrl + '#terms</a><br>Questions? Just reply to this email.</p>' +
     '</div></div>';
   const text = 'Your HOME reservation ' + r.ref + '\n\nPAYMENT HAS NOT BEEN VERIFIED YET. Your reservation is confirmed only after we receive and verify your Zelle payment.\n\n' +
