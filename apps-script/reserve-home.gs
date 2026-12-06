@@ -19,10 +19,8 @@ const CFG = {
   addRows: false,                                   // future improvement: set to true to add rows automatically
   tab: 'Client Inquiries',
   notify: 'freyaco.htx@gmail.com',
-  zelleName: '[ZELLE NAME]',                        // exactly as Zelle shows it to customers
-  zelleContact: '[ZELLE EMAIL OR PHONE]',
-  zelleQrUrl: 'https://freyacompany.xyz/images/promo/zelle-qr.png',
-  pageUrl: 'https://freyacompany.xyz/reserve-home/',
+  // Zelle name, phone and QR code come from the website (src/data/promo-home.mjs) with each
+  // reservation, so the page and the email can never show different payment details.
   price: { home: 150, stack: 50 },
   maxHomes: 3,
   deadline: new Date('2027-01-01T05:59:59Z'),       // Dec 31, 2026 11:59:59 PM Central
@@ -48,7 +46,7 @@ function doPost(e) {
     if (seen) return out_(Object.assign({ ok: true, repeat: true }, JSON.parse(seen)));
 
     let ids = [];
-    if (CFG.addRows) ids = addRows_(r);
+    if (CFG.addRows && !r.test) ids = addRows_(r);   // test reservations never touch the sheet
     let emailed = false;
     try { emailCustomer_(r); emailed = true; } catch (x) { console.error(x); notifyProblem_('Customer email failed: ' + x, r); }
     try { emailValerie_(r, ids, emailed); } catch (x) { console.error(x); }
@@ -65,8 +63,13 @@ function check_(d) {
   const r = {
     ref: s(d.ref).toUpperCase(), token: s(d.token, 64), name: s(d.name), brokerage: s(d.brokerage),
     email: s(d.email).toLowerCase(), phone: s(d.phone, 40), homes: Number(d.homes), stacks: Number(d.stacks),
-    at: new Date(d.submittedAt)
+    at: new Date(d.submittedAt), test: d.test === true,
+    zelle: { name: s((d.zelle || {}).name), contact: s((d.zelle || {}).contact), qrUrl: s((d.zelle || {}).qrUrl, 300) },
+    site: s(d.siteUrl, 200) || 'https://freyacompany.xyz'
   };
+  if (!r.zelle.name || !r.zelle.contact || !/^https:\/\//.test(r.zelle.qrUrl)) return { error: 'Missing Zelle payment details' };
+  if (!/^https:\/\/[a-z0-9.-]+(:\d+)?$/i.test(r.site)) return { error: 'Bad site address' };
+  r.pageUrl = r.site + '/reserve-home/';
   if (!/^HOME-[A-Z0-9]{6}$/.test(r.ref) || !r.token) return { error: 'Missing booking reference' };
   if (!r.name || !r.brokerage) return { error: 'Missing name or brokerage' };
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(r.email)) return { error: 'Invalid email' };
@@ -95,6 +98,7 @@ function emailCustomer_(r) {
     '<div style="background:#f7f1e8;padding:24px 12px;font-family:Georgia,serif;color:#1c1a17">' +
     '<div style="max-width:560px;margin:0 auto;background:#fff9f0;border:1px solid #e3d5bb;padding:28px">' +
     '<p style="font-size:13px;letter-spacing:.18em;margin:0 0 18px;color:#b89a5e">FREYA &amp; COMPANY</p>' +
+    (r.test ? '<p style="font-family:Arial,sans-serif;font-size:14px;background:#1c1a17;color:#fff9f0;padding:10px 14px;margin:0 0 16px">TEST RESERVATION from a preview link. Nothing is booked and no payment is expected.</p>' : '') +
     '<h1 style="font-weight:600;font-size:28px;margin:0 0 10px">Your HOME reservation</h1>' +
     '<p style="' + p + '">Thank you, ' + first + '. We\'ve received your reservation for the 2027 HOME promotion.</p>' +
     '<p style="' + p + ';background:#f3e6cf;padding:12px 14px;margin:18px 0"><b>Payment has not been verified yet.</b> ' +
@@ -103,21 +107,21 @@ function emailCustomer_(r) {
     '<p style="font-size:26px;font-weight:600;letter-spacing:.06em;margin:0 0 14px">' + esc_(r.ref) + '</p>' +
     '<table width="100%" style="' + p + ';border-collapse:collapse">' + rows + '</table>' +
     '<h2 style="font-weight:600;font-size:22px;margin:24px 0 6px">How to pay by Zelle</h2>' +
-    '<img src="' + CFG.zelleQrUrl + '" alt="Freya & Company Zelle QR code" width="160" height="160" style="display:block;margin:8px 0">' +
+    '<img src="' + r.zelle.qrUrl + '" alt="Freya & Company Zelle QR code" width="160" height="160" style="display:block;margin:8px 0">' +
     '<ol style="' + p + ';padding-left:20px">' +
-    '<li>Send to <b>' + esc_(CFG.zelleName) + '</b> (' + esc_(CFG.zelleContact) + '), or scan the code.</li>' +
+    '<li>Send to <b>' + esc_(r.zelle.name) + '</b> (' + esc_(r.zelle.contact) + '), or scan the code.</li>' +
     '<li>Send exactly <b>' + money_(r.total) + '</b>.</li>' +
     '<li>Put <b>' + esc_(r.ref) + '</b> in the Zelle memo.</li>' +
     '<li>Pay within 48 hours, by <b>' + when_(r.due) + '</b>. Unpaid reservations are released after that.</li></ol>' +
     '<p style="' + p + '">Once we\'ve verified your payment, we\'ll email you to confirm your reservation. No dates, addresses or colors are needed until you schedule.</p>' +
     '<p style="' + p + '"><b>Expiration Date: ' + CFG.expiration + '.</b> Prepaid installations can be scheduled for closings throughout 2027 and must be installed by that date.</p>' +
-    '<p style="' + p + ';font-size:13px;color:#6a635a">Promotional terms: <a href="' + CFG.pageUrl + '#terms" style="color:#b89a5e">' + CFG.pageUrl + '#terms</a><br>Questions? Just reply to this email.</p>' +
+    '<p style="' + p + ';font-size:13px;color:#6a635a">Promotional terms: <a href="' + r.pageUrl + '#terms" style="color:#b89a5e">' + r.pageUrl + '#terms</a><br>Questions? Just reply to this email.</p>' +
     '</div></div>';
   const text = 'Your HOME reservation ' + r.ref + '\n\nPAYMENT HAS NOT BEEN VERIFIED YET. Your reservation is confirmed only after we receive and verify your Zelle payment.\n\n' +
     lines_(r).map(l => l[0] + ': ' + money_(l[1])).join('\n') + '\nTotal due: ' + money_(r.total) +
-    '\n\nZelle to ' + CFG.zelleName + ' (' + CFG.zelleContact + '). Memo: ' + r.ref + '. Pay within 48 hours, by ' + when_(r.due) + '. Unpaid reservations are released after that.' +
-    '\n\nExpiration Date: ' + CFG.expiration + '.\nTerms: ' + CFG.pageUrl + '#terms';
-  MailApp.sendEmail({ to: r.email, replyTo: CFG.notify, name: 'Freya & Company', subject: 'Your HOME reservation ' + r.ref + ' — payment not yet verified', htmlBody: html, body: text });
+    '\n\nZelle to ' + r.zelle.name + ' (' + r.zelle.contact + '). Memo: ' + r.ref + '. Pay within 48 hours, by ' + when_(r.due) + '. Unpaid reservations are released after that.' +
+    '\n\nExpiration Date: ' + CFG.expiration + '.\nTerms: ' + r.pageUrl + '#terms';
+  MailApp.sendEmail({ to: r.email, replyTo: CFG.notify, name: 'Freya & Company', subject: (r.test ? '[TEST] ' : '') + 'Your HOME reservation ' + r.ref + ' — payment not yet verified', htmlBody: html, body: text });
 }
 
 function emailValerie_(r, ids, emailed) {
@@ -130,8 +134,10 @@ function emailValerie_(r, ids, emailed) {
   const dueDate = Utilities.formatDate(r.due, CFG.tz, 'yyyy-MM-dd');
   MailApp.sendEmail({
     to: CFG.notify,
-    subject: 'New HOME reservation ' + r.ref + ' — ' + money_(r.total) + ' (payment pending)',
+    subject: (r.test ? '[TEST — do not add to Freya HQ] ' : '') + 'New HOME reservation ' + r.ref + ' — ' + money_(r.total) + ' (payment pending)',
     body: [
+      r.test ? 'TEST RESERVATION from a preview link (' + r.site + '). Do NOT add this to Freya HQ.\n' : '',
+      'Booking reference: ' + r.ref,
       r.name + ' (' + r.brokerage + ')',
       r.email + ' | ' + r.phone,
       '',
@@ -139,13 +145,13 @@ function emailValerie_(r, ids, emailed) {
       'Zelle due by ' + when_(r.due),
       emailed ? 'The customer was emailed their summary and Zelle instructions.' : 'The customer email did NOT send. Please send them the Zelle instructions.',
       '',
-      ids.length ? 'Added to Client Inquiries as Retainer Pending: ' + ids.join(', ') :
+      r.test ? 'Test only: nothing to add in Freya HQ.' : ids.length ? 'Added to Client Inquiries as Retainer Pending: ' + ids.join(', ') :
         'To add in Freya HQ (+ New inquiry), one per installation:\n' + per.join('\n') +
         '\n  Client: ' + r.name + ' (' + r.brokerage + ') · Contact: ' + r.email + ' | ' + r.phone + ' · Channel: Website — Reserve HOME' +
         '\n  Status: Retainer Pending · Payment due + Next follow-up: ' + dueDate +
         '\n  Notes: start with "Booking ref ' + r.ref + ' · Installation 1 of ' + r.homes + '" (2 of, 3 of…)',
       '',
-      'When the Zelle arrives, open any of them in Freya HQ and tap "Record Zelle for ' + r.ref + '".'
+      r.test ? '' : 'When the Zelle arrives, open any of them in Freya HQ and tap "Record Zelle for ' + r.ref + '".'
     ].join('\n')
   });
 }

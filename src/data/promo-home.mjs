@@ -13,9 +13,9 @@ export const PROMO = {
   expirationText: 'December 31, 2027',
   termsVersion: '2026-12-06',
   zelle: {
-    name: '',                                   // TODO: exact name Zelle shows customers
-    contact: '',                                // TODO: Zelle email or phone
-    qr: '/images/promo/zelle-qr.png',           // TODO: add the QR image from the banking app
+    name: 'Valerie Johnson',                    // exactly as Zelle shows it to customers
+    contact: '281-625-2927',
+    qr: '/images/promo/zelle-qr.png',           // TODO: add Valerie's QR image from her banking app
   },
 };
 

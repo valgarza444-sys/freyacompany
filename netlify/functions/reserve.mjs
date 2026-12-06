@@ -47,6 +47,11 @@ export function validate(d, nowMs) {
   return r;
 }
 
+// Where this request came from. Only freyacompany.xyz is live; any other address
+// (a Netlify preview link) is a test, and its emails are marked TEST.
+const LIVE_HOSTS = new Set(['freyacompany.xyz', 'www.freyacompany.xyz']);
+const hostOf = (event) => String(event.headers?.['x-forwarded-host'] || event.headers?.host || '').split(',')[0].trim().toLowerCase();
+
 export const handler = async (event) => {
   if (event.httpMethod !== 'POST') return fail('Method not allowed', 405);
   let d;
@@ -58,11 +63,17 @@ export const handler = async (event) => {
   if (r.error === 'spam') return json(200, { ok: true, ref: newRef(), total: 0 }); // quietly drop bots
   if (r.error) return fail(r.error);
 
+  const host = hostOf(event);
+  const site = LIVE_HOSTS.has(host) ? 'https://freyacompany.xyz' : (host ? `https://${host}` : 'https://freyacompany.xyz');
   const due = paymentDue(now);
   const reservation = {
     ref: newRef(), token: r.token, name: r.name, brokerage: r.brokerage, email: r.email, phone: r.phone,
     homes: r.homes, stacks: r.stacks, total: r.total, submittedAt: new Date(now).toISOString(), due: due.toISOString(),
     termsVersion: PROMO.termsVersion,
+    // One source for payment details: the email script uses exactly what the page shows.
+    zelle: { name: PROMO.zelle.name, contact: PROMO.zelle.contact, qrUrl: site + PROMO.zelle.qr },
+    test: !LIVE_HOSTS.has(host),
+    siteUrl: site,
   };
 
   const { RESERVE_SCRIPT_URL: url, RESERVE_SECRET: secret } = process.env;
