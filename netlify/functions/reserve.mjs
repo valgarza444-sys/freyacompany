@@ -76,7 +76,9 @@ export const handler = async (event) => {
     siteUrl: site,
   };
 
-  const { RESERVE_SCRIPT_URL: url, RESERVE_SECRET: secret } = process.env;
+  // .trim() so a stray space or line break pasted into Netlify can't break the match.
+  const url = (process.env.RESERVE_SCRIPT_URL || '').trim();
+  const secret = (process.env.RESERVE_SECRET || '').trim();
   if (!url || !secret) { console.error('reserve: RESERVE_SCRIPT_URL / RESERVE_SECRET not set'); return fail('Reservations are not open yet. Please try again soon.', 503); }
 
   let out = null;
@@ -88,7 +90,11 @@ export const handler = async (event) => {
       });
       const o = await res.json().catch(() => null);
       if (o && o.ok) out = o;
-      else { console.error('reserve: script answered', res.status, JSON.stringify(o)); if (o && o.error) break; }
+      else {
+        console.error('reserve: script answered', res.status, JSON.stringify(o));
+        if (o && o.error === 'forbidden') console.error('reserve: RESERVE_SECRET in Netlify does not match SHARED_SECRET in Apps Script');
+        if (o && o.error) break;
+      }
     } catch (e) { console.error('reserve: attempt', attempt, e.message); }
   }
   if (!out) return fail('We couldn\'t complete your reservation just now. Please try again in a minute, or email freyaco.htx@gmail.com.', 502);
