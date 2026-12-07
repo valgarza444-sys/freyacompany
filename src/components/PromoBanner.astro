@@ -1,0 +1,38 @@
+---
+// Temporary homepage banner for the 2027 HOME promotion.
+// It disappears on its own after the promotion deadline (Dec 31, 2026, 11:59 PM Central):
+//  - a build made after the deadline leaves it out entirely, and
+//  - on an already-published page, the tiny script below removes it before it is drawn.
+// The deadline comes from src/data/promo-home.mjs, the same setting the reservation page uses.
+import { PROMO } from '../data/promo-home.mjs';
+const until = Date.parse(PROMO.deadline);
+const show = Date.now() <= until;
+---
+
+{show && (
+  <aside class="promo-banner" id="promo-banner" data-until={until} aria-label="2027 HOME promotion">
+    <script is:inline>
+      (function () { var b = document.getElementById('promo-banner'); if (b && Date.now() > Number(b.dataset.until)) b.remove(); })();
+    </script>
+    <div class="wrap promo-banner__inner">
+      <p class="promo-banner__text">
+        <span class="promo-banner__title">Elevate Your 2027 Closings</span>
+        <span class="promo-banner__sub">Lock in your $150 Signature HOME installation rate. Book &amp; pay by December 31, 2026.</span>
+      </p>
+      <a class="btn btn--gold promo-banner__btn" href="/reserve-home/">Reserve Now</a>
+    </div>
+  </aside>
+)}
+
+<style>
+  .promo-banner { background: var(--ivory); border-bottom: 1px solid var(--line); }
+  .promo-banner__inner { display: flex; align-items: center; justify-content: center; gap: 0.75rem 2rem; padding-block: 0.85rem; flex-wrap: wrap; }
+  .promo-banner__text { margin: 0; display: flex; align-items: baseline; gap: 0.35rem 1.1rem; flex-wrap: wrap; justify-content: center; text-align: center; }
+  .promo-banner__title { font-family: var(--font-display); font-size: clamp(1.15rem, 1rem + 0.6vw, 1.4rem); font-weight: 600; color: var(--ink); white-space: nowrap; }
+  .promo-banner__sub { font-family: var(--font-body); font-size: 0.8rem; letter-spacing: 0.04em; color: var(--muted); }
+  .promo-banner__btn { padding: 0.55rem 1.3rem; font-size: 0.68rem; white-space: nowrap; }
+  @media (max-width: 640px) {
+    .promo-banner__inner { flex-direction: column; gap: 0.55rem; padding-block: 0.8rem; }
+    .promo-banner__text { flex-direction: column; align-items: center; gap: 0.2rem; }
+  }
+</style>
