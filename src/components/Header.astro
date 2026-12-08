@@ -4,6 +4,7 @@ import site from '../data/site.json';
 const links = [
   { href: '/', label: 'Home' },
   { href: '/services/', label: 'Services' },
+  { href: '/business-events/', label: 'Business & Realtors' },
   { href: '/portfolio/', label: 'Portfolio' },
   { href: '/about/', label: 'About' },
 ];
@@ -15,7 +16,7 @@ const isActive = (href: string) =>
 <header class="site-header">
   <div class="wrap bar">
     <a class="brand brand--lockup" href="/" aria-label={`${site.name} — home`}>
-      <img class="brand__logo" src="/images/logo/freya-logo-header.png" width="589" height="168" alt={site.name} />
+      <img class="brand__logo" src="/images/logo/freya-logo-header.webp" width="589" height="168" alt={site.name} />
     </a>
 
     <nav class="nav" aria-label="Primary">

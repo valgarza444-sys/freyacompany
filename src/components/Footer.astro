@@ -12,9 +12,10 @@ const year = 2026;
     </div>
 
     <div>
-      <h4>Explore</h4>
+      <h2 class="fh">Explore</h2>
       <ul>
         <li><a href="/services/">Services</a></li>
+        <li><a href="/business-events/">Business & Realtors</a></li>
         <li><a href="/portfolio/">Portfolio</a></li>
         <li><a href="/about/">About</a></li>
         <li><a href={site.cta.href}>{site.cta.label}</a></li>
@@ -22,7 +23,7 @@ const year = 2026;
     </div>
 
     <div>
-      <h4>Connect</h4>
+      <h2 class="fh">Connect</h2>
       <ul>
         {ig && <li><a href={`https://instagram.com/${ig}`} target="_blank" rel="noopener">Instagram @{ig}</a></li>}
         {site.email && <li><a href={`mailto:${site.email}`}>{site.email}</a></li>}

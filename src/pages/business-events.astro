@@ -1,0 +1,43 @@
+---
+import Base from '../layouts/Base.astro';
+import site from '../data/site.json';
+---
+<Base title="Corporate Event & Realtor Décor in League City, TX" description="Branded event styling for Bay Area businesses, schools and realtors: grand openings, client events, seasonal displays, closing-day HOME installations and open houses." image="/images/share-preview.jpg">
+  <section class="section">
+    <div class="wrap grid grid--2" style="align-items:center;">
+      <div>
+        <h1 class="h1-page">Event styling for businesses and organizations</h1>
+        <p>You bring the date and the goal. Freya & Company handles the design, delivery and setup, so your team can be with your guests.</p>
+        <p style="margin-top:2rem;"><a class="btn btn--gold" href="/quote/">Request a Quote</a></p>
+      </div>
+      <img src="/images/portfolio/school-event-arch.webp" srcset="/images/portfolio/school-event-arch-640.webp 640w, /images/portfolio/school-event-arch.webp 1000w" sizes="(min-width:640px) 45vw, 92vw" alt="Silver arched backdrops with a royal blue, white and green balloon garland" width="1000" height="1420" style="width:100%;height:auto;aspect-ratio:1;object-fit:cover;" fetchpriority="high" />
+    </div>
+  </section>
+  <section class="section bg-alt">
+    <div class="wrap">
+      <h2>Events we can style</h2>
+      <div class="grid grid--3">
+        <article class="card"><h3>Openings and milestones</h3><p>Ribbon cuttings, grand openings, anniversaries and launches.</p></article>
+        <article class="card"><h3>People you appreciate</h3><p>Client parties, staff and teacher appreciation, awards and luncheons.</p></article>
+        <article class="card"><h3>Through the year</h3><p>Holiday and seasonal displays planned ahead, one date or several.</p></article>
+      </div>
+    </div>
+  </section>
+  <section class="section" id="real-estate">
+    <div class="wrap grid grid--2" style="align-items:center;">
+      <img src="/images/portfolio/home-brokerage-stack.webp" alt="HOME balloon letters beside a balloon stack printed with a brokerage logo" width="973" height="576" style="width:100%;height:auto;" loading="lazy" />
+      <div>
+        <h2>For realtors and builders</h2>
+        <p>A closing-day moment your buyers will want to photograph, in your colors and with your logo. Open house and model home displays are available too.</p>
+        <p style="margin-top:2rem;display:flex;gap:1rem;flex-wrap:wrap;"><a class="btn btn--gold" href="/reserve-home/">Reserve a HOME</a><a class="btn btn--ghost" href="/quote/">Ask about an open house</a></p>
+      </div>
+    </div>
+  </section>
+  <section class="section bg-dark">
+    <div class="wrap narrow">
+      <h2>How it works</h2>
+      <ol class="steps"><li>Share the date, place and what the event is for.</li><li>Receive a design direction and a clear price.</li><li>Approve it. We deliver, install and style the space.</li></ol>
+      <p>Prefer to talk? Call or text <a href={`tel:${site.phone.replace(/[^0-9+]/g, '')}`} style="white-space:nowrap">{site.phone}</a>.</p>
+    </div>
+  </section>
+</Base>

@@ -7,7 +7,7 @@ import { PROMO } from '../data/promo-home.mjs';
 
 // Real installation photos live in public/images/promo/. Until a file is there, a styled placeholder shows.
 const photo = (f) => (fs.existsSync(`public/images/promo/${f}`) ? `/images/promo/${f}` : null);
-const homePhoto = photo('home-installation.jpg');
+const homePhoto = photo('home-installation-original.webp');
 const stackPhoto = photo('branded-stack.jpg');
 const cfg = JSON.stringify({
   home: PROMO.priceHome, stack: PROMO.priceStack, maxHomes: PROMO.maxHomes,

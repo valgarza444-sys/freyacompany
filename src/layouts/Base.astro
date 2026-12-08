@@ -15,9 +15,14 @@ interface Props {
   image?: string;
 }
 
-const { title, description = site.description, image = '/images/hero.svg' } = Astro.props;
+const { title, description = site.description, image = '/images/share-preview.jpg' } = Astro.props;
 const pageTitle = title ? `${title} — ${site.name}` : `${site.name} — ${site.tagline}`;
 const canonical = new URL(Astro.url.pathname, Astro.site ?? Astro.url).toString();
+const business = {
+  '@context': 'https://schema.org', '@type': 'LocalBusiness', name: site.name, url: site.url, description: site.description,
+  image: new URL('/images/share-preview.jpg', site.url).toString(), email: site.email, telephone: site.phone,
+  areaServed: site.areas.map((a) => `${a}, TX`), sameAs: [`https://instagram.com/${site.social.instagram}`],
+};
 const ogImage = new URL(image, Astro.site ?? Astro.url).toString();
 ---
 
@@ -39,6 +44,9 @@ const ogImage = new URL(image, Astro.site ?? Astro.url).toString();
     <meta property="og:image" content={ogImage} />
     <meta property="og:url" content={canonical} />
     <meta name="twitter:card" content="summary_large_image" />
+
+    {site.googleSiteVerification && <meta name="google-site-verification" content={site.googleSiteVerification} />}
+    <script type="application/ld+json" is:inline set:html={JSON.stringify(business)} />
 
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -83,17 +91,20 @@ const ogImage = new URL(image, Astro.site ?? Astro.url).toString();
 
     <!-- Netlify Identity: enables CMS invite / password-recovery links to work sitewide.
          `is:inline` keeps Astro from bundling these away (external src must survive verbatim). -->
-    <script is:inline src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
+    <!-- Loaded only when someone arrives from a CMS invite or password email, so visitors don't download it. -->
     <script is:inline>
-      if (window.netlifyIdentity) {
-        window.netlifyIdentity.on('init', function (user) {
-          if (!user) {
-            window.netlifyIdentity.on('login', function () {
-              document.location.href = '/admin/';
-            });
-          }
-        });
+      if (/(invite|recovery|confirmation|email_change)_token=/.test(location.hash)) {
+        var s = document.createElement('script');
+        s.src = 'https://identity.netlify.com/v1/netlify-identity-widget.js';
+        s.onload = function () {
+          window.netlifyIdentity.on('init', function (user) {
+            if (!user) window.netlifyIdentity.on('login', function () { document.location.href = '/admin/'; });
+          });
+          window.netlifyIdentity.init();
+        };
+        document.head.appendChild(s);
       }
     </script>
+    {site.cloudflareAnalyticsToken && <script is:inline defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon={JSON.stringify({ token: site.cloudflareAnalyticsToken })}></script>}
   </body>
 </html>

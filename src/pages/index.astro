@@ -18,13 +18,13 @@ const ig = site.social.instagram;
 const [brandScript, ...brandRest] = site.name.split(' ');
 ---
 
-<Base>
+<Base title="Event Styling, Backdrops & Balloons in League City, TX">
   <!-- Temporary: 2027 HOME promotion (removes itself after Dec 31, 2026) -->
   <PromoBanner />
 
   <!-- Hero -->
   <section class="hero">
-    <div class="hero__media"><img src={home.heroImage} alt="" /></div>
+    <div class="hero__media"><img src={home.heroImage} srcset="/images/uploads/moody-candle-640.webp 640w, /images/uploads/moody-candle.webp 1024w" sizes="(max-width:640px) 60vw, 100vw" alt="" width="1024" height="1536" fetchpriority="high" /></div>
     <div class="hero__frame"></div>
     <div class="wrap hero__inner">
       <span class="eyebrow" data-reveal style="--d:.1s">{home.heroEyebrow}</span>
@@ -33,7 +33,7 @@ const [brandScript, ...brandRest] = site.name.split(' ');
       <p data-reveal style="--d:.55s">{home.heroIntro}</p>
       <p data-reveal style="--d:.72s; margin-top:2rem; display:flex; gap:1rem; flex-wrap:wrap;">
         <a class="btn btn--gold" href={site.cta.href}>{site.cta.label}</a>
-        <a class="btn btn--ghost" href="/portfolio/">View Portfolio</a>
+        <a class="btn btn--ghost" href="/portfolio/">See Our Work</a>
       </p>
     </div>
     <a class="scroll-cue" href="#intro" aria-label="Scroll down">Discover<span></span></a>
@@ -41,6 +41,52 @@ const [brandScript, ...brandRest] = site.name.split(' ');
 
   <!-- Marquee ribbon -->
   <Marquee />
+
+  <!-- Portfolio preview -->
+  {featured.length > 0 && (
+    <section class="section">
+      <div class="wrap">
+        <div class="center" style="margin-bottom:3rem;" data-reveal>
+          <span class="eyebrow">Recent Work</span>
+          <h2>Portfolio</h2>
+          <div class="ornament"><b>◆</b></div>
+        </div>
+        <div class="grid grid--3">
+          {featured.map((p, i) => (
+            <a class="tile" href="/portfolio/" data-reveal style={`--d:${i * 0.1}s`}>
+              <img src={p.data.cover} srcset={`${p.data.cover.replace('.webp','-640.webp')} 640w, ${p.data.cover} ${p.data.width}w`} sizes="(min-width:860px) 560px, 92vw" alt={p.data.alt ?? p.data.title} loading="lazy" />
+              <figcaption>
+                {p.data.category && <span class="cat">{p.data.category}</span>}
+                <h3>{p.data.title}</h3>
+              </figcaption>
+            </a>
+          ))}
+        </div>
+        <p class="center" style="margin-top:3rem;" data-reveal><a class="btn btn--ghost" href="/portfolio/">View Full Portfolio</a></p>
+      </div>
+    </section>
+  )}
+
+  <!-- Who we style for -->
+  <section class="section bg-alt" id="who">
+    <div class="wrap">
+      <div class="center" style="margin-bottom:2.5rem;"><h2>What are you celebrating?</h2></div>
+      <div class="grid grid--3">
+        <article class="card"><h3>Business events</h3><p>Grand openings, client parties, staff celebrations and seasonal displays in your brand colors.</p><p style="margin-top:1rem;"><a class="textlink" href="/business-events/">Style a business event</a></p></article>
+        <article class="card"><h3>Real estate</h3><p>Closing-day HOME displays, open houses and balloon stacks printed with your logo.</p><p style="margin-top:1rem;"><a class="textlink" href="/business-events/#real-estate">See realtor options</a></p></article>
+        <article class="card"><h3>Private celebrations</h3><p>Birthdays, showers, graduations and dinners, from one backdrop to the whole room.</p><p style="margin-top:1rem;"><a class="textlink" href="/quote/">Tell us about your event</a></p></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Google reviews (quoted from the Business Profile, December 2026) -->
+  <section class="section center">
+    <div class="wrap narrow">
+      <h2>From Google reviews</h2>
+      <blockquote class="review">“The setup was elegant, creative, and perfectly brought the vision to life.”</blockquote>
+      <blockquote class="review">“Amazing design and reasonable pricing!”</blockquote>
+    </div>
+  </section>
 
   <!-- Intro -->
   <section class="section" id="intro">
@@ -81,31 +127,6 @@ const [brandScript, ...brandRest] = site.name.split(' ');
       <p class="center" style="margin-top:3rem;" data-reveal><a class="btn btn--ghost" href="/services/">All Services</a></p>
     </div>
   </section>
-
-  <!-- Portfolio preview -->
-  {featured.length > 0 && (
-    <section class="section">
-      <div class="wrap">
-        <div class="center" style="margin-bottom:3rem;" data-reveal>
-          <span class="eyebrow">Recent Work</span>
-          <h2>Portfolio</h2>
-          <div class="ornament"><b>◆</b></div>
-        </div>
-        <div class="grid grid--3">
-          {featured.map((p, i) => (
-            <a class={`tile${i === 0 ? ' tile--feature' : ''}`} href="/portfolio/" data-reveal style={`--d:${i * 0.1}s`}>
-              <img src={p.data.cover} alt={p.data.title} loading="lazy" />
-              <figcaption>
-                {p.data.category && <span class="cat">{p.data.category}</span>}
-                <h3>{p.data.title}</h3>
-              </figcaption>
-            </a>
-          ))}
-        </div>
-        <p class="center" style="margin-top:3rem;" data-reveal><a class="btn btn--ghost" href="/portfolio/">View Full Portfolio</a></p>
-      </div>
-    </section>
-  )}
 
   <!-- CTA band -->
   <section class="section bg-dark center has-watermark">

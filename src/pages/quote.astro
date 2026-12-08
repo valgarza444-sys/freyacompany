@@ -4,7 +4,7 @@ import site from '../data/site.json';
 
 const eventTypes = [
   'Wedding', 'Bridal Shower', 'Baby Shower', 'Birthday',
-  'Anniversary', 'Engagement', 'Corporate Event', 'Realtor Event', 'Private Dinner', 'Other',
+  'Anniversary', 'Engagement', 'Corporate Event', 'Grand Opening', 'School or Organization Event', 'Closing Day / Open House', 'Graduation', 'Private Dinner', 'Other',
 ];
 const serviceOptions = [
   'Tablescaping', 'Backdrop Rentals', 'Event Styling', 'Balloon Decor', 'Audio Guestbook',
@@ -100,6 +100,14 @@ const ig = site.social.instagram;
         </div>
 
         <div class="field">
+          <label for="source">How did you find us?</label>
+          <select id="source" name="source">
+            <option value="">Select…</option>
+            {['Google', 'Facebook', 'Facebook Marketplace', 'Instagram', 'TikTok', 'A friend or past client', 'A venue or another vendor', 'Saw a setup in person', 'Other'].map((t) => <option value={t}>{t}</option>)}
+          </select>
+        </div>
+
+        <div class="field">
           <label for="inspiration">Inspiration Photo (optional)</label>
           <input id="inspiration" name="inspiration" type="file" accept="image/*" />
         </div>
@@ -109,8 +117,8 @@ const ig = site.social.instagram;
 
       <p class="center" style="margin-top:2rem; color:var(--muted); font-size:0.9rem;">
         Prefer to reach out directly?
-        {ig && <> Message us on <a href={`https://instagram.com/${ig}`} target="_blank" rel="noopener" style="color:var(--gold);">Instagram @{ig}</a>.</>}
-        {site.email && <> Or email <a href={`mailto:${site.email}`} style="color:var(--gold);">{site.email}</a>.</>}
+        {ig && <> Message us on <a href={`https://instagram.com/${ig}`} target="_blank" rel="noopener" style="color:var(--gold-text);">Instagram @{ig}</a>.</>}
+        {site.email && <> {site.phone && <>Call or text <a href={`tel:${site.phone.replace(/[^0-9+]/g, '')}`} style="color:var(--gold-text); white-space:nowrap;">{site.phone}</a>. </>}Or email <a href={`mailto:${site.email}`} style="color:var(--gold-text);">{site.email}</a>.</>}
       </p>
     </div>
   </section>
