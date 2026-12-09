@@ -21,7 +21,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site ?? Astro.url).toString(
 const business = {
   '@context': 'https://schema.org', '@type': 'LocalBusiness', name: site.name, url: site.url, description: site.description,
   image: new URL('/images/share-preview.jpg', site.url).toString(), email: site.email, telephone: site.phone,
-  areaServed: site.areas.map((a) => `${a}, TX`), sameAs: [`https://instagram.com/${site.social.instagram}`],
+  areaServed: [...site.areas.map((a) => `${a}, TX`), 'Houston Bay Area, TX'], sameAs: [`https://instagram.com/${site.social.instagram}`],
 };
 const ogImage = new URL(image, Astro.site ?? Astro.url).toString();
 ---

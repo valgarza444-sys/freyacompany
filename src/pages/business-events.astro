@@ -3,22 +3,22 @@ import Base from '../layouts/Base.astro';
 import site from '../data/site.json';
 const tel = `tel:${site.phone.replace(/[^0-9+]/g, '')}`;
 const promises = [
-  ['Clear communication', 'One point of contact from first call to final setup. You get the design, timeline and price in writing before you commit, and prompt answers along the way.'],
-  ['Dependable scheduling', 'Arrival and finish times are agreed in advance and planned around your venue, so the space is ready before your guests arrive.'],
-  ['Your brand, respected', 'Your colors, logo and brand standards guide every choice. Venue rules and load-in requirements are followed, too.'],
-  ['Consistent quality', 'The same standard on every install, with every detail checked before we leave.'],
-  ['No oversight needed', 'We deliver, install and style the space, so your team can stay focused on your guests and your event.'],
-  ['Built for repeat events', 'We keep your preferences and past designs on file, so each event is easier to plan than the last.'],
+  ['Dependable scheduling', 'Arrival and finish times are agreed in advance and planned around your venue, so your installation is complete before guests arrive.'],
+  ['Professional communication', 'One point of contact from first conversation to final setup, with the design, timeline and price in writing before you commit.'],
+  ['Respect for budgets and deadlines', 'We design to the budget you set and plan around the dates that matter to your business.'],
+  ['Consistent quality and brand alignment', 'Your colors, logo and brand standards guide every choice, with the same care and attention to detail each time.'],
+  ['No oversight needed', 'We deliver, install and style the décor, so your team can stay focused on your guests and your event.'],
+  ['Built for long-term partnerships', 'Your preferences and past designs stay on file, so planning your next event is simpler.'],
 ];
 ---
-<Base title="Corporate Event Styling & Décor in League City, TX" description="A dependable event styling partner for Bay Area businesses and organizations: branded décor, clear communication, on-time setup and consistent quality for grand openings, client events and seasonal displays.">
+<Base title="Corporate Event Styling & Décor in League City, TX" description="A dependable event décor partner for businesses and organizations in League City & beyond: branded décor, professional communication, timely installations and consistent quality for grand openings, client events and seasonal displays.">
   <section class="section">
     <div class="wrap grid grid--2" style="align-items:center;">
       <div>
         <span class="eyebrow">For businesses and organizations</span>
         <h1 class="h1-page">Creative vision. Reliable execution.</h1>
         <p style="font-size:1.25rem;"><strong>Your reputation matters. So does ours.</strong></p>
-        <p>Freya & Company designs and installs event décor for businesses, schools and organizations across League City and the Houston Bay Area. You get a thoughtful design, a clear plan and a setup that's finished on time, without having to manage it yourself.</p>
+        <p>Freya & Company provides professional event décor for businesses, schools and organizations across League City and beyond. With thoughtful design, clear communication and dependable execution, we make it easier for your team to focus on the event while we handle the décor.</p>
         <p style="margin-top:2rem;display:flex;gap:1rem;flex-wrap:wrap;"><a class="btn btn--gold" href="/quote/">Request a Quote</a><a class="btn btn--ghost" href={tel}>Call or text {site.phone}</a></p>
       </div>
       <img src="/images/portfolio/convocation-booth.webp" srcset="/images/portfolio/convocation-booth-640.webp 640w, /images/portfolio/convocation-booth.webp 1446w" sizes="(min-width:640px) 45vw, 92vw" alt="Freya & Company event booth with a royal blue, white and green organic balloon garland, silver starburst balloons, two silver arched backdrops, a styled table with signage and a vintage telephone audio guestbook" width="1446" height="1087" style="width:100%;height:auto;" fetchpriority="high" />
@@ -28,7 +28,7 @@ const promises = [
   <section class="section bg-alt">
     <div class="wrap">
       <h2>What you can count on</h2>
-      <p style="max-width:60ch;">Creativity gets noticed. Reliability is what makes you call us again. Here's how we work with every business client.</p>
+      <p style="max-width:60ch;">Creative design matters, and so does knowing it will be done right. Here's what you can expect when you work with us.</p>
       <div class="grid grid--3" style="margin-top:2rem;">
         {promises.map(([h, t]) => <article class="card"><h3>{h}</h3><p>{t}</p></article>)}
       </div>
@@ -43,7 +43,7 @@ const promises = [
         <article class="card"><h3>People you appreciate</h3><p>Client parties, staff and teacher appreciation, awards and luncheons.</p></article>
         <article class="card"><h3>Through the year</h3><p>Holiday and seasonal displays planned ahead, one date or several.</p></article>
       </div>
-      <p style="margin-top:2rem;max-width:62ch;">We work with business owners, marketing directors, office managers and event coordinators who need a vendor they can hand an event to and trust it will be done right.</p>
+      <p style="margin-top:2rem;max-width:62ch;">Designed for business owners, marketing directors, office managers and event coordinators who want a décor vendor they can rely on.</p>
     </div>
   </section>
 
@@ -62,9 +62,10 @@ const promises = [
 
   <section class="section">
     <div class="wrap narrow center">
-      <h2>One dependable partner, all year</h2>
-      <p>Many of our business clients plan several events at once: a grand opening, a client appreciation night, seasonal displays. Planning them together keeps your look consistent and takes one more task off your team's list.</p>
-      <p style="margin-top:2rem;"><a class="btn btn--gold" href="/quote/">Plan your next event</a></p>
+      <h2>One dependable partner, all year.</h2>
+      <p>From grand openings and client appreciation events to employee celebrations and seasonal displays, your business deserves a consistent approach to event décor.</p>
+      <p>Establishing an ongoing partnership with Freya & Company simplifies planning, maintains brand consistency and gives your team a dependable resource throughout the year.</p>
+      <p style="margin-top:2rem;"><a class="btn btn--gold" href="/quote/">Explore a Partnership</a></p>
     </div>
   </section>
 

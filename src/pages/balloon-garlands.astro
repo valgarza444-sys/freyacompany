@@ -4,49 +4,34 @@ import site from '../data/site.json';
 
 // Approved by Valerie, Dec 9 2026. Signature HOME is priced separately on /reserve-home/.
 const tiers = [
-  {
-    name: 'Grab & Go Garland',
-    rate: '$18',
-    from: '$72',
-    min: '4-foot minimum',
-    text: 'A simple, ready-to-hang garland in your colors. Pick it up and hang it yourself, or add delivery and installation.',
-  },
-  {
-    name: 'Signature Garland',
-    rate: '$20',
-    from: '$120',
-    min: '6-foot minimum',
-    text: 'Our classic organic garland, built fuller with a layered mix of balloon sizes and shaped around your event and space.',
-  },
-  {
-    name: 'Luxe Garland',
-    rate: '$25',
-    from: '$150',
-    min: '6-foot minimum',
-    text: 'Our fullest, most sculpted garland, with larger statement balloons layered in. Made to be the focal point of the room.',
-  },
+  { name: 'Grab & Go Garland', rate: '$18', from: '$72', min: '4-foot minimum',
+    text: "A beautifully crafted, ready-to-hang balloon garland customized to your event's color palette. Designed for convenient pickup and easy placement, with delivery and professional installation available upon request." },
+  { name: 'Signature Garland', rate: '$20', from: '$120', min: '6-foot minimum',
+    text: 'Our signature organic garland, custom designed around your colors, theme and space.' },
+  { name: 'Luxe Garland', rate: '$25', from: '$150', min: '6-foot minimum',
+    text: 'An elevated, statement-making garland for events where the décor takes center stage, styled to your vision.' },
 ];
-const areas = site.areas.join(', ');
 ---
-<Base title="Balloon Garlands in League City, TX" description={`Organic balloon garlands in your colors from ${site.name}: Grab & Go from $18 a foot, Signature from $20 and Luxe from $25. Delivery and installation in League City and the Houston Bay Area.`}>
+<Base title="Balloon Garlands in League City, TX" description={`Custom organic balloon garlands designed around your colors by ${site.name}, in League City & beyond. Starting at $18 per foot, with delivery and installation available.`}>
   <section class="section">
     <div class="wrap narrow center" data-reveal>
       <span class="eyebrow">Balloon Décor</span>
       <h1 class="h1-page">Balloon garlands</h1>
       <div class="ornament"><b>◆</b></div>
-      <p>Organic balloon garlands made in your palette for birthdays, showers, open houses and business events across League City and the Houston Bay Area. Choose the fullness that suits your event, then add delivery or installation if you'd like us to handle it.</p>
+      <p>Custom organic balloon garlands designed around your colors and your event, for birthdays, showers, open houses and business celebrations in League City and beyond. Every garland is made to order. Share your vision and we'll send a personalized quote.</p>
+      <p style="margin-top:1.5rem;"><a class="btn btn--gold" href={site.cta.href}>Request a Garland Quote</a> <a class="btn btn--ghost" href="/portfolio/">See Our Work</a></p>
     </div>
   </section>
 
-  <section class="section bg-alt" style="padding-top:0;">
+  <section class="section bg-alt">
     <div class="wrap">
+      <p class="center" style="color:var(--muted);max-width:60ch;margin:0 auto 2rem;">Starting points, not set packages. Final pricing depends on size, design, materials and installation requirements.</p>
       <div class="grid grid--3">
         {tiers.map((t, i) => (
           <article class="card" data-reveal style={`--d:${i * 0.07}s`}>
             <h2 style="font-size:1.5rem;">{t.name}</h2>
-            <p style="font-size:1.35rem;margin:.25rem 0;"><strong>{t.rate}</strong> per foot</p>
-            <p style="color:var(--muted);margin-top:0;">Starting at {t.from} · {t.min}</p>
-            <p>{t.text}</p>
+            <p style="color:var(--muted);margin:.25rem 0 0;">From {t.rate} per foot · starting at {t.from} · {t.min}</p>
+            <p style="margin-top:1rem;">{t.text}</p>
           </article>
         ))}
       </div>
@@ -67,7 +52,7 @@ const areas = site.areas.join(', ');
       <p>Closing-day HOME displays for realtors are a separate package. <a href="/reserve-home/">See the HOME reservation page</a>.</p>
 
       <h2 style="margin-top:3rem;">Areas we serve</h2>
-      <p>{areas} and nearby Houston Bay Area communities.</p>
+      <p>{site.serviceArea}</p>
 
       <p class="center" style="margin-top:3rem;"><a class="btn btn--gold" href={site.cta.href}>Request a Garland Quote</a></p>
     </div>
