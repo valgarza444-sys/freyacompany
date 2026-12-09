@@ -18,6 +18,8 @@ interface Props {
 const { title, description = site.description, image = '/images/share-preview.jpg' } = Astro.props;
 const pageTitle = title ? `${title} — ${site.name}` : `${site.name} — ${site.tagline}`;
 const canonical = new URL(Astro.url.pathname, Astro.site ?? Astro.url).toString();
+// Netlify sets CONTEXT at build time: 'production' for the live site, 'deploy-preview' or 'branch-deploy' for staging links.
+const PREVIEW = !!process.env.CONTEXT && process.env.CONTEXT !== 'production';
 const business = {
   '@context': 'https://schema.org', '@type': 'LocalBusiness', name: site.name, url: site.url, description: site.description,
   image: new URL('/images/share-preview.jpg', site.url).toString(), email: site.email, telephone: site.phone,
@@ -27,12 +29,13 @@ const ogImage = new URL(image, Astro.site ?? Astro.url).toString();
 ---
 
 <!doctype html>
-<html lang="en" style={fontTheme.style}>
+<html lang="en" style={fontTheme.style} data-preview={PREVIEW ? '1' : undefined}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="icon" type="image/png" href="/favicon.png" />
     <title>{pageTitle}</title>
+    {PREVIEW && <meta name="robots" content="noindex, nofollow" />}
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
 
@@ -54,6 +57,19 @@ const ogImage = new URL(image, Astro.site ?? Astro.url).toString();
     <link href={fontTheme.href} rel="stylesheet" />
   </head>
   <body>
+    {PREVIEW && (
+      <>
+        <div role="note" style="background:#1c1a17;color:#fff9f0;font:15px/1.4 sans-serif;padding:10px 16px;text-align:center;">Staging preview for review. This is not the live website, and forms here send nothing.</div>
+        <script is:inline>
+          document.addEventListener('submit', function (e) {
+            e.preventDefault(); e.stopImmediatePropagation();
+            var f = e.target, n = f.querySelector('.preview-note');
+            if (!n) { n = document.createElement('p'); n.className = 'preview-note'; n.setAttribute('role', 'status'); n.style.cssText = 'margin-top:1rem;font-weight:600;'; f.appendChild(n); }
+            n.textContent = 'Staging preview: nothing was sent. On the live site this form sends your request to Freya & Company.';
+          }, true);
+        </script>
+      </>
+    )}
     <a class="skip" href="#main">Skip to content</a>
     <Header />
     <main id="main">

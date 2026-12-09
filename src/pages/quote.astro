@@ -1,4 +1,5 @@
 ---
+const PREVIEW = !!process.env.CONTEXT && process.env.CONTEXT !== 'production';
 import Base from '../layouts/Base.astro';
 import site from '../data/site.json';
 
@@ -31,8 +32,8 @@ const ig = site.social.instagram;
         name="quote"
         method="POST"
         action="/thank-you/"
-        data-netlify="true"
-        netlify-honeypot="bot-field"
+        data-netlify={PREVIEW ? undefined : "true"}
+        netlify-honeypot={PREVIEW ? undefined : "bot-field"}
         enctype="multipart/form-data"
         style="background:var(--cream); border:1px solid var(--line); padding:clamp(1.5rem,4vw,3rem);"
       >
