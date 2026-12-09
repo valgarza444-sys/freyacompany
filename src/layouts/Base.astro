@@ -144,6 +144,17 @@ const ogImage = new URL(image, Astro.site ?? Astro.url).toString();
         document.head.appendChild(s);
       }
     </script>
-    {site.cloudflareAnalyticsToken && !PREVIEW && <script is:inline defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon={JSON.stringify({ token: site.cloudflareAnalyticsToken })}></script>}
+    {/* Cloudflare Web Analytics: production builds only, and only on the real domain,
+        so staging, preview links and deploy-specific links are never counted. */}
+    {site.cloudflareAnalyticsToken && !PREVIEW && (
+      <script is:inline define:vars={{ cfToken: site.cloudflareAnalyticsToken }}>
+        if (/^(www\.)?freyacompany\.xyz$/.test(location.hostname) && !document.querySelector('script[src*="cloudflareinsights.com/beacon"]')) {
+          var s = document.createElement('script');
+          s.defer = true; s.src = 'https://static.cloudflareinsights.com/beacon.min.js';
+          s.setAttribute('data-cf-beacon', JSON.stringify({ token: cfToken }));
+          document.head.appendChild(s);
+        }
+      </script>
+    )}
   </body>
 </html>
