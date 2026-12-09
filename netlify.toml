@@ -4,13 +4,15 @@
   command = "npm run build"
   publish = "dist"
 
-# Staging links (pull-request previews and branch deploys): ask search engines to stay away
-# and leave the content editor out. The live site is unaffected.
+# Staging links (pull-request previews and branch deploys): every page says noindex (meta tag and
+# header) so search engines leave them out, while reviewers and AI tools can still read them.
+# robots.txt must not block crawling, or search engines can't see the noindex. No sitemap is
+# advertised, and the content editor is left out. The live site is unaffected.
 [context.deploy-preview]
-  command = "npm run build && printf 'User-agent: *\\nDisallow: /\\n' > dist/robots.txt && rm -rf dist/admin"
+  command = "npm run build && printf 'User-agent: *\\nAllow: /\\n' > dist/robots.txt && printf '/*\\n  X-Robots-Tag: noindex, nofollow\\n' > dist/_headers && rm -rf dist/admin"
 
 [context.branch-deploy]
-  command = "npm run build && printf 'User-agent: *\\nDisallow: /\\n' > dist/robots.txt && rm -rf dist/admin"
+  command = "npm run build && printf 'User-agent: *\\nAllow: /\\n' > dist/robots.txt && printf '/*\\n  X-Robots-Tag: noindex, nofollow\\n' > dist/_headers && rm -rf dist/admin"
 
 [functions]
   directory = "netlify/functions"
