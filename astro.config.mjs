@@ -6,5 +6,5 @@ import sitemap from '@astrojs/sitemap';
 // It is used for the sitemap, canonical URLs, and absolute social-share links.
 export default defineConfig({
   site: 'https://freyacompany.xyz',
-  integrations: [sitemap()],
+  integrations: [sitemap({ filter: (page) => !page.includes('/thank-you/') })],
 });
