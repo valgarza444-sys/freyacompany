@@ -1,0 +1,56 @@
+---
+import Base from '../layouts/Base.astro';
+import ServiceInfo from '../components/ServiceInfo.astro';
+import site from '../data/site.json';
+const desc = `Tablescape design and table styling rentals in League City & the Houston Bay Area: linens, chargers, glassware, candles and florals for dinners, showers and business events by ${site.name}.`;
+const faq = [
+  ['What is included in a tablescape?', 'Each tablescape is designed for your event and can include linens, runners, chargers, plates, napkins, glassware, candles and florals. We confirm every piece in your quote.'],
+  ['How many tables can you style?', 'From a single statement table to several guest tables. Tell us how many tables and guests you have and we\'ll confirm what\'s available for your date.'],
+  ['Do you set the tables for us?', 'Yes. We deliver, set and style each table before your guests arrive, and collect the rental pieces afterward.'],
+];
+---
+<Base title="Tablescape Rentals & Table Styling in League City, TX" description={desc}>
+  <section class="section">
+    <div class="wrap grid grid--2" style="align-items:center;">
+      <div>
+        <span class="eyebrow">Tablescapes</span>
+        <h1 class="h1-page">Tablescapes and table styling</h1>
+        <p>Layered, candlelit tables designed around your colors and your occasion. Linens, chargers, glassware, candles and florals are chosen to work together, then set and styled at your venue so every place setting feels intentional.</p>
+        <p style="margin-top:2rem;display:flex;gap:1rem;flex-wrap:wrap;"><a class="btn btn--gold" href="/quote/?service=Tablescapes">Request a Tablescape Quote</a><a class="btn btn--ghost" href="/portfolio/">See Our Work</a></p>
+      </div>
+      <img src="/images/portfolio/tablescape-after-dark.webp" srcset="/images/portfolio/tablescape-after-dark-640.webp 640w, /images/portfolio/tablescape-after-dark.webp 1000w" sizes="(min-width:640px) 45vw, 92vw" alt="Candlelit round table with black lace runner, gold chargers, black napkins, glassware and a floral centerpiece" width="1000" height="1333" style="width:100%;height:auto;" fetchpriority="high" />
+    </div>
+  </section>
+
+  <section class="section bg-alt">
+    <div class="wrap">
+      <h2>Tables worth gathering around</h2>
+      <div class="grid grid--3" style="margin-top:1.5rem;">
+        <article class="card"><h3>Client and business dinners</h3><p>Elegant tables for client appreciation dinners, team celebrations and hosted events. <a class="textlink" href="/business-events/">Corporate décor</a></p></article>
+        <article class="card"><h3>Showers and milestones</h3><p>Styled guest tables, sweetheart tables and dessert tables for showers, birthdays and anniversaries.</p></article>
+        <article class="card"><h3>Private dinners</h3><p>One beautifully set table for an intimate dinner, holiday gathering or celebration at home.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap grid grid--2" style="align-items:center;">
+      <img src="/images/portfolio/place-setting.webp" srcset="/images/portfolio/place-setting-640.webp 640w, /images/portfolio/place-setting.webp 1000w" sizes="(min-width:640px) 45vw, 92vw" alt="Close-up of a place setting with a black velvet napkin in a gold ring on a beaded black and gold charger" width="1000" height="1130" style="width:100%;height:auto;" loading="lazy" />
+      <div>
+        <h2>Designed down to the place setting</h2>
+        <p>We start with your colors, venue and the mood you want, then build the table in layers: the linen, the runner, the charger and plate, the napkin and glassware, and finally candles and florals. Pair your tables with a <a class="textlink" href="/backdrop-rentals/">backdrop</a> or <a class="textlink" href="/balloon-garlands/">balloon garland</a> for a cohesive look.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-alt">
+    <div class="wrap narrow">
+      <h2>Questions</h2>
+      {faq.map(([q, a]) => <details style="border-bottom:1px solid var(--line);padding:1rem 0;"><summary style="cursor:pointer;font-weight:600;">{q}</summary><p style="margin-top:.75rem;">{a}</p></details>)}
+      <p style="margin-top:1.5rem;color:var(--muted);">Tablescapes are priced for each event, based on the number of tables, design and materials.</p>
+      <p class="center" style="margin-top:2rem;"><a class="btn btn--gold" href="/quote/?service=Tablescapes">Request a Tablescape Quote</a></p>
+    </div>
+  </section>
+
+  <ServiceInfo name="Tablescapes and Table Styling" description={desc} path="/tablescapes/" related={[{ href: '/backdrop-rentals/', label: 'Backdrop rentals' }, { href: '/balloon-garlands/', label: 'Balloon garlands' }, { href: '/business-events/', label: 'Corporate décor' }, { href: '/audio-guestbook/', label: 'Audio guestbook rental' }]} />
+</Base>

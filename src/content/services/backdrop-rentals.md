@@ -2,10 +2,8 @@
 title: Backdrop Rentals
 summary: Statement backdrops and arches that anchor your space and frame every photograph.
 icon: "⌘"
-order: 2
+page: /backdrop-rentals/
+order: 4
 ---
 
-A curated collection of rental backdrops — from classic and architectural to
-soft and romantic — delivered, installed, and styled for your event.
-
-Priced for each event. [Request a quote](/quote/).
+Delivered, installed and styled for your event. Priced for each event. [See backdrop rentals](/backdrop-rentals/).

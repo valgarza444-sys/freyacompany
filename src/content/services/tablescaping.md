@@ -1,9 +1,9 @@
 ---
-title: Tablescaping
-summary: Layered, editorial tablescapes — linens, china, glassware, florals, and candlelight styled down to the last detail.
+title: Tablescapes
+summary: Layered tablescapes with linens, chargers, glassware, florals and candlelight, styled down to the last detail.
 icon: "❧"
-order: 1
+page: /tablescapes/
+order: 5
 ---
 
-From intimate dinners to full reception tables, every place setting is composed
-to feel intentional, romantic, and unmistakably yours.
+From a single statement table to a styled dinner, every place setting is composed to feel intentional. [See tablescapes](/tablescapes/).

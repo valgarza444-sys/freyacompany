@@ -1,0 +1,59 @@
+---
+import Base from '../layouts/Base.astro';
+import ServiceInfo from '../components/ServiceInfo.astro';
+import site from '../data/site.json';
+const desc = `Backdrop rentals in League City & the Houston Bay Area: arched backdrops, photo walls and personalized lettering, delivered and installed by ${site.name}, with balloon garlands to match.`;
+const faq = [
+  ['Do you deliver and set up backdrops?', 'Yes. Backdrop rentals are delivered, installed and styled for your event, then taken down afterward.'],
+  ['Can you add balloons or lettering?', 'Yes. Backdrops pair with our balloon garlands, and lettering can be personalized for your name, message or theme.'],
+  ['How much does a backdrop rental cost?', 'Backdrops are priced for each event, based on size, design, materials and setup. Share your date and idea and we\'ll send a personalized quote.'],
+];
+---
+<Base title="Backdrop Rentals & Photo Backdrops in League City, TX" description={desc}>
+  <section class="section">
+    <div class="wrap grid grid--2" style="align-items:center;">
+      <div>
+        <span class="eyebrow">Backdrop Rentals</span>
+        <h1 class="h1-page">Backdrop rentals for events in League City & beyond</h1>
+        <p>Statement backdrops that anchor your space and frame every photo. Arched backdrops, personalized lettering and balloon garlands are designed together around your colors and theme, then delivered and installed for you.</p>
+        <p style="margin-top:2rem;display:flex;gap:1rem;flex-wrap:wrap;"><a class="btn btn--gold" href="/quote/?service=Backdrop%20Rentals">Request a Backdrop Quote</a><a class="btn btn--ghost" href="/portfolio/">See Our Work</a></p>
+      </div>
+      <img src="/images/portfolio/cherry-on-top.webp" srcset="/images/portfolio/cherry-on-top-640.webp 640w, /images/portfolio/cherry-on-top.webp 1086w" sizes="(min-width:640px) 45vw, 92vw" alt="Pink arched backdrop reading She's the Cherry on Top with a pink and burgundy organic balloon garland" width="1086" height="1448" style="width:100%;height:auto;max-height:80vh;object-fit:contain;" fetchpriority="high" />
+    </div>
+  </section>
+
+  <section class="section bg-alt">
+    <div class="wrap">
+      <h2>Backdrops for every kind of event</h2>
+      <div class="grid grid--3" style="margin-top:1.5rem;">
+        <article class="card"><h3>Birthdays and showers</h3><p>A photo backdrop in your palette, with personalized lettering and a balloon garland to finish it.</p></article>
+        <article class="card"><h3>Business events</h3><p>Branded photo moments for grand openings, booths and appreciation events, in your colors. <a class="textlink" href="/business-events/">Corporate décor</a></p></article>
+        <article class="card"><h3>Dinners and celebrations</h3><p>A backdrop behind a head table or dessert table to give the room a clear focal point.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap grid grid--2" style="align-items:center;">
+      <img src="/images/portfolio/convocation-booth.webp" srcset="/images/portfolio/convocation-booth-640.webp 640w, /images/portfolio/convocation-booth.webp 1446w" sizes="(min-width:640px) 45vw, 92vw" alt="Two silver arched backdrops with a royal blue, white and green balloon garland behind a styled event table" width="1446" height="1087" style="width:100%;height:auto;" loading="lazy" />
+      <div>
+        <h2>How a backdrop rental works</h2>
+        <ol class="steps">
+          <li>Tell us your date, venue and the look you have in mind.</li>
+          <li>We send a personalized quote with the backdrop design and any balloon or lettering details.</li>
+          <li>We deliver, install and style it before your guests arrive, and take it down afterward.</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-alt">
+    <div class="wrap narrow">
+      <h2>Questions</h2>
+      {faq.map(([q, a]) => <details style="border-bottom:1px solid var(--line);padding:1rem 0;"><summary style="cursor:pointer;font-weight:600;">{q}</summary><p style="margin-top:.75rem;">{a}</p></details>)}
+      <p class="center" style="margin-top:2.5rem;"><a class="btn btn--gold" href="/quote/?service=Backdrop%20Rentals">Request a Backdrop Quote</a></p>
+    </div>
+  </section>
+
+  <ServiceInfo name="Backdrop Rentals" description={desc} path="/backdrop-rentals/" related={[{ href: '/balloon-garlands/', label: 'Balloon garlands' }, { href: '/tablescapes/', label: 'Tablescapes' }, { href: '/business-events/', label: 'Corporate décor' }, { href: '/audio-guestbook/', label: 'Audio guestbook rental' }]} />
+</Base>

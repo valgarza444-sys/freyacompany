@@ -1,17 +1,20 @@
 ---
 import Base from '../layouts/Base.astro';
 import site from '../data/site.json';
+import ServiceInfo from '../components/ServiceInfo.astro';
 const tel = `tel:${site.phone.replace(/[^0-9+]/g, '')}`;
+const desc = 'Corporate event décor in League City & the Houston Bay Area: grand openings, ribbon cuttings, appreciation events, branded balloons and seasonal displays.';
 const promises = [
   ['Dependable scheduling', 'Arrival and finish times are agreed in advance and planned around your venue, so your installation is complete before guests arrive.'],
   ['Professional communication', 'One point of contact from first conversation to final setup, with the design, timeline and price in writing before you commit.'],
   ['Respect for budgets and deadlines', 'We design to the budget you set and plan around the dates that matter to your business.'],
+  ['Customized installations', 'Balloon installations, backdrops, tablescapes and signage designed around your brand, space and goals, never a one-size package.'],
   ['Consistent quality and brand alignment', 'Your colors, logo and brand standards guide every choice, with the same care and attention to detail each time.'],
-  ['No oversight needed', 'We deliver, install and style the décor, so your team can stay focused on your guests and your event.'],
+  ['Seamless coordination', 'We handle delivery, installation and styling, and coordinate with your team and venue so the day runs smoothly.'],
   ['Built for long-term partnerships', 'Your preferences and past designs stay on file, so planning your next event is simpler.'],
 ];
 ---
-<Base title="Corporate Event Styling & Décor in League City, TX" description="A dependable event décor partner for businesses and organizations in League City & beyond: branded décor, professional communication, timely installations and consistent quality for grand openings, client events and seasonal displays.">
+<Base title="Corporate Event Décor & Grand Openings in League City, TX" description={desc}>
   <section class="section">
     <div class="wrap grid grid--2" style="align-items:center;">
       <div>
@@ -19,7 +22,7 @@ const promises = [
         <h1 class="h1-page">Creative vision. Reliable execution.</h1>
         <p style="font-size:1.25rem;"><strong>Your reputation matters. So does ours.</strong></p>
         <p>Freya & Company provides professional event décor for businesses, schools and organizations across League City and beyond. With thoughtful design, clear communication and dependable execution, we make it easier for your team to focus on the event while we handle the décor.</p>
-        <p style="margin-top:2rem;display:flex;gap:1rem;flex-wrap:wrap;"><a class="btn btn--gold" href="/quote/">Request a Quote</a><a class="btn btn--ghost" href={tel}>Call or text {site.phone}</a></p>
+        <p style="margin-top:2rem;display:flex;gap:1rem;flex-wrap:wrap;"><a class="btn btn--gold" href="/quote/?service=Corporate%20%26%20Business%20D%C3%A9cor">Request a Quote</a><a class="btn btn--ghost" href={tel}>Call or text {site.phone}</a></p>
       </div>
       <img src="/images/portfolio/convocation-booth.webp" srcset="/images/portfolio/convocation-booth-640.webp 640w, /images/portfolio/convocation-booth.webp 1446w" sizes="(min-width:640px) 45vw, 92vw" alt="Freya & Company event booth with a royal blue, white and green organic balloon garland, silver starburst balloons, two silver arched backdrops, a styled table with signage and a vintage telephone audio guestbook" width="1446" height="1087" style="width:100%;height:auto;" fetchpriority="high" />
     </div>
@@ -37,11 +40,14 @@ const promises = [
 
   <section class="section">
     <div class="wrap">
-      <h2>Events we style</h2>
-      <div class="grid grid--3">
-        <article class="card"><h3>Openings and milestones</h3><p>Ribbon cuttings, grand openings, anniversaries and launches.</p></article>
-        <article class="card"><h3>People you appreciate</h3><p>Client parties, staff and teacher appreciation, awards and luncheons.</p></article>
-        <article class="card"><h3>Through the year</h3><p>Holiday and seasonal displays planned ahead, one date or several.</p></article>
+      <h2>Business events we decorate</h2>
+      <div class="grid grid--3" style="margin-top:1.5rem;">
+        <article class="card"><h3>Grand openings and ribbon cuttings</h3><p>Balloon arches, garlands and entrance displays that make your opening day impossible to miss.</p></article>
+        <article class="card"><h3>Employee appreciation</h3><p>Staff and teacher appreciation days, awards and team celebrations, styled to say thank you.</p></article>
+        <article class="card"><h3>Client appreciation events</h3><p>Client parties, open houses and hosted dinners with backdrops and <a class="textlink" href="/tablescapes/">tablescapes</a> that reflect your brand.</p></article>
+        <article class="card"><h3>Corporate celebrations</h3><p>Anniversaries, launches, milestones and company parties.</p></article>
+        <article class="card"><h3>Holiday and seasonal displays</h3><p>Lobby, storefront and office displays for the holidays and each season, planned ahead.</p></article>
+        <article class="card"><h3>Branded installations</h3><p>Balloon installations and photo moments in your brand colors, including balloons printed with your logo.</p></article>
       </div>
       <p style="margin-top:2rem;max-width:62ch;">Designed for business owners, marketing directors, office managers and event coordinators who want a décor vendor they can rely on.</p>
     </div>
@@ -65,7 +71,20 @@ const promises = [
       <h2>One dependable partner, all year.</h2>
       <p>From grand openings and client appreciation events to employee celebrations and seasonal displays, your business deserves a consistent approach to event décor.</p>
       <p>Establishing an ongoing partnership with Freya & Company simplifies planning, maintains brand consistency and gives your team a dependable resource throughout the year.</p>
-      <p style="margin-top:2rem;"><a class="btn btn--gold" href="/quote/">Explore a Partnership</a></p>
+      <p>We can map out the year together, for example a spring opening, a summer appreciation event and holiday displays, each designed and scheduled in advance.</p>
+      <p style="margin-top:2rem;"><a class="btn btn--gold" href="/quote/?service=Corporate%20%26%20Business%20D%C3%A9cor">Explore a Partnership</a></p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap narrow">
+      <h2>Questions from businesses</h2>
+      {[
+        ['Can you work with our brand guidelines?', 'Yes. Share your colors, logo and any brand standards, and the design is built around them.'],
+        ['Can you set up before we open or after hours?', 'Tell us your hours and the venue\'s rules, and we\'ll agree on arrival and finish times in advance.'],
+        ['Do you offer ongoing or annual décor?', 'Yes. We can plan several dates together, such as openings, appreciation events and seasonal displays, so planning and budgeting are simpler.'],
+        ['How is corporate décor priced?', 'Each event is custom-quoted based on size, design, materials and installation. You receive the price in writing before you commit.'],
+      ].map(([q, a]) => <details style="border-bottom:1px solid var(--line);padding:1rem 0;"><summary style="cursor:pointer;font-weight:600;">{q}</summary><p style="margin-top:.75rem;">{a}</p></details>)}
     </div>
   </section>
 
@@ -75,8 +94,9 @@ const promises = [
       <div>
         <h2>For realtors and builders</h2>
         <p>A closing-day moment your buyers will want to photograph, in your colors and with your logo. Open house and model home displays are available too.</p>
-        <p style="margin-top:2rem;display:flex;gap:1rem;flex-wrap:wrap;"><a class="btn btn--gold" href="/reserve-home/">Reserve a HOME</a><a class="btn btn--ghost" href="/quote/">Ask about an open house</a></p>
+        <p style="margin-top:2rem;display:flex;gap:1rem;flex-wrap:wrap;"><a class="btn btn--gold" href="/realtor-homebuilder-decor/">Realtor &amp; Builder Décor</a><a class="btn btn--ghost" href="/reserve-home/">Reserve a HOME</a></p>
       </div>
     </div>
   </section>
+  <ServiceInfo name="Corporate Event Décor" description={desc} path="/business-events/" related={[{ href: '/balloon-garlands/', label: 'Balloon garlands' }, { href: '/backdrop-rentals/', label: 'Backdrop rentals' }, { href: '/tablescapes/', label: 'Tablescapes' }, { href: '/realtor-homebuilder-decor/', label: 'Realtor & homebuilder décor' }]} />
 </Base>

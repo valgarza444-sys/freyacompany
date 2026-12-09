@@ -1,0 +1,59 @@
+---
+import Base from '../layouts/Base.astro';
+import ServiceInfo from '../components/ServiceInfo.astro';
+import site from '../data/site.json';
+const desc = `Audio guestbook rental in League City & the Houston Bay Area: a vintage-style phone where guests record voice messages at weddings, showers, birthdays and business events. From ${site.name}.`;
+const faq = [
+  ['How does an audio guestbook work?', 'Guests pick up the receiver, listen for the welcome greeting, leave their message after the tone and hang up when they\'re done.'],
+  ['Do I keep the recordings?', 'Yes. You receive every recording after the celebration.'],
+  ['What events is it good for?', 'Weddings, showers, milestone birthdays, anniversaries, retirements and business events, anywhere you want to keep guests\' words in their own voices.'],
+  ['How much does it cost?', 'The audio guestbook is quoted with your event. Share your date and location and we\'ll send a personalized quote.'],
+];
+---
+<Base title="Audio Guestbook Rental in League City & Houston Bay Area" description={desc}>
+  <section class="section">
+    <div class="wrap grid grid--2" style="align-items:center;">
+      <div>
+        <span class="eyebrow">Audio Guestbook</span>
+        <h1 class="h1-page">Audio guestbook rental</h1>
+        <p>A vintage-style phone where guests leave heartfelt voice messages. Instead of a few words in a book, you keep laughter, advice and well wishes in your guests' own voices, and you receive every recording after the celebration.</p>
+        <p style="margin-top:2rem;display:flex;gap:1rem;flex-wrap:wrap;"><a class="btn btn--gold" href="/quote/?service=Audio%20Guestbook">Check Availability</a><a class="btn btn--ghost" href="/services/">All Services</a></p>
+      </div>
+      <img src="/images/portfolio/audio-guestbook-phone.webp" alt="White vintage-style rotary telephone audio guestbook beside a sign with recording instructions on a styled event table" width="600" height="450" style="width:100%;height:auto;" fetchpriority="high" />
+    </div>
+  </section>
+
+  <section class="section bg-alt">
+    <div class="wrap narrow">
+      <h2>How it works</h2>
+      <ol class="steps">
+        <li>Guests pick up the receiver and listen for the welcome greeting.</li>
+        <li>After the tone, they leave a message for you.</li>
+        <li>They hang up when they're done, and the next guest can begin.</li>
+        <li>After the celebration, you receive every recording.</li>
+      </ol>
+      <p>A printed sign with simple instructions sits beside the phone, so guests know just what to do.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <h2>Perfect for</h2>
+      <div class="grid grid--3" style="margin-top:1.5rem;">
+        <article class="card"><h3>Weddings and showers</h3><p>Messages from family and friends you can listen to for years to come.</p></article>
+        <article class="card"><h3>Milestones</h3><p>Birthdays, anniversaries, graduations and retirements, captured in voices instead of signatures.</p></article>
+        <article class="card"><h3>Business events</h3><p>A memorable guest moment at appreciation events, open houses and celebrations. <a class="textlink" href="/business-events/">Corporate décor</a></p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-alt">
+    <div class="wrap narrow">
+      <h2>Questions</h2>
+      {faq.map(([q, a]) => <details style="border-bottom:1px solid var(--line);padding:1rem 0;"><summary style="cursor:pointer;font-weight:600;">{q}</summary><p style="margin-top:.75rem;">{a}</p></details>)}
+      <p class="center" style="margin-top:2.5rem;"><a class="btn btn--gold" href="/quote/?service=Audio%20Guestbook">Check Availability</a></p>
+    </div>
+  </section>
+
+  <ServiceInfo name="Audio Guestbook Rental" description={desc} path="/audio-guestbook/" related={[{ href: '/tablescapes/', label: 'Tablescapes' }, { href: '/backdrop-rentals/', label: 'Backdrop rentals' }, { href: '/balloon-garlands/', label: 'Balloon garlands' }]} />
+</Base>

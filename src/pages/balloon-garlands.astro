@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import site from '../data/site.json';
+import ServiceInfo from '../components/ServiceInfo.astro';
 
 // Approved by Valerie, Dec 9 2026. Signature HOME is priced separately on /reserve-home/.
 const tiers = [
@@ -12,14 +13,14 @@ const tiers = [
     text: 'An elevated, statement-making garland for events where the décor takes center stage, styled to your vision.' },
 ];
 ---
-<Base title="Balloon Garlands in League City, TX" description={`Custom organic balloon garlands designed around your colors by ${site.name}, in League City & beyond. Starting at $18 per foot, with delivery and installation available.`}>
+<Base title="Balloon Garlands & Arches in League City, TX" description={`Custom organic balloon garlands designed around your colors by ${site.name}, in League City & beyond. Starting at $18 per foot, with delivery and installation available.`}>
   <section class="section">
     <div class="wrap narrow center" data-reveal>
       <span class="eyebrow">Balloon Décor</span>
       <h1 class="h1-page">Balloon garlands</h1>
       <div class="ornament"><b>◆</b></div>
       <p>Custom organic balloon garlands designed around your colors and your event, for birthdays, showers, open houses and business celebrations in League City and beyond. Every garland is made to order. Share your vision and we'll send a personalized quote.</p>
-      <p style="margin-top:1.5rem;"><a class="btn btn--gold" href={site.cta.href}>Request a Garland Quote</a> <a class="btn btn--ghost" href="/portfolio/">See Our Work</a></p>
+      <p style="margin-top:1.5rem;"><a class="btn btn--gold" href="/quote/?service=Balloon%20Garlands%20%26%20Installations">Request a Garland Quote</a> <a class="btn btn--ghost" href="/portfolio/">See Our Work</a></p>
     </div>
   </section>
 
@@ -47,14 +48,21 @@ const tiers = [
       </ul>
       <p style="color:var(--muted);">Specialty balloons, premium embellishments, custom designs and complex installations may add to the price. We'll always confirm the total before you book.</p>
 
+      <h2 style="margin-top:3rem;">Garlands for business events</h2>
+      <p>Grand opening balloon arches, ribbon cutting garlands, storefront displays and branded installations in your company colors. Business installations are custom-quoted. <a class="textlink" href="/business-events/">See corporate décor</a></p>
+
+      <h2 style="margin-top:3rem;">Pair it with a backdrop</h2>
+      <p>A garland draped across an arched backdrop makes a complete photo moment for birthdays, showers and booths. <a class="textlink" href="/backdrop-rentals/">See backdrop rentals</a></p>
+
       <h2 style="margin-top:3rem;">Bigger or custom projects</h2>
-      <p>Corporate event styling, custom backdrops and larger installations are quoted for each event. <a href="/business-events/">See business and realtor events</a>, or tell us what you have in mind.</p>
-      <p>Closing-day HOME displays for realtors are a separate package. <a href="/reserve-home/">See the HOME reservation page</a>.</p>
+      <p>Corporate event styling, custom backdrops and larger installations are quoted for each event. <a href="/business-events/">See corporate décor</a>, or tell us what you have in mind.</p>
+      <p>Closing-day HOME displays for realtors are a separate package. <a href="/realtor-homebuilder-decor/">See realtor and homebuilder décor</a>.</p>
 
       <h2 style="margin-top:3rem;">Areas we serve</h2>
       <p>{site.serviceArea}</p>
 
-      <p class="center" style="margin-top:3rem;"><a class="btn btn--gold" href={site.cta.href}>Request a Garland Quote</a></p>
+      <p class="center" style="margin-top:3rem;"><a class="btn btn--gold" href="/quote/?service=Balloon%20Garlands%20%26%20Installations">Request a Garland Quote</a></p>
     </div>
   </section>
+  <ServiceInfo name="Balloon Garlands" description="Custom organic balloon garlands and arches in League City & the Houston Bay Area, with delivery and installation available." path="/balloon-garlands/" related={[{ href: '/backdrop-rentals/', label: 'Backdrop rentals' }, { href: '/business-events/', label: 'Corporate décor' }, { href: '/realtor-homebuilder-decor/', label: 'Realtor & homebuilder décor' }, { href: '/tablescapes/', label: 'Tablescapes' }]} />
 </Base>

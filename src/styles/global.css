@@ -437,3 +437,6 @@ body { overflow-x: clip; }
 .field .req, .section .req { color: #8c4f46 !important; }
 .tile img { height: auto; }
 @media (max-width: 639px) { .grid--2 { grid-template-columns: minmax(0, 1fr); } [data-reveal="left"], [data-reveal="right"] { transform: none; } }
+/* Seven header links: keep each on one line, and switch to the menu button until there is room. */
+.nav { gap: 1.5rem; } .nav a { white-space: nowrap; }
+@media (min-width: 900px) and (max-width: 1099px) { .nav { display: none; } .menu-toggle { display: inline-flex; } }

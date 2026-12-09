@@ -1,11 +1,9 @@
 ---
-title: Balloon Decor
-summary: Sculpted, organic balloon installations in your palette — elevated far beyond the ordinary.
+title: Balloon Décor
+summary: Custom balloon garlands, arches and statement installations designed to complement your event's theme, color palette and atmosphere.
 icon: "○"
-order: 4
+page: /balloon-garlands/
+order: 3
 ---
-
-Custom garlands, arches, and statement installations designed to feel refined and
-on-theme — never childish, always intentional.
 
 Balloon garlands start at $18 a foot. [See garland options and pricing](/balloon-garlands/).

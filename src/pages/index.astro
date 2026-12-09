@@ -42,6 +42,18 @@ const [brandScript, ...brandRest] = site.name.split(' ');
   <!-- Marquee ribbon -->
   <Marquee />
 
+  <!-- Who we style for -->
+  <section class="section bg-alt" id="who">
+    <div class="wrap">
+      <div class="center" style="margin-bottom:2.5rem;"><span class="eyebrow">How we can help</span><h2>Décor for business, real estate and life’s celebrations</h2></div>
+      <div class="grid grid--3">
+        <article class="card" style="border-top:3px solid var(--gold);"><h3>Business &amp; corporate events</h3><p>Professional, dependable décor for grand openings, ribbon cuttings, employee and client appreciation events and seasonal displays. Planned around your brand and your schedule, for one event or all year.</p><p style="margin-top:1rem;"><a class="textlink" href="/business-events/">Explore corporate décor</a></p></article>
+        <article class="card"><h3>Realtors &amp; homebuilders</h3><p>Closing-day HOME displays, open house and model home décor, and balloon stacks printed with your logo.</p><p style="margin-top:1rem;"><a class="textlink" href="/realtor-homebuilder-decor/">See realtor options</a></p></article>
+        <article class="card"><h3>Private celebrations</h3><p>Birthdays, showers, graduations and dinners, with custom backdrops, balloon décor and thoughtful details.</p><p style="margin-top:1rem;"><a class="textlink" href="/quote/">Tell us about your event</a></p></article>
+      </div>
+    </div>
+  </section>
+
   <!-- Portfolio preview -->
   {featured.length > 0 && (
     <section class="section">
@@ -66,18 +78,6 @@ const [brandScript, ...brandRest] = site.name.split(' ');
       </div>
     </section>
   )}
-
-  <!-- Who we style for -->
-  <section class="section bg-alt" id="who">
-    <div class="wrap">
-      <div class="center" style="margin-bottom:2.5rem;"><h2>What are you celebrating?</h2></div>
-      <div class="grid grid--3">
-        <article class="card"><h3>Business events</h3><p>Grand openings, client parties, staff celebrations and seasonal displays in your brand colors.</p><p style="margin-top:1rem;"><a class="textlink" href="/business-events/">Style a business event</a></p></article>
-        <article class="card"><h3>Real estate</h3><p>Closing-day HOME displays, open houses and balloon stacks printed with your logo.</p><p style="margin-top:1rem;"><a class="textlink" href="/business-events/#real-estate">See realtor options</a></p></article>
-        <article class="card"><h3>Private celebrations</h3><p>Birthdays, showers, graduations and dinners, from one backdrop to the whole room.</p><p style="margin-top:1rem;"><a class="textlink" href="/quote/">Tell us about your event</a></p></article>
-      </div>
-    </div>
-  </section>
 
   <!-- Google reviews (quoted from the Business Profile, December 2026) -->
   <section class="section center">
@@ -119,7 +119,7 @@ const [brandScript, ...brandRest] = site.name.split(' ');
         {services.map((s, i) => (
           <article class="card" data-reveal style={`--d:${i * 0.08}s`}>
             <span class="icon">{s.data.icon}</span>
-            <h3>{s.data.title}</h3>
+            <h3>{s.data.page ? <a href={s.data.page} style="color:inherit;text-decoration:none;">{s.data.title}</a> : s.data.title}</h3>
             <p>{s.data.summary}</p>
           </article>
         ))}

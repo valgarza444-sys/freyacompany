@@ -1,0 +1,25 @@
+---
+// Structured data for a service page (tells Google what the service is and who provides it),
+// plus a short "related services" block so every service page links to the others.
+import site from '../data/site.json';
+interface Props { name: string; description: string; path: string; related?: { href: string; label: string }[] }
+const { name, description, path, related = [] } = Astro.props;
+const data = {
+  '@context': 'https://schema.org', '@type': 'Service', name, description,
+  url: new URL(path, site.url).toString(),
+  provider: { '@type': 'LocalBusiness', name: site.name, url: site.url, telephone: site.phone },
+  areaServed: [...site.areas.map((a) => ({ '@type': 'City', name: `${a}, TX` })), { '@type': 'Place', name: 'Houston Bay Area, TX' }],
+};
+---
+<script type="application/ld+json" is:inline set:html={JSON.stringify(data)} />
+{related.length > 0 && (
+  <section class="section" style="padding-top:3.5rem;">
+    <div class="wrap narrow center">
+      <h2 style="font-size:1.5rem;">Related services</h2>
+      <p style="display:flex;gap:.75rem 1.5rem;flex-wrap:wrap;justify-content:center;">
+        {related.map((r) => <a class="textlink" href={r.href}>{r.label}</a>)}
+      </p>
+      <p style="color:var(--muted);margin-top:1.5rem;">{site.serviceArea}</p>
+    </div>
+  </section>
+)}

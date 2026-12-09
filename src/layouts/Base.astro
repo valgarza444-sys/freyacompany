@@ -55,6 +55,29 @@ const ogImage = new URL(image, Astro.site ?? Astro.url).toString();
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href={fontTheme.href} rel="stylesheet" />
+    <script is:inline>
+      // Remembers how a visitor first reached the site (for 90 days), so a quote request can say where it came from.
+      (function () {
+        try {
+          var k = 'fc_source', now = Date.now(), old = JSON.parse(localStorage.getItem(k) || 'null');
+          if (old && now - old.at < 90 * 864e5) return;
+          var q = new URLSearchParams(location.search), src = '';
+          if (q.get('utm_source')) src = q.get('utm_source') + (q.get('utm_medium') ? ' / ' + q.get('utm_medium') : '') + (q.get('utm_campaign') ? ' (' + q.get('utm_campaign') + ')' : '');
+          else {
+            var r = document.referrer ? new URL(document.referrer) : null, h = r ? r.hostname.replace(/^www\./, '') : '';
+            if (!r || h === location.hostname.replace(/^www\./, '')) src = 'Direct (typed, bookmark or app)';
+            else if (/google\./.test(h)) src = /maps/.test(r.pathname) || /maps\.google/.test(h) ? 'Google Maps' : 'Google search';
+            else if (/bing\.|duckduckgo|yahoo\./.test(h)) src = 'Other search engine (' + h + ')';
+            else if (/facebook|fb\.|messenger/.test(h)) src = 'Facebook';
+            else if (/instagram/.test(h)) src = 'Instagram';
+            else if (/tiktok/.test(h)) src = 'TikTok';
+            else if (/chatgpt|openai|perplexity|claude|gemini|copilot/.test(h)) src = 'AI assistant (' + h + ')';
+            else src = 'Link from ' + h;
+          }
+          localStorage.setItem(k, JSON.stringify({ source: src, page: location.pathname, at: now }));
+        } catch (e) {}
+      })();
+    </script>
   </head>
   <body>
     {PREVIEW && (
@@ -121,6 +144,6 @@ const ogImage = new URL(image, Astro.site ?? Astro.url).toString();
         document.head.appendChild(s);
       }
     </script>
-    {site.cloudflareAnalyticsToken && <script is:inline defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon={JSON.stringify({ token: site.cloudflareAnalyticsToken })}></script>}
+    {site.cloudflareAnalyticsToken && !PREVIEW && <script is:inline defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon={JSON.stringify({ token: site.cloudflareAnalyticsToken })}></script>}
   </body>
 </html>

@@ -8,6 +8,7 @@ const services = defineCollection({
     title: z.string(),
     summary: z.string(),
     icon: z.string().optional(),
+    page: z.string().optional(),
     order: z.number().default(0),
   }),
 });

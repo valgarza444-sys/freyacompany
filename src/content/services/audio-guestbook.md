@@ -2,8 +2,8 @@
 title: Audio Guestbook
 summary: A vintage-style phone where guests leave heartfelt voice messages you'll keep forever.
 icon: "☎"
-order: 5
+page: /audio-guestbook/
+order: 7
 ---
 
-A charming, nostalgic keepsake — guests pick up the receiver and record a message,
-and you receive every recording after the celebration.
+Guests pick up the receiver and record a message, and you receive every recording after the celebration. [See audio guestbook rental](/audio-guestbook/).

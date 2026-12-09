@@ -1,0 +1,57 @@
+---
+import Base from '../layouts/Base.astro';
+import ServiceInfo from '../components/ServiceInfo.astro';
+import site from '../data/site.json';
+const tel = `tel:${site.phone.replace(/[^0-9+]/g, '')}`;
+const desc = `Realtor closing balloons, HOME balloon letters, branded balloon stacks, open house displays and model home event décor in League City & the Houston Bay Area, from ${site.name}.`;
+const faq = [
+  ['Can you include my brokerage logo?', 'Yes. A branded balloon stack printed with your logo can be added to a HOME display, in your brokerage colors.'],
+  ['Do I need to give you the closing details to book?', 'For the 2027 HOME reservation, no. Reserve now and share the address, date and colors when you have a closing. For other displays, tell us the date, time and address.'],
+  ['Do you work with homebuilders?', 'Yes. Model home openings, community events and sales office displays are quoted for each event, designed around your brand.'],
+];
+---
+<Base title="Realtor Closing Balloons & Builder Décor in League City" description={desc}>
+  <section class="section">
+    <div class="wrap grid grid--2" style="align-items:center;">
+      <div>
+        <span class="eyebrow">Realtors &amp; Homebuilders</span>
+        <h1 class="h1-page">Realtor and homebuilder décor</h1>
+        <p>Closing-day balloon displays your buyers will want to photograph, open house décor that draws people in, and model home events styled to your brand. Delivered, set up and finished on schedule, so you can focus on your clients.</p>
+        <p style="margin-top:2rem;display:flex;gap:1rem;flex-wrap:wrap;"><a class="btn btn--gold" href="/reserve-home/">Reserve a HOME</a><a class="btn btn--ghost" href="/quote/?service=Realtor%20%26%20Homebuilder%20D%C3%A9cor">Request a Quote</a></p>
+      </div>
+      <img src="/images/portfolio/home-black-red.webp" srcset="/images/portfolio/home-black-red-640.webp 640w, /images/portfolio/home-black-red.webp 1672w" sizes="(min-width:640px) 45vw, 92vw" alt="Black HOME balloon letters with gold balloon bows on a red, white, black and gold balloon base, beside a branded realty balloon stack" width="1672" height="941" style="width:100%;height:auto;" fetchpriority="high" />
+    </div>
+  </section>
+
+  <section class="section bg-alt">
+    <div class="wrap">
+      <h2>For realtors</h2>
+      <div class="grid grid--3" style="margin-top:1.5rem;">
+        <article class="card"><h3>Closing-day HOME display</h3><p>Large HOME balloon letters on a balloon base in your colors, set up for the moment your buyers get their keys. <a class="textlink" href="/reserve-home/">Reserve a HOME</a></p></article>
+        <article class="card"><h3>Branded balloon stack</h3><p>A balloon stack printed with your brokerage logo, so every closing photo carries your brand.</p></article>
+        <article class="card"><h3>Open house displays</h3><p>Eye-catching balloon décor at the entrance or sign to help your open house stand out.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap grid grid--2" style="align-items:center;">
+      <div>
+        <h2>For homebuilders</h2>
+        <p>Model home openings, community events and sales office displays, designed around your brand and your schedule. Each project is quoted for the event, from a single entrance display to a full day of décor.</p>
+        <p style="margin-top:1.5rem;"><a class="btn btn--gold" href="/quote/?service=Realtor%20%26%20Homebuilder%20D%C3%A9cor">Plan a Builder Event</a></p>
+      </div>
+      <img src="/images/portfolio/home-brokerage-stack.webp" alt="HOME balloon letters beside a balloon stack printed with a brokerage logo" width="973" height="576" style="width:100%;height:auto;" loading="lazy" />
+    </div>
+  </section>
+
+  <section class="section bg-alt">
+    <div class="wrap narrow">
+      <h2>Questions</h2>
+      {faq.map(([q, a]) => <details style="border-bottom:1px solid var(--line);padding:1rem 0;"><summary style="cursor:pointer;font-weight:600;">{q}</summary><p style="margin-top:.75rem;">{a}</p></details>)}
+      <p style="margin-top:1.5rem;">Prefer to talk? Call or text <a href={tel} style="white-space:nowrap">{site.phone}</a>.</p>
+    </div>
+  </section>
+
+  <ServiceInfo name="Realtor and Homebuilder Décor" description={desc} path="/realtor-homebuilder-decor/" related={[{ href: '/reserve-home/', label: 'Reserve a HOME' }, { href: '/business-events/', label: 'Corporate décor' }, { href: '/balloon-garlands/', label: 'Balloon garlands' }]} />
+</Base>

@@ -11,13 +11,13 @@ const rendered = await Promise.all(
 );
 ---
 
-<Base title="Tablescapes, Backdrop Rentals & Balloon Décor" description={`Event styling services by ${site.name} — tablescaping, backdrop rentals, event styling, balloon decor, and audio guestbooks.`}>
+<Base title="Event Décor Services in League City, TX" description={`Corporate and business décor, realtor and homebuilder displays, balloon garlands, backdrop rentals, tablescapes and audio guestbook rentals from ${site.name}, serving League City & beyond.`}>
   <section class="section">
     <div class="wrap narrow center" data-reveal>
       <span class="eyebrow">What We Offer</span>
       <h1>Services</h1>
       <div class="ornament"><b>◆</b></div>
-      <p style="color:var(--muted);">A full suite of styling services to bring your celebration to life — mixed and matched to suit your event.</p>
+      <p style="color:var(--muted);">Customized décor and styling services, thoughtfully designed to complement your event.</p>
     </div>
   </section>
 
@@ -27,7 +27,7 @@ const rendered = await Promise.all(
         {rendered.map((s, i) => (
           <article class="card" data-reveal style={`--d:${i * 0.07}s`}>
             <span class="icon">{s.data.icon}</span>
-            <h2 style="font-size:1.6rem;">{s.data.title}</h2>
+            <h2 style="font-size:1.6rem;">{s.data.page ? <a href={s.data.page} style="color:inherit;text-decoration:none;">{s.data.title}</a> : s.data.title}</h2>
             <p style="color:var(--ink);">{s.data.summary}</p>
             <div class="prose" style="color:var(--muted); font-size:0.95rem;"><s.Body /></div>
           </article>
