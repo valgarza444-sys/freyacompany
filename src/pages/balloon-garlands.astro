@@ -1,0 +1,75 @@
+---
+import Base from '../layouts/Base.astro';
+import site from '../data/site.json';
+
+// Approved by Valerie, Dec 9 2026. Signature HOME is priced separately on /reserve-home/.
+const tiers = [
+  {
+    name: 'Grab & Go Garland',
+    rate: '$18',
+    from: '$72',
+    min: '4-foot minimum',
+    text: 'A simple, ready-to-hang garland in your colors. Pick it up and hang it yourself, or add delivery and installation.',
+  },
+  {
+    name: 'Signature Garland',
+    rate: '$20',
+    from: '$120',
+    min: '6-foot minimum',
+    text: 'Our classic organic garland, built fuller with a layered mix of balloon sizes and shaped around your event and space.',
+  },
+  {
+    name: 'Luxe Garland',
+    rate: '$25',
+    from: '$150',
+    min: '6-foot minimum',
+    text: 'Our fullest, most sculpted garland, with larger statement balloons layered in. Made to be the focal point of the room.',
+  },
+];
+const areas = site.areas.join(', ');
+---
+<Base title="Balloon Garlands in League City, TX" description={`Organic balloon garlands in your colors from ${site.name}: Grab & Go from $18 a foot, Signature from $20 and Luxe from $25. Delivery and installation in League City and the Houston Bay Area.`}>
+  <section class="section">
+    <div class="wrap narrow center" data-reveal>
+      <span class="eyebrow">Balloon Décor</span>
+      <h1 class="h1-page">Balloon garlands</h1>
+      <div class="ornament"><b>◆</b></div>
+      <p>Organic balloon garlands made in your palette for birthdays, showers, open houses and business events across League City and the Houston Bay Area. Choose the fullness that suits your event, then add delivery or installation if you'd like us to handle it.</p>
+    </div>
+  </section>
+
+  <section class="section bg-alt" style="padding-top:0;">
+    <div class="wrap">
+      <div class="grid grid--3">
+        {tiers.map((t, i) => (
+          <article class="card" data-reveal style={`--d:${i * 0.07}s`}>
+            <h2 style="font-size:1.5rem;">{t.name}</h2>
+            <p style="font-size:1.35rem;margin:.25rem 0;"><strong>{t.rate}</strong> per foot</p>
+            <p style="color:var(--muted);margin-top:0;">Starting at {t.from} · {t.min}</p>
+            <p>{t.text}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap narrow">
+      <h2>Delivery and installation</h2>
+      <ul>
+        <li><strong>Delivery:</strong> starting at $25. Longer trips are quoted once we know the address.</li>
+        <li><strong>Installation:</strong> starting at $35. We hang and finish the garland on site.</li>
+      </ul>
+      <p style="color:var(--muted);">Specialty balloons, premium embellishments, custom designs and complex installations may add to the price. We'll always confirm the total before you book.</p>
+
+      <h2 style="margin-top:3rem;">Bigger or custom projects</h2>
+      <p>Corporate event styling, custom backdrops and larger installations are quoted for each event. <a href="/business-events/">See business and realtor events</a>, or tell us what you have in mind.</p>
+      <p>Closing-day HOME displays for realtors are a separate package. <a href="/reserve-home/">See the HOME reservation page</a>.</p>
+
+      <h2 style="margin-top:3rem;">Areas we serve</h2>
+      <p>{areas} and nearby Houston Bay Area communities.</p>
+
+      <p class="center" style="margin-top:3rem;"><a class="btn btn--gold" href={site.cta.href}>Request a Garland Quote</a></p>
+    </div>
+  </section>
+</Base>
