@@ -54,6 +54,10 @@ const hostOf = (event) => String(event.headers?.['x-forwarded-host'] || event.he
 
 export const handler = async (event) => {
   if (event.httpMethod !== 'POST') return fail('Method not allowed', 405);
+  const host = hostOf(event);
+  // Preview and deploy-specific links (anything--freyacompany.netlify.app) are for reviewing the site only:
+  // nothing is emailed or recorded from them.
+  if (/--freyacompany\.netlify\.app$/.test(host)) return fail('This is a staging preview. Reservations can only be made on freyacompany.xyz.', 403);
   let d;
   try { d = JSON.parse(event.body || '{}'); } catch { return fail('Please refresh the page and try again.'); }
 
@@ -63,10 +67,6 @@ export const handler = async (event) => {
   if (r.error === 'spam') return json(200, { ok: true, ref: newRef(), total: 0 }); // quietly drop bots
   if (r.error) return fail(r.error);
 
-  const host = hostOf(event);
-  // Preview and deploy-specific links (anything--freyacompany.netlify.app) are for reviewing the site only:
-  // nothing is emailed or recorded from them.
-  if (/--freyacompany\.netlify\.app$/.test(host)) return fail('This is a staging preview. Reservations can only be made on freyacompany.xyz.', 403);
   const site = LIVE_HOSTS.has(host) ? 'https://freyacompany.xyz' : (host ? `https://${host}` : 'https://freyacompany.xyz');
   const due = paymentDue(now);
   const reservation = {
