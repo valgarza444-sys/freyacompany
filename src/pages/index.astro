@@ -54,7 +54,7 @@ const [brandScript, ...brandRest] = site.name.split(' ');
         <div class="grid grid--3">
           {featured.map((p, i) => (
             <a class="tile" href="/portfolio/" data-reveal style={`--d:${i * 0.1}s`}>
-              <img src={p.data.cover} srcset={`${p.data.cover.replace('.webp','-640.webp')} 640w, ${p.data.cover} ${p.data.width}w`} sizes="(min-width:860px) 560px, 92vw" alt={p.data.alt ?? p.data.title} loading="lazy" />
+              <img src={p.data.cover} srcset={`${p.data.cover.replace('.webp','-640.webp')} 640w, ${p.data.cover} ${p.data.width}w`} sizes="(min-width:860px) 560px, 92vw" alt={p.data.alt ?? p.data.title} style={p.data.position ? `object-position:${p.data.position}` : undefined} loading="lazy" />
               <figcaption>
                 {p.data.category && <span class="cat">{p.data.category}</span>}
                 <h3>{p.data.title}</h3>

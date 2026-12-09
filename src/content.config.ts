@@ -20,6 +20,7 @@ const portfolio = defineCollection({
     category: z.string().optional(),
     date: z.string().optional(),
     cover: z.string(),
+    position: z.string().optional(),
     alt: z.string().optional(),
     width: z.number().optional(),
     height: z.number().optional(),
