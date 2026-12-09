@@ -64,9 +64,9 @@ export const handler = async (event) => {
   if (r.error) return fail(r.error);
 
   const host = hostOf(event);
-  // Pull-request preview links (deploy-preview-N--…netlify.app) are for reviewing the site only:
+  // Preview and deploy-specific links (anything--freyacompany.netlify.app) are for reviewing the site only:
   // nothing is emailed or recorded from them.
-  if (/^deploy-preview-\d+--/.test(host)) return fail('This is a staging preview. Reservations can only be made on freyacompany.xyz.', 403);
+  if (/--freyacompany\.netlify\.app$/.test(host)) return fail('This is a staging preview. Reservations can only be made on freyacompany.xyz.', 403);
   const site = LIVE_HOSTS.has(host) ? 'https://freyacompany.xyz' : (host ? `https://${host}` : 'https://freyacompany.xyz');
   const due = paymentDue(now);
   const reservation = {
