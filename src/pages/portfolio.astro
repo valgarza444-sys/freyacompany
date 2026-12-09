@@ -23,7 +23,7 @@ const events = (await getCollection('portfolio')).sort(
       <div class="gallery">
         {events.map((p, i) => (
           <figure class="shot">
-            <img src={p.data.cover} srcset={`${p.data.cover.replace('.webp','-640.webp')} 640w, ${p.data.cover} ${p.data.width}w`} sizes="(min-width:960px) 360px, (min-width:560px) 45vw, 92vw" alt={p.data.alt ?? p.data.title} width={p.data.width} height={p.data.height} loading={i ? "lazy" : "eager"} fetchpriority={i ? "auto" : "high"} />
+            <img src={p.data.cover} srcset={`${p.data.cover.replace('.webp','-400.webp')} 400w, ${p.data.cover.replace('.webp','-640.webp')} 640w, ${p.data.cover.replace('.webp','-800.webp')} 800w, ${p.data.cover} ${p.data.width}w`} sizes="(min-width:960px) 360px, (min-width:560px) 45vw, 92vw" alt={p.data.alt ?? p.data.title} width={p.data.width} height={p.data.height} loading={i ? "lazy" : "eager"} fetchpriority={i ? "auto" : "high"} />
             <figcaption><h2>{p.data.title}</h2><span>{p.data.category}</span></figcaption>
           </figure>
         ))}
