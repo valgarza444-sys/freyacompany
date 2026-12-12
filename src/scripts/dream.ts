@@ -18,6 +18,7 @@ export function initDream() {
   initHearts();
   initCarousel(reduce);
   initHeaderNight();
+  fitBlooms();
   if (reduce) return;
 
   document.documentElement.classList.add('dream-motion');
@@ -93,12 +94,9 @@ export function initDream() {
   });
   keepClear(drifters, '#scale', '.scale__note');
 
-  /* ---------------- Act III · the veil (shorter; text stays above the fabric) ---------------- */
-  const veil = gsap.timeline({ scrollTrigger: { trigger: '#veil', start: 'top top', end: small ? '+=55%' : '+=75%', scrub: 0.8, pin: '.veil__stage', anticipatePin: 1 } });
-  // three passes of the same woven organza, each turned differently so the folds never repeat
-  veil.fromTo('.organza--front', { xPercent: 35, rotation: 3 }, { xPercent: -35, rotation: -3, ease: 'none', duration: 1 }, 0)
-    .fromTo('.organza--back', { xPercent: -30, rotation: 180, scaleX: -1 }, { xPercent: 25, rotation: 176, scaleX: -1, ease: 'none', duration: 1 }, 0)
-    .fromTo('.organza--wide', { xPercent: 20, scaleX: -1, rotation: -8 }, { xPercent: -20, scaleX: -1, rotation: -4, ease: 'none', duration: 1 }, 0);
+  /* ---------------- Act III · the veil: the chiffon drifts slowly behind the words ---------------- */
+  gsap.to('.chiffon', { y: -14, rotation: 1.2, scale: 1.02, duration: 9, ease: 'sine.inOut', yoyo: true, repeat: -1 });
+  gsap.fromTo('.chiffon', { yPercent: 6, xPercent: -4, opacity: 0.4 }, { yPercent: -6, xPercent: 2, opacity: 1, ease: 'none', scrollTrigger: { trigger: '#veil', start: 'top bottom', end: 'bottom top', scrub: 1.2 } });
   gsap.from('.veil__copy > *', { y: 26, opacity: 0, duration: 1.1, stagger: 0.1, ease: 'power3.out', scrollTrigger: { trigger: '#veil', start: 'top 75%' } });
 
   /* ---------------- Ribbon: speed follows scrolling ---------------- */
@@ -113,12 +111,11 @@ export function initDream() {
   }
 
   /* ---------------- Act IV · the garden ---------------- */
-  gsap.fromTo('.flora--left', { x: -120, opacity: 0 }, { x: 0, opacity: 1, ease: 'none', scrollTrigger: { trigger: '#garden', start: 'top bottom', end: 'top 30%', scrub: true } });
-  gsap.fromTo('.flora--right', { x: 120, opacity: 0 }, { x: 0, opacity: 1, ease: 'none', scrollTrigger: { trigger: '#garden', start: 'top 80%', end: 'center 50%', scrub: true } });
-  gsap.utils.toArray<HTMLElement>('.sprig').forEach((sp, i) => {
-    gsap.to(sp, { rotation: `+=${1.6 + (i % 3) * 0.8}`, duration: 3.2 + (i % 4) * 0.8, ease: 'sine.inOut', yoyo: true, repeat: -1, delay: i * 0.45 });
-  });
-  gsap.from('.door', { y: 70, opacity: 0, duration: 1.1, ease: 'power3.out', stagger: 0.14, scrollTrigger: { trigger: '.doors', start: 'top 85%' } });
+  // the blooms emerge gradually as the visitor arrives, then breathe very gently
+  gsap.fromTo('.bloom--baccara img', { opacity: 0, x: -50, scale: 0.94 }, { opacity: 1, x: 0, scale: 1, ease: 'none', transformOrigin: '0% 50%', scrollTrigger: { trigger: '.bloom--baccara', start: 'top 95%', end: 'top 35%', scrub: 1 } });
+  gsap.fromTo('.bloom--ranunculus img', { opacity: 0, x: 50, scale: 0.94 }, { opacity: 1, x: 0, scale: 1, ease: 'none', transformOrigin: '100% 60%', scrollTrigger: { trigger: '.bloom--ranunculus', start: 'top 95%', end: 'top 45%', scrub: 1 } });
+  gsap.to('.bloom', { rotation: 0.8, duration: 6, ease: 'sine.inOut', yoyo: true, repeat: -1, transformOrigin: '50% 100%', stagger: 1.5 });
+  gsap.from('.door', { y: 40, opacity: 0, duration: 1.1, ease: 'power3.out', stagger: 0.14, scrollTrigger: { trigger: '.doors', start: 'top 85%' } });
   gsap.from('.svc-links li', { y: 20, opacity: 0, duration: 0.7, ease: 'power2.out', stagger: 0.05, scrollTrigger: { trigger: '.svc-links', start: 'top 88%' } });
 
   /* ---------------- Act V · candlelight ---------------- */
@@ -155,11 +152,26 @@ export function initDream() {
   gsap.from('.placecard', { y: 60, opacity: 0, duration: 1, stagger: 0.08, ease: 'power3.out', scrollTrigger: { trigger: '.placecards', start: 'top 85%' }, clearProps: 'opacity,transform' });
   gsap.from('.review-card', { y: 40, opacity: 0, duration: 1, stagger: 0.15, ease: 'power3.out', scrollTrigger: { trigger: '.reviews', start: 'top 85%' }, clearProps: 'opacity' });
 
-  /* ---------------- Act VII · curtain call ---------------- */
-  const ct = gsap.timeline({ scrollTrigger: { trigger: '.act-curtain', start: 'top bottom', end: small ? 'top 15%' : 'top 25%', scrub: 0.5 } });
-  ct.fromTo('.velvet--left', { xPercent: 0 }, { xPercent: -88, ease: 'power1.in' }, 0)
-    .fromTo('.velvet--right', { xPercent: 0 }, { xPercent: 88, ease: 'power1.in' }, 0)
-    .fromTo('.curtain__glow', { opacity: 0.2, scale: 0.7 }, { opacity: 1, scale: 1, ease: 'none' }, 0);
+  /* ---------------- Act VII · curtain call ----------------
+     The drapes start closed over the centre, part to their natural place (or further on narrow
+     screens, so they always clear the words), and only then does the text appear. */
+  const curtainCopy = document.querySelector<HTMLElement>('.curtain__copy');
+  const innerEdge = (el: Element) => (el as HTMLElement).offsetWidth * 0.34;
+  const clearX = (el: Element, side: 1 | -1) => {
+    const copy = curtainCopy?.querySelector('h2')?.getBoundingClientRect();
+    const vw = window.innerWidth;
+    if (!copy) return 0;
+    const edge = innerEdge(el);
+    // left drape: its inner edge must end left of the copy (minus 24px); right drape mirrors that
+    const room = side < 0 ? copy.left - 24 - edge : vw - copy.right - 24 - edge;
+    if (room >= 0) return 0;
+    return side < 0 ? room : -room; // move outward just enough
+  };
+  const ct = gsap.timeline({ scrollTrigger: { trigger: '.act-curtain', start: 'top 90%', end: small ? 'top 5%' : 'top 10%', scrub: 0.6, invalidateOnRefresh: true } });
+  ct.fromTo('.velvet--left', { x: (_i: number, el: Element) => window.innerWidth / 2 - innerEdge(el) }, { x: (_i: number, el: Element) => clearX(el, -1), ease: 'power1.inOut', duration: 1 }, 0)
+    .fromTo('.velvet--right', { x: (_i: number, el: Element) => -(window.innerWidth / 2 - innerEdge(el)) }, { x: (_i: number, el: Element) => clearX(el, 1), ease: 'power1.inOut', duration: 1 }, 0)
+    .fromTo('.curtain__glow', { opacity: 0.15, scale: 0.7 }, { opacity: 1, scale: 1, ease: 'none', duration: 1 }, 0)
+    .fromTo('.curtain__copy', { opacity: 0, y: 20 }, { opacity: 1, y: 0, ease: 'power2.out', duration: 0.3 }, 1.02);
 
   // triggers were created before the veil's pin: sort them by page position so every start/end accounts for the pinned spacing
   ScrollTrigger.sort();
@@ -320,4 +332,37 @@ function initCarousel(reduce: boolean) {
   row.tabIndex = 0;
   row.setAttribute('aria-label', 'Recent work. Use the arrow keys to move between events.');
   requestAnimationFrame(() => { centreOn(1, true); pick(); });
+}
+
+/* ---------------- Keep the garden blooms off the words ----------------
+   The dark roses sit beside the heading on wide screens. Measure the heading's real line boxes;
+   if the flowers would come within 24px, shrink them a little, and if that is not enough,
+   let the heading drop below them instead. */
+function fitBlooms() {
+  const bloom = document.querySelector<HTMLElement>('.bloom--baccara');
+  const heading = document.querySelector<HTMLElement>('#garden h2');
+  const eyebrow = document.querySelector<HTMLElement>('#garden .garden__head .eyebrow');
+  if (!bloom || !heading) return;
+  const lines = () => {
+    const rects: DOMRect[] = [];
+    for (const el of [heading, eyebrow]) {
+      if (!el) continue;
+      const range = document.createRange(); range.selectNodeContents(el);
+      rects.push(...Array.from(range.getClientRects()));
+    }
+    return rects;
+  };
+  const touches = () => {
+    const r = bloom.getBoundingClientRect();
+    return lines().some((t) => r.right + 24 > t.left && r.left - 24 < t.right && r.bottom + 24 > t.top && r.top - 24 < t.bottom);
+  };
+  const fit = () => {
+    bloom.style.removeProperty('width'); bloom.style.removeProperty('margin-bottom');
+    let w = bloom.offsetWidth;
+    while (touches() && w > 220) { w -= 16; bloom.style.width = `${w}px`; }
+    if (touches()) { bloom.style.removeProperty('width'); bloom.style.marginBottom = '1rem'; }
+  };
+  fit();
+  window.addEventListener('resize', fit);
+  document.fonts?.ready.then(fit);
 }

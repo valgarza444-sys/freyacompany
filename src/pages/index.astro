@@ -95,7 +95,7 @@ const flames = [[76, 57.6], [57.3, 71.4], [59, 79.4], [87.5, 78.3], [37.5, 75.4]
     <!-- ACT III · THE VEIL -->
     <section class="act act-veil" id="veil" aria-labelledby="veil-title">
       <div class="veil__stage">
-        <img class="organza organza--back" src={`${D}/organza.webp`} alt="" aria-hidden="true" loading="lazy" width="1080" height="1920" />
+        <img class="chiffon" src={`${D}/chiffon.webp`} alt="" aria-hidden="true" loading="lazy" width="900" height="1350" />
         <div class="veil__copy wrap narrow center">
           <span class="script-accent veil__script">Where Details Tell the Story</span>
           <h2 id="veil-title">{home.introHeading}</h2>
@@ -103,8 +103,6 @@ const flames = [[76, 57.6], [57.3, 71.4], [59, 79.4], [87.5, 78.3], [37.5, 75.4]
           <p>{home.introBody}</p>
           <p><a class="btn btn--glass" href="/about/">Our Story</a></p>
         </div>
-        <img class="organza organza--front" src={`${D}/organza.webp`} alt="" aria-hidden="true" loading="lazy" width="1080" height="1920" />
-        <img class="organza organza--wide" src={`${D}/organza.webp`} alt="" aria-hidden="true" loading="lazy" width="1080" height="1920" />
       </div>
     </section>
 
@@ -112,15 +110,8 @@ const flames = [[76, 57.6], [57.3, 71.4], [59, 79.4], [87.5, 78.3], [37.5, 75.4]
 
     <!-- ACT IV · THE GARDEN -->
     <section class="act act-garden" id="garden" aria-labelledby="garden-title">
-      <div class="flora flora--left" aria-hidden="true">
-        <img class="sprig rose rose--far" src={`${D}/flora-roses.webp`} alt="" loading="lazy" />
-        <img class="sprig rose rose--main" src={`${D}/flora-roses.webp`} alt="" loading="lazy" />
-      </div>
-      <div class="flora flora--right" aria-hidden="true">
-        <img class="sprig rose rose--main" src={`${D}/flora-roses.webp`} alt="" loading="lazy" />
-        <img class="sprig rose rose--near" src={`${D}/flora-roses.webp`} alt="" loading="lazy" />
-      </div>
       <div class="wrap garden__inner">
+        <div class="bloom bloom--baccara" aria-hidden="true"><img src={`${D}/flora-baccara.webp`} alt="" loading="lazy" width="1100" height="733" /></div>
         <div class="center garden__head">
           <span class="eyebrow">How we can help</span>
           <h2 id="garden-title">Décor for business, real estate and life’s celebrations</h2>
@@ -145,6 +136,7 @@ const flames = [[76, 57.6], [57.3, 71.4], [59, 79.4], [87.5, 78.3], [37.5, 75.4]
             <span class="textlink">Tell us about your event</span>
           </a>
         </div>
+        <div class="bloom bloom--ranunculus" aria-hidden="true"><img src={`${D}/flora-ranunculus.webp`} alt="" loading="lazy" width="1100" height="739" /></div>
         <nav class="svc-links" aria-label="What we offer">
           <span class="eyebrow">What We Offer</span>
           <ul>
@@ -226,8 +218,8 @@ const flames = [[76, 57.6], [57.3, 71.4], [59, 79.4], [87.5, 78.3], [37.5, 75.4]
             {ig && <a class="btn btn--glass" href={`https://instagram.com/${ig}`} target="_blank" rel="noopener">Follow @{ig}</a>}
           </p>
         </div>
-        <img class="velvet velvet--left" src={`${D}/velvet-l.webp`} alt="" aria-hidden="true" loading="lazy" width="960" height="1080" />
-        <img class="velvet velvet--right" src={`${D}/velvet-r.webp`} alt="" aria-hidden="true" loading="lazy" width="960" height="1080" />
+        <img class="velvet velvet--left" src={`${D}/velvet-l.webp`} alt="" aria-hidden="true" loading="lazy" width="512" height="1536" />
+        <img class="velvet velvet--right" src={`${D}/velvet-r.webp`} alt="" aria-hidden="true" loading="lazy" width="512" height="1536" />
       </div>
     </section>
   </div>

@@ -30,3 +30,10 @@ The homepage is one evening told in seven acts. Daylight leads; candlelight is t
 - Garden: blush roses anchored off the edges; dusty rose deepens to green-black before the compact service links.
 - Candlelight: quote stands alone; subtle independent flames with glass reflections; a slow wandering glow on touch devices.
 - Portfolio: arrows on desktop, click a side card to centre it, keyboard arrows; saved-looks bar sits beside View Full Portfolio.
+
+## Supplied artwork (Dec 12, round 4)
+- Valerie supplied the fabric, florals and curtains; `tools/dream-art/supplied.py` trims them, removes the faint studio haze and compresses them. Do not regenerate these with AI.
+- Veil: one champagne chiffon behind all text, soft gradient masks on every edge, slow drift.
+- Garden: dark Baccara roses upper left (sized at runtime by `fitBlooms()` to stay 24px off the heading's real lines), pink ranunculus lower right in the flow before the service links; both emerge as you scroll.
+- Curtains: start closed over the centre, part (further on narrow screens) until clear of the words, then the text fades in; top and bottom feathered.
+- The script "Freya" has extra paint room (padding with matching negative margin) so Great Vibes swashes are never clipped.
