@@ -28,17 +28,19 @@ export function initDream() {
   /* ---------------- Sky: daylight → golden hour → dusk → night ---------------- */
   const sky = (target: string, trigger: string, start: string, end: string, vars: gsap.TweenVars = { opacity: 1 }) =>
     gsap.fromTo(target, { opacity: 0 }, { ...vars, ease: 'none', scrollTrigger: { trigger, start, end, scrub: true } });
-  sky('.sky__gold', '#veil', 'top bottom', 'top 20%');
-  sky('.sky__dusk', '#garden', 'top bottom', 'top 30%');
-  sky('.sky__night', '#candlelight', 'top 55%', 'top 5%');
-  gsap.fromTo('.moon', { opacity: 0, y: '60vh' }, { opacity: 1, y: 0, ease: 'none', scrollTrigger: { trigger: '#veil', start: 'top 60%', endTrigger: '#candlelight', end: 'top 30%', scrub: true } });
-  gsap.to('.moon', { x: '-6vw', ease: 'none', scrollTrigger: { trigger: '#candlelight', start: 'top 30%', endTrigger: '#dream', end: 'bottom bottom', scrub: true } });
+  // the real sky drifts and slowly warms before the colour layers take over
+  gsap.to('.sky__day img', { scale: 1.12, yPercent: 6, ease: 'none', scrollTrigger: { trigger: '#daydream', start: 'top top', endTrigger: '#veil', end: 'bottom top', scrub: true } });
+  sky('.sky__gold', '#scale', 'center bottom', 'bottom 30%');
+  sky('.sky__rose', '#garden', 'top 90%', 'center 40%');
+  sky('.sky__night', '#garden', 'bottom bottom', 'bottom top');
+  gsap.fromTo('.sky__night img', { scale: 1.15 }, { scale: 1, ease: 'none', scrollTrigger: { trigger: '#candlelight', start: 'top bottom', endTrigger: '#dream', end: 'bottom bottom', scrub: true } });
 
   /* ---------------- Act I · balloons ---------------- */
   const balloons = gsap.utils.toArray<HTMLElement>('.balloon');
   balloons.forEach((b, i) => {
     const depth = b.classList.contains('d3') ? 3 : b.classList.contains('d2') ? 2 : 1;
-    gsap.to(b, { y: `-=${12 + depth * 8}`, rotation: gsap.utils.random(-6, 6), duration: gsap.utils.random(2.6, 4.4), ease: 'sine.inOut', yoyo: true, repeat: -1, delay: i * 0.21 });
+    gsap.to(b, { y: `-=${14 + depth * 10}`, duration: gsap.utils.random(3.2, 5.2), ease: 'sine.inOut', yoyo: true, repeat: -1, delay: i * 0.37 });
+    gsap.to(b, { x: `+=${gsap.utils.random(-18, 18)}`, rotation: gsap.utils.random(-5, 5), duration: gsap.utils.random(5, 8), ease: 'sine.inOut', yoyo: true, repeat: -1, delay: i * 0.23 });
     // rise on scroll, nearer balloons faster
     gsap.to(b, { yPercent: -60 - depth * 70, ease: 'none', scrollTrigger: { trigger: '#daydream', start: 'top top', end: 'bottom top', scrub: true } });
     b.addEventListener('click', () => release(b));
@@ -55,20 +57,15 @@ export function initDream() {
   }
   if (fine) {
     const layers = balloons.map((b) => ({ el: b, d: b.classList.contains('d3') ? 34 : b.classList.contains('d2') ? 20 : 9 }));
-    const movers = layers.map(({ el }) => ({ x: gsap.quickTo(el, 'x', { duration: 1.2, ease: 'power3' }) }));
-    const hb = gsap.quickTo('.hero-balloon', 'x', { duration: 1.6, ease: 'power3' });
+    const movers = layers.map(({ el }) => ({ x: gsap.quickTo(el.querySelector('img'), 'x', { duration: 1.4, ease: 'power3' }) }));
     window.addEventListener('pointermove', (e) => {
       if (window.scrollY > window.innerHeight) return;
       const nx = e.clientX / window.innerWidth - 0.5;
       layers.forEach((l, i) => movers[i].x(nx * l.d * 2));
-      hb(nx * -14);
     }, { passive: true });
   }
-  gsap.to('.hero-balloon', { rotation: 3, duration: 5, yoyo: true, repeat: -1, ease: 'sine.inOut' });
-  gsap.to('.hero-balloon', { yPercent: -40, scale: 1.15, opacity: 0, ease: 'none', scrollTrigger: { trigger: '#daydream', start: 'top top', end: 'bottom top', scrub: true } });
   gsap.to('.act-daydream__inner', { yPercent: -30, opacity: 0, ease: 'none', scrollTrigger: { trigger: '#daydream', start: '30% top', end: 'bottom top', scrub: true } });
-  gsap.to('.dd-clouds--front', { yPercent: 25, ease: 'none', scrollTrigger: { trigger: '#daydream', start: 'top top', end: 'bottom top', scrub: true } });
-  gsap.to('.dd-clouds--mid', { xPercent: -4, yPercent: -10, ease: 'none', scrollTrigger: { trigger: '#daydream', start: 'top top', end: 'bottom top', scrub: true } });
+  gsap.to('.dd-clouds', { yPercent: 8, xPercent: -3, ease: 'none', scrollTrigger: { trigger: '#daydream', start: 'top top', end: 'bottom top', scrub: true } });
   gsap.to('.dd-hint', { opacity: 0, scrollTrigger: { trigger: '#daydream', start: 'top top', end: '15% top', scrub: true } });
 
   /* ---------------- Act II · scale ---------------- */
@@ -77,18 +74,17 @@ export function initDream() {
   gsap.fromTo('.giant .g2', { xPercent: -10 }, { xPercent: 10, ease: 'none', scrollTrigger: st2 });
   gsap.fromTo('.giant .g3', { xPercent: -16 }, { xPercent: 10, ease: 'none', scrollTrigger: st2 });
   gsap.utils.toArray<HTMLElement>('.drifter').forEach((d, i) => {
-    gsap.fromTo(d, { yPercent: 120 + i * 30 }, { yPercent: -220 - i * 40, ease: 'none', scrollTrigger: st2 });
+    gsap.fromTo(d, { yPercent: 140 + i * 30 }, { yPercent: -200 - i * 50, ease: 'none', scrollTrigger: st2 });
     gsap.to(d, { rotation: i % 2 ? 6 : -6, duration: 3 + i * 0.4, yoyo: true, repeat: -1, ease: 'sine.inOut' });
     d.addEventListener('click', () => release(d));
   });
-  gsap.fromTo('.lift', { y: 80 }, { y: small ? -120 : -220, ease: 'none', scrollTrigger: { trigger: '#scale', start: 'top 70%', end: 'bottom top', scrub: true } });
-  gsap.to('.lift__figure', { rotation: 4, transformOrigin: '50% 0%', duration: 2.6, yoyo: true, repeat: -1, ease: 'sine.inOut' });
 
   /* ---------------- Act III · the veil ---------------- */
   const veil = gsap.timeline({ scrollTrigger: { trigger: '#veil', start: 'top top', end: small ? '+=110%' : '+=150%', scrub: 0.6, pin: '.veil__stage', anticipatePin: 1 } });
-  veil.fromTo('.organza--front', { xPercent: 0 }, { xPercent: small ? -330 : -260, ease: 'none', duration: 1 }, 0)
-    .fromTo('.organza--back', { xPercent: -70 }, { xPercent: 90, ease: 'none', duration: 1 }, 0)
-    .fromTo('.veil__copy', { clipPath: 'inset(0% 0% 0% 100%)', opacity: 0.2 }, { clipPath: 'inset(0% 0% 0% 0%)', opacity: 1, ease: 'power1.inOut', duration: 0.55 }, 0.08);
+  veil.fromTo('.organza--front', { xPercent: 0, rotation: 8 }, { xPercent: small ? -360 : -300, rotation: -6, ease: 'none', duration: 1 }, 0)
+    .fromTo('.organza--back', { xPercent: -30, rotation: -6 }, { xPercent: 110, rotation: 4, ease: 'none', duration: 1 }, 0)
+    .fromTo('.organza--wide', { xPercent: 40, opacity: 0 }, { xPercent: -60, opacity: 0.35, ease: 'none', duration: 1 }, 0)
+    .fromTo('.veil__copy', { clipPath: 'inset(0% 0% 0% 55%)', opacity: 0.35 }, { clipPath: 'inset(0% 0% 0% 0%)', opacity: 1, ease: 'power1.out', duration: 0.32 }, 0);
 
   /* ---------------- Ribbon: speed follows scrolling ---------------- */
   const track = document.querySelector<HTMLElement>('.ribbon .marquee__track');
@@ -102,9 +98,12 @@ export function initDream() {
   }
 
   /* ---------------- Act IV · the garden ---------------- */
-  gsap.fromTo('.flora--left', { xPercent: -40, rotation: -8 }, { xPercent: 0, rotation: 0, ease: 'none', scrollTrigger: { trigger: '#garden', start: 'top bottom', end: 'top 20%', scrub: true } });
-  gsap.fromTo('.flora--right', { xPercent: 40, rotation: 8 }, { xPercent: 0, rotation: 0, ease: 'none', scrollTrigger: { trigger: '#garden', start: 'top bottom', end: 'top 20%', scrub: true } });
-  gsap.to('.flora', { skewX: 1.6, duration: 3.4, yoyo: true, repeat: -1, ease: 'sine.inOut' });
+  gsap.fromTo('.flora--left', { x: -120, opacity: 0 }, { x: 0, opacity: 1, ease: 'none', scrollTrigger: { trigger: '#garden', start: 'top bottom', end: 'top 30%', scrub: true } });
+  gsap.fromTo('.flora--right', { x: 120, opacity: 0 }, { x: 0, opacity: 1, ease: 'none', scrollTrigger: { trigger: '#garden', start: 'top 80%', end: 'center 50%', scrub: true } });
+  // a gentle, uneven breeze: each sprig sways on its own rhythm from its stem
+  gsap.utils.toArray<HTMLElement>('.sprig').forEach((sp, i) => {
+    gsap.to(sp, { rotation: `+=${2.5 + (i % 3)}`, skewX: (i % 2 ? 1.2 : -1.2), duration: 2.8 + (i % 4) * 0.7, ease: 'sine.inOut', yoyo: true, repeat: -1, delay: i * 0.45 });
+  });
   gsap.from('.door', { y: 70, opacity: 0, duration: 1.1, ease: 'power3.out', stagger: 0.14, scrollTrigger: { trigger: '.doors', start: 'top 85%' } });
   gsap.from('.services-strip li', { y: 30, opacity: 0, duration: 0.8, ease: 'power2.out', stagger: 0.07, scrollTrigger: { trigger: '.services-strip', start: 'top 85%' } });
 
@@ -114,7 +113,9 @@ export function initDream() {
   const cursor = document.querySelector<HTMLElement>('.candle-cursor');
   if (candle && photo) {
     gsap.from('.candle__copy > *', { y: 30, opacity: 0, duration: 1.2, stagger: 0.12, ease: 'power3.out', scrollTrigger: { trigger: candle, start: 'top 60%' } });
-    gsap.fromTo(photo, { scale: 1.08, opacity: 0.4 }, { scale: 1, opacity: 1, ease: 'none', scrollTrigger: { trigger: candle, start: 'top bottom', end: 'top top', scrub: true } });
+    // the room slowly comes alive as the visitor arrives: brightness rises, flames gather strength
+    gsap.fromTo(photo.querySelector('img'), { filter: 'brightness(0.25) saturate(0.7)', scale: 1.08 }, { filter: 'brightness(1) saturate(1)', scale: 1, ease: 'none', scrollTrigger: { trigger: candle, start: 'top 90%', end: 'top 10%', scrub: true } });
+    gsap.fromTo('.flames', { opacity: 0.25 }, { opacity: 1, ease: 'none', scrollTrigger: { trigger: candle, start: 'top 80%', end: 'top 20%', scrub: true } });
     const cx = cursor ? gsap.quickTo(cursor, 'x', { duration: 0.25, ease: 'power3' }) : null;
     const cy = cursor ? gsap.quickTo(cursor, 'y', { duration: 0.25, ease: 'power3' }) : null;
     const light = (clientX: number, clientY: number) => {
