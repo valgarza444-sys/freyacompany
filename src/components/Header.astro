@@ -27,6 +27,7 @@ const isActive = (href: string) =>
       <a class="btn" href={site.cta.href}>{site.cta.label}</a>
     </nav>
 
+    {path === '/' && <a class="skip-intro" href="#garden">Skip intro</a>}
     <button class="menu-toggle" aria-expanded="false" aria-controls="mobile-nav">Menu</button>
   </div>
 

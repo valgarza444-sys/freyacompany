@@ -97,7 +97,33 @@ for name, x0, y0, x1, y1, translucent in boxes:
         inner = cv2.erode((a > 0.98).astype(np.uint8), np.ones((5, 5), np.uint8))
         blur = cv2.blur(col * inner[..., None], (9, 9)) / np.maximum(cv2.blur(inner.astype(np.float32), (9, 9)), 1e-3)[..., None]
         col[edge] = blur[edge]
-    c, aa = crop(col.astype(np.uint8), (a * 255).astype(np.uint8))
+    if name == 'rose':
+        # mirrored balloon: reflect the site's own sky (fisheye-mapped) in a rose-gold tint, replacing the studio reflections
+        hh, ww = col.shape[:2]
+        ys, xs = np.where(a > 0.5)
+        cy0, cx0 = (ys.min() + ys.max()) / 2, (xs.min() + xs.max()) / 2
+        R = max(ys.max() - ys.min(), xs.max() - xs.min()) / 2
+        yy, xx = np.mgrid[0:hh, 0:ww].astype(np.float32)
+        nx, ny = (xx - cx0) / R, (yy - cy0) / R
+        rr = np.clip(np.sqrt(nx ** 2 + ny ** 2), 0, 0.999)
+        k = np.arcsin(rr) / np.maximum(rr, 1e-4) / (np.pi / 2)  # sphere -> fisheye
+        skyimg = cv2.imread(f'{SRC}/sky.png').astype(np.float32)
+        sh, sw = skyimg.shape[:2]
+        mapx = (0.55 + nx * k * 0.42) * sw
+        mapy = (0.42 + ny * k * 0.55) * sh
+        env = cv2.remap(skyimg, mapx.astype(np.float32), mapy.astype(np.float32), cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
+        env = cv2.GaussianBlur(env, (0, 0), 1.2)
+        tint = np.array([0.74, 0.82, 1.06], np.float32)  # rose gold (BGR)
+        lum = cv2.cvtColor(np.clip(col, 0, 255).astype(np.uint8), cv2.COLOR_BGR2GRAY).astype(np.float32) / 255
+        shade = cv2.GaussianBlur(lum, (0, 0), 18)
+        fres = np.clip(rr ** 3, 0, 1)[..., None]
+        refl = env * tint * (0.55 + 0.6 * shade[..., None])
+        refl = refl * (1 - 0.45 * fres) + np.array([120, 130, 170], np.float32) * 0.45 * fres
+        col = refl * 0.78 + col * 0.06 + np.array([150, 150, 214], np.float32) * 0.16
+        # one soft key highlight
+        hl = np.exp(-(((nx + 0.35) / 0.18) ** 2 + ((ny + 0.42) / 0.11) ** 2))[..., None]
+        col = col + 140 * hl
+    c, aa = crop(np.clip(col, 0, 255).astype(np.uint8), (a * 255).astype(np.uint8))
     tw = 420
     th = int(c.shape[0] * tw / c.shape[1])
     save_rgba(f'b-{name}.webp', cv2.resize(c, (tw, th), interpolation=cv2.INTER_AREA), cv2.resize(aa, (tw, th), interpolation=cv2.INTER_AREA))
@@ -123,4 +149,24 @@ for name, x0, x1 in cols:
     tw = 520
     th = int(c.shape[0] * tw / c.shape[1])
     save_rgba(f'flora-{name}.webp', cv2.resize(c, (tw, th), interpolation=cv2.INTER_AREA), cv2.resize(aa, (tw, th), interpolation=cv2.INTER_AREA), 84)
+# ---------------- refinement round: woven organza and blush roses (optional sources) ----------------
+if os.path.exists(f'{SRC}/organza2.png'):
+    o = cv2.resize(cv2.imread(f'{SRC}/organza2.png'), (1400, 788), interpolation=cv2.INTER_AREA).astype(np.float32)
+    m = o.max(axis=2) / 255
+    a = np.clip((m - 0.1) / 0.62, 0, 1)            # the dark studio backdrop becomes fully transparent
+    c = np.clip(o / np.maximum(m, 1e-3)[..., None] * np.clip(m / 0.75, 0, 1)[..., None] * 1.0, 0, 255)
+    c = np.where(a[..., None] > 0, np.clip(o / np.maximum(a, 0.05)[..., None], 0, 255), 0)
+    save_rgba('organza.webp', c.astype(np.uint8), (a * 255).astype(np.uint8), 74)
+if os.path.exists(f'{SRC}/roses.png'):
+    im = cv2.imread(f'{SRC}/roses.png').astype(np.float32)
+    b, g, r = im[..., 0], im[..., 1], im[..., 2]
+    spill = b - np.maximum(r, g)
+    a = 1 - np.clip((spill - 12) / 40, 0, 1)
+    a = cv2.GaussianBlur(a, (0, 0), 0.8)
+    im[..., 0] = np.minimum(b, np.maximum(r, g) * 1.02)  # remove blue spill
+    col = np.clip(im, 0, 255).astype(np.uint8)
+    c, aa = crop(col, (a * 255).astype(np.uint8))
+    tw = 1400
+    th = int(c.shape[0] * tw / c.shape[1])
+    save_rgba('flora-roses.webp', cv2.resize(c, (tw, th), interpolation=cv2.INTER_AREA), cv2.resize(aa, (tw, th), interpolation=cv2.INTER_AREA), 80)
 print(sorted(os.listdir(OUT)))

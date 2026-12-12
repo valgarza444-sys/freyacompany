@@ -21,3 +21,12 @@ The homepage is one evening told in seven acts. Daylight leads; candlelight is t
 - Files: `src/pages/index.astro`, `src/styles/dream.css`, `src/scripts/dream.ts`, art in `public/images/dream/` (cut out and compressed from the Canva exports with `python3 tools/dream-art/cutouts.py SOURCE_DIR public/images/dream`).
 - Saved looks live in the visitor's browser (`freya-saved-looks`) and are sent with the quote form as the `saved-looks` field.
 - Sitewide theme accents are at the end of `src/styles/global.css`.
+
+## Refinements (Dec 12, round 3)
+- Moving balloons are kept 24px clear of every word and control by `keepClear()` in `src/scripts/dream.ts` (checked every frame); a pointer touch nudges a balloon, which drifts back.
+- The HOME offer is a compact pill in the opening (auto-hides after the promo deadline); the preview-only staging note floats bottom-left.
+- Skip intro lives in the header on the homepage. The header turns translucent espresso with ivory lettering once the evening begins.
+- Veil: woven organza with a frayed hem passes behind the text; the pinned scroll is about half as long.
+- Garden: blush roses anchored off the edges; dusty rose deepens to green-black before the compact service links.
+- Candlelight: quote stands alone; subtle independent flames with glass reflections; a slow wandering glow on touch devices.
+- Portfolio: arrows on desktop, click a side card to centre it, keyboard arrows; saved-looks bar sits beside View Full Portfolio.
