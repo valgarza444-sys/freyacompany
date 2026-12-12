@@ -441,3 +441,20 @@ body { overflow-x: clip; }
 /* Seven header links: keep each on one line, and switch to the menu button until there is room. */
 .nav { gap: 1.5rem; } .nav a { white-space: nowrap; }
 @media (min-width: 900px) and (max-width: 1099px) { .nav { display: none; } .menu-toggle { display: inline-flex; } }
+
+/* ============================================================
+   Daydream theme, sitewide (Dec 2026): pearl, blush and sky accents
+   carried from the homepage onto every page.
+   ============================================================ */
+.site-header { background: linear-gradient(100deg, rgba(255,250,247,.88), rgba(253,238,245,.86) 50%, rgba(242,236,255,.86)); border-bottom-color: rgba(255,255,255,.9); box-shadow: 0 1px 0 rgba(184,154,94,.25); }
+main > section.section:first-child { background: linear-gradient(180deg, #dce9f8 0%, #f6e3ef 62%, var(--cream) 100%); position: relative; overflow: hidden; }
+main > section.section:first-child::before, main > section.section:first-child::after { content: ""; position: absolute; width: clamp(70px, 9vw, 130px); aspect-ratio: 260 / 306; background: url('/images/dream/balloon-pearl-pink.webp') center / contain no-repeat; top: 7%; right: 1.5%; opacity: .7; pointer-events: none; animation: bob 6s ease-in-out infinite; z-index: 0; }
+main > section.section:first-child::after { background-image: url('/images/dream/balloon-lilac.webp'); right: 8.5%; top: 52%; width: clamp(44px, 5vw, 80px); animation-delay: -3s; opacity: .55; }
+main > section.section:first-child > * { position: relative; z-index: 1; }
+@keyframes bob { 0%, 100% { transform: translateY(0) rotate(-3deg); } 50% { transform: translateY(-16px) rotate(3deg); } }
+@media (max-width: 640px) { main > section.section:first-child::before { top: 3%; right: 2%; opacity: .5; } main > section.section:first-child::after { display: none; } }
+.bg-alt { background: linear-gradient(180deg, #fbf3f2, #f6eef8); }
+.card { border-radius: 16px; background: linear-gradient(160deg, #fffdfb, #fdf3f7 60%, #f6f1fd); border-color: rgba(216, 195, 165, .45); }
+.site-footer { position: relative; }
+.site-footer::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 2px; background: linear-gradient(90deg, #f6c3d6, #d9c6f2, #b9d3f6, #f3dfb4, #f6c3d6); }
+@media (prefers-reduced-motion: reduce) { main > section.section:first-child::before, main > section.section:first-child::after { animation: none; } }

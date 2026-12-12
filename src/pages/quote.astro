@@ -127,6 +127,39 @@ const ig = site.social.instagram;
           <input id="inspiration" name="inspiration" type="file" accept="image/*" />
         </div>
 
+        <!-- Looks the visitor hearted on the homepage portfolio (saved in their browser). Shown only when there are some. -->
+        <div class="field saved-looks" id="saved-looks-field" hidden>
+          <label>Looks You Saved</label>
+          <ul class="saved-looks__list"></ul>
+          <input type="hidden" name="saved-looks" id="saved-looks" />
+        </div>
+        <style>
+          .saved-looks__list { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .5rem; }
+          .saved-looks__list li { display: inline-flex; align-items: center; gap: .4rem; padding: .45rem .5rem .45rem .9rem; border: 1px solid var(--line); border-radius: 999px; background: linear-gradient(135deg, #fffaf6, #fbe3ec); font-size: 1rem; }
+          .saved-looks__list button { border: 0; background: none; cursor: pointer; font-size: 1.1rem; line-height: 1; color: var(--muted); padding: .2rem .4rem; }
+        </style>
+        <script is:inline>
+          (function () {
+            var KEY = 'freya-saved-looks', box = document.getElementById('saved-looks-field');
+            if (!box) return;
+            var list = box.querySelector('ul'), input = document.getElementById('saved-looks'), looks = [];
+            try { looks = JSON.parse(localStorage.getItem(KEY) || '[]'); } catch (e) { looks = []; }
+            function draw() {
+              list.innerHTML = '';
+              looks.forEach(function (l, i) {
+                var li = document.createElement('li'), b = document.createElement('button');
+                li.textContent = '♥ ' + l.title;
+                b.type = 'button'; b.textContent = '×'; b.setAttribute('aria-label', 'Remove ' + l.title);
+                b.onclick = function () { looks.splice(i, 1); try { localStorage.setItem(KEY, JSON.stringify(looks)); } catch (e) {} draw(); };
+                li.appendChild(b); list.appendChild(li);
+              });
+              input.value = looks.map(function (l) { return l.title; }).join('; ');
+              box.hidden = looks.length === 0;
+            }
+            draw();
+          })();
+        </script>
+
         <!-- Filled in automatically: how this visitor first reached the site, and the first page they saw. -->
         <input type="hidden" name="found-us-automatic" id="found-auto" />
         <input type="hidden" name="first-page-viewed" id="first-page" />

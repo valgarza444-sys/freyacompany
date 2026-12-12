@@ -5,141 +5,244 @@ import Marquee from '../components/Marquee.astro';
 import PromoBanner from '../components/PromoBanner.astro';
 import site from '../data/site.json';
 import home from '../data/home.json';
+import '../styles/dream.css';
 
-const services = (await getCollection('services')).sort(
-  (a, b) => a.data.order - b.data.order
-);
-const featured = (await getCollection('portfolio'))
-  .filter((p) => p.data.featured)
-  .sort((a, b) => a.data.order - b.data.order)
-  .slice(0, 3);
+const services = (await getCollection('services')).sort((a, b) => a.data.order - b.data.order);
+const looks = (await getCollection('portfolio'))
+  .filter((p) => !p.data.cover.endsWith('.svg'))
+  .sort((a, b) => Number(b.data.featured) - Number(a.data.featured) || a.data.order - b.data.order);
 const ig = site.social.instagram;
-// Hero wordmark: first word in script, the rest in serif ("Freya" + "& Company")
 const [brandScript, ...brandRest] = site.name.split(' ');
+const D = '/images/dream';
+
+// Floating balloons in the opening sky: [image, left %, top %, size (vw), depth 1-3]
+const field: [string, number, number, number, number][] = [
+  ['pearl-pink', 6, 18, 9, 2], ['lilac', 16, 58, 12, 3], ['bubble', 27, 12, 6, 1],
+  ['chrome-rose', 74, 14, 10, 2], ['pearl', 86, 52, 13, 3], ['peach', 64, 66, 7, 1],
+  ['bubble', 90, 8, 5, 1], ['pearl-pink', 40, 74, 6, 1], ['lilac', 55, 6, 5, 1],
+  ['pearl', 3, 70, 7, 2],
+];
+// Balloons that drift across the oversized words in Act II
+const drifters: [string, number, number, number][] = [
+  ['chrome-rose', 12, 30, 11], ['bubble', 78, 18, 9], ['pearl-pink', 62, 64, 14], ['lilac', 30, 80, 8],
+];
+// Candle flame positions on the hero photograph (% of width, % of height)
+const flames = [[76, 57.6], [57.3, 71.4], [59, 79.4], [87.5, 78.3], [37.5, 75.4], [44.5, 72.9], [97.4, 66.6]];
 ---
 
 <Base title="Event Styling, Backdrops & Balloons in League City, TX">
-  <!-- Temporary: 2027 HOME promotion (removes itself after Dec 31, 2026) -->
   <PromoBanner />
 
-  <!-- Hero -->
-  <section class="hero">
-    <div class="hero__media"><img src={home.heroImage} srcset="/images/uploads/moody-candle-640.webp 640w, /images/uploads/moody-candle.webp 1024w" sizes="(max-width:640px) 60vw, 100vw" alt="" width="1024" height="1536" fetchpriority="high" /></div>
-    <div class="hero__frame"></div>
-    <div class="wrap hero__inner">
-      <span class="eyebrow" data-reveal style="--d:.1s">{home.heroEyebrow}</span>
-      <h1 class="hero__brand-title" data-reveal style="--d:.2s"><span class="hero__brand-script">{brandScript}</span> <span class="hero__brand-serif">{brandRest.join(' ')}</span></h1>
-<span class="hero__tagline" data-reveal style="--d:.35s">{site.tagline}</span>
-      <p data-reveal style="--d:.55s">{home.heroIntro}</p>
-      <p data-reveal style="--d:.72s; margin-top:2rem; display:flex; gap:1rem; flex-wrap:wrap;">
-        <a class="btn btn--gold" href={site.cta.href}>{site.cta.label}</a>
-        <a class="btn btn--ghost" href="/portfolio/">See Our Work</a>
-      </p>
+  <div class="dream" id="dream">
+    <!-- One sky for the whole page: daylight, golden hour, dusk, night -->
+    <div class="sky" aria-hidden="true">
+      <div class="sky__layer sky__day"><img src={`${D}/sky.webp`} srcset={`${D}/sky-sm.webp 800w, ${D}/sky.webp 1600w`} sizes="100vw" alt="" fetchpriority="high" /></div>
+      <div class="sky__layer sky__gold"></div>
+      <div class="sky__layer sky__dusk"></div>
+      <div class="sky__layer sky__night"><div class="stars"></div></div>
+      <svg class="moon" viewBox="0 0 120 120" aria-hidden="true">
+        <defs>
+          <linearGradient id="moon-g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fbe9c6" /><stop offset=".55" stop-color="#dcc08a" /><stop offset="1" stop-color="#b89a5e" /></linearGradient>
+        </defs>
+        <path d="M70 12a48 48 0 1 0 38 74A40 40 0 1 1 70 12z" fill="url(#moon-g)" />
+        <path d="M100 22l2 6 6 2-6 2-2 6-2-6-6-2 6-2z" fill="#f3dfb4" />
+        <path d="M112 46l1.2 3.4 3.4 1.2-3.4 1.2-1.2 3.4-1.2-3.4-3.4-1.2 3.4-1.2z" fill="#f3dfb4" />
+      </svg>
     </div>
-    <a class="scroll-cue" href="#intro">Discover<span aria-hidden="true"></span></a>
-  </section>
 
-  <!-- Marquee ribbon -->
-  <Marquee />
-
-  <!-- Who we style for -->
-  <section class="section bg-alt" id="who">
-    <div class="wrap">
-      <div class="center" style="margin-bottom:2.5rem;"><span class="eyebrow">How we can help</span><h2>Décor for business, real estate and life’s celebrations</h2></div>
-      <div class="grid grid--3">
-        <article class="card" style="border-top:3px solid var(--gold);"><h3>Business &amp; corporate events</h3><p>Professional, dependable décor for grand openings, ribbon cuttings, employee and client appreciation events and seasonal displays. Planned around your brand and your schedule, for one event or all year.</p><p style="margin-top:1rem;"><a class="textlink" href="/business-events/">Explore corporate décor</a></p></article>
-        <article class="card"><h3>Realtors &amp; homebuilders</h3><p>Closing-day HOME displays, open house and model home décor, and balloon stacks printed with your logo.</p><p style="margin-top:1rem;"><a class="textlink" href="/realtor-homebuilder-decor/">See realtor options</a></p></article>
-        <article class="card"><h3>Private celebrations</h3><p>Birthdays, showers, graduations and dinners, with custom backdrops, balloon décor and thoughtful details.</p><p style="margin-top:1rem;"><a class="textlink" href="/quote/">Tell us about your event</a></p></article>
-      </div>
-    </div>
-  </section>
-
-  <!-- Portfolio preview -->
-  {featured.length > 0 && (
-    <section class="section">
-      <div class="wrap">
-        <div class="center" style="margin-bottom:3rem;" data-reveal>
-          <span class="eyebrow">Recent Work</span>
-          <h2>Portfolio</h2>
-          <div class="ornament"><b>◆</b></div>
-        </div>
-        <div class="grid grid--3">
-          {featured.map((p, i) => (
-            <a class="tile" href="/portfolio/" data-reveal style={`--d:${i * 0.1}s`}>
-              <img src={p.data.cover} srcset={`${p.data.cover.replace('.webp','-640.webp')} 640w, ${p.data.cover} ${p.data.width}w`} sizes="(min-width:860px) 560px, 92vw" alt={p.data.alt ?? p.data.title} style={p.data.position ? `object-position:${p.data.position}` : undefined} loading="lazy" />
-              <figcaption>
-                {p.data.category && <span class="cat">{p.data.category}</span>}
-                <h3>{p.data.title}</h3>
-              </figcaption>
-            </a>
-          ))}
-        </div>
-        <p class="center" style="margin-top:3rem;" data-reveal><a class="btn btn--ghost" href="/portfolio/">View Full Portfolio</a></p>
-      </div>
-    </section>
-  )}
-
-  <!-- Google reviews (quoted from the Business Profile, December 2026) -->
-  <section class="section center">
-    <div class="wrap narrow">
-      <h2>From Google reviews</h2>
-      <blockquote class="review">“The setup was elegant, creative, and perfectly brought the vision to life.”</blockquote>
-      <blockquote class="review">“Amazing design and reasonable pricing!”</blockquote>
-    </div>
-  </section>
-
-  <!-- Intro -->
-  <section class="section" id="intro">
-    <div class="wrap narrow center" data-reveal>
-      <span class="script-accent" style="display:block;">Welcome</span>
-      <h2>{home.introHeading}</h2>
-      <div class="ornament"><b>◆</b></div>
-      <p style="color:var(--muted);">{home.introBody}</p>
-      <p><a class="btn btn--ghost" href="/about/">Our Story</a></p>
-    </div>
-  </section>
-
-  <!-- Philosophy pull-quote -->
-  <section class="section bg-dark center has-watermark">
-    <div class="watermark" aria-hidden="true"><span>Experience</span></div>
-    <div class="wrap" style="display:flex; justify-content:center;">
-      <p class="pullquote" data-reveal="scale">“{home.quote}”</p>
-    </div>
-  </section>
-
-  <!-- Services -->
-  <section class="section bg-alt">
-    <div class="wrap">
-      <div class="center" style="margin-bottom:3rem;" data-reveal>
-        <span class="eyebrow">What We Offer</span>
-        <h2>Services</h2>
-        <div class="ornament"><b>◆</b></div>
-      </div>
-      <div class="grid grid--3">
-        {services.map((s, i) => (
-          <article class="card" data-reveal style={`--d:${i * 0.08}s`}>
-            <span class="icon">{s.data.icon}</span>
-            <h3>{s.data.page ? <a href={s.data.page} style="color:inherit;text-decoration:none;">{s.data.title}</a> : s.data.title}</h3>
-            <p>{s.data.summary}</p>
-          </article>
+    <!-- ACT I · THE DAYDREAM -->
+    <section class="act act-daydream" id="daydream" aria-labelledby="dream-title">
+      <a class="skip-intro" href="#garden">Skip the intro</a>
+      <img class="dd-clouds dd-clouds--mid" src={`${D}/clouds-mid.webp`} alt="" aria-hidden="true" width="1800" height="640" />
+      <div class="balloon-field" aria-hidden="true">
+        {field.map(([b, x, y, s, z]) => (
+          <span class={`balloon d${z}`} style={`left:${x}%;top:${y}%;--s:${s}`}><img src={`${D}/balloon-${b}.webp`} alt="" width="260" height="306" /></span>
         ))}
       </div>
-      <p class="center" style="margin-top:3rem;" data-reveal><a class="btn btn--ghost" href="/services/">All Services</a></p>
-    </div>
-  </section>
+      <div class="hero-balloon" aria-hidden="true">
+        <img src={`${D}/balloon-hero.webp`} alt="" width="500" height="590" fetchpriority="high" />
+        <span class="hero-balloon__reflect">{brandScript}</span>
+      </div>
+      <div class="act-daydream__inner wrap">
+        <span class="eyebrow dd-reveal">{home.heroEyebrow}</span>
+        <h1 class="dream-title dd-reveal" id="dream-title"><span class="dream-title__script">{brandScript}</span> <span class="dream-title__serif">{brandRest.join(' ')}</span></h1>
+        <span class="dream-tagline dd-reveal">{site.tagline}</span>
+        <p class="dd-intro dd-reveal">{home.heroIntro}</p>
+        <p class="dd-ctas dd-reveal">
+          <a class="btn btn--pearl" href={site.cta.href}>{site.cta.label}</a>
+          <a class="btn btn--glass" href="#table">See Our Work</a>
+        </p>
+      </div>
+      <img class="dd-clouds dd-clouds--front" src={`${D}/clouds-front.webp`} alt="" aria-hidden="true" width="1800" height="640" />
+      <p class="dd-hint" aria-hidden="true">Tap a balloon to set it free</p>
+    </section>
 
-  <!-- CTA band -->
-  <section class="section bg-dark center has-watermark">
-    <div class="watermark" aria-hidden="true"><span>Cheers</span></div>
-    <div class="wrap narrow" data-reveal>
-      <span class="script-accent" style="display:block; margin-bottom:0.2rem;">Let's create</span>
-      <h2>{home.ctaHeading}</h2>
-      <div class="ornament"><b>◆</b></div>
-      <p style="color:rgba(255,249,240,0.85);">{home.ctaBody}</p>
-      <p style="margin-top:2rem; display:flex; gap:1rem; flex-wrap:wrap; justify-content:center;">
-        <a class="btn btn--gold" href={site.cta.href}>{site.cta.label}</a>
-        {ig && <a class="btn btn--ghost" href={`https://instagram.com/${ig}`} target="_blank" rel="noopener">Follow @{ig}</a>}
-      </p>
-    </div>
-  </section>
+    <!-- ACT II · SCALE -->
+    <section class="act act-scale" id="scale" aria-label="Created with intention">
+      <div class="giant" aria-hidden="true">
+        <span class="giant__line g1">Created</span>
+        <span class="giant__line g2"><em>with</em></span>
+        <span class="giant__line g3">Intention.</span>
+      </div>
+      <div class="drifters" aria-hidden="true">
+        {drifters.map(([b, x, y, s]) => (
+          <span class="drifter" style={`left:${x}%;top:${y}%;--s:${s}`}><img src={`${D}/balloon-${b}.webp`} alt="" loading="lazy" width="260" height="306" /></span>
+        ))}
+      </div>
+      <div class="lift" aria-hidden="true">
+        <img class="lift__balloon" src={`${D}/balloon-hero.webp`} alt="" loading="lazy" width="500" height="590" />
+        <svg class="lift__figure" viewBox="0 0 60 260" aria-hidden="true">
+          <path class="lift__string" d="M30 0 C26 60 36 120 31 182" fill="none" stroke="#8a6d32" stroke-width="1.6" />
+          <g fill="#3a2440">
+            <circle cx="29" cy="198" r="5.2" /><circle cx="32.4" cy="193.6" r="2.8" />
+            <path d="M26 203.5q3-1 6 0l2.4 15 8 32q-13.4 4-28.8 0l8-32z" />
+            <path d="M31.4 205.5l.6-24" stroke="#3a2440" stroke-width="2.2" stroke-linecap="round" />
+            <path d="M26.6 206l-5.5 13" stroke="#3a2440" stroke-width="2" stroke-linecap="round" />
+          </g>
+        </svg>
+      </div>
+      <div class="wrap scale__copy">
+        <p class="scale__note">Larger than life, down to the last detail. Every installation is designed for your space, your guests and the feeling you want them to remember.</p>
+      </div>
+    </section>
+
+    <!-- ACT III · THE VEIL -->
+    <section class="act act-veil" id="veil" aria-labelledby="veil-title">
+      <div class="veil__stage">
+        <img class="organza organza--back" src={`${D}/organza.webp`} alt="" aria-hidden="true" loading="lazy" width="1400" height="1500" />
+        <div class="veil__copy wrap narrow center">
+          <span class="script-accent veil__script">Where Details Tell the Story</span>
+          <h2 id="veil-title">{home.introHeading}</h2>
+          <div class="ornament"><b>◆</b></div>
+          <p>{home.introBody}</p>
+          <p><a class="btn btn--glass" href="/about/">Our Story</a></p>
+        </div>
+        <img class="organza organza--front" src={`${D}/organza.webp`} alt="" aria-hidden="true" loading="lazy" width="1400" height="1500" />
+      </div>
+    </section>
+
+    <div class="ribbon"><Marquee /></div>
+
+    <!-- ACT IV · THE GARDEN -->
+    <section class="act act-garden" id="garden" aria-labelledby="garden-title">
+      <img class="flora flora--left" src={`${D}/florals-left.webp`} alt="" aria-hidden="true" loading="lazy" width="900" height="1300" />
+      <img class="flora flora--right" src={`${D}/florals-right.webp`} alt="" aria-hidden="true" loading="lazy" width="900" height="1300" />
+      <div class="wrap garden__inner">
+        <div class="center garden__head">
+          <span class="eyebrow">How we can help</span>
+          <h2 id="garden-title">Décor for business, real estate and life’s celebrations</h2>
+        </div>
+        <div class="doors">
+          <a class="door" href="/business-events/">
+            <span class="door__arch" aria-hidden="true"></span>
+            <h3>Business &amp; corporate events</h3>
+            <p>Professional, dependable décor for grand openings, ribbon cuttings, employee and client appreciation events and seasonal displays. Planned around your brand and your schedule, for one event or all year.</p>
+            <span class="textlink">Explore corporate décor</span>
+          </a>
+          <a class="door" href="/realtor-homebuilder-decor/">
+            <span class="door__arch" aria-hidden="true"></span>
+            <h3>Realtors &amp; homebuilders</h3>
+            <p>Closing-day HOME displays, open house and model home décor, and balloon stacks printed with your logo.</p>
+            <span class="textlink">See realtor options</span>
+          </a>
+          <a class="door" href="/quote/">
+            <span class="door__arch" aria-hidden="true"></span>
+            <h3>Private celebrations</h3>
+            <p>Birthdays, showers, graduations and dinners, with custom backdrops, balloon décor and thoughtful details.</p>
+            <span class="textlink">Tell us about your event</span>
+          </a>
+        </div>
+        <div class="services-strip">
+          <span class="eyebrow">What We Offer</span>
+          <ul>
+            {services.map((s) => (
+              <li>
+                {s.data.page ? <a href={s.data.page}><span class="svc-icon" aria-hidden="true">{s.data.icon}</span><strong>{s.data.title}</strong><span>{s.data.summary}</span></a>
+                  : <div><span class="svc-icon" aria-hidden="true">{s.data.icon}</span><strong>{s.data.title}</strong><span>{s.data.summary}</span></div>}
+              </li>
+            ))}
+          </ul>
+          <p class="center"><a class="btn btn--glass" href="/services/">All Services</a></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACT V · CANDLELIGHT -->
+    <section class="act act-candle" id="candlelight" aria-labelledby="candle-title">
+      <div class="candle__photo">
+        <img src={home.heroImage} srcset="/images/uploads/moody-candle-640.webp 640w, /images/uploads/moody-candle.webp 1024w" sizes="(min-width: 900px) 46vw, 100vw" alt="Floating candles glowing in glass cylinders beside a greenery wall and blush baby's breath" width="1024" height="1536" loading="lazy" />
+        <div class="flames" aria-hidden="true">
+          {flames.map(([x, y], i) => <span class="flame" style={`left:${x}%;top:${y}%;--i:${i}`}></span>)}
+        </div>
+        <div class="candle__light" aria-hidden="true"></div>
+      </div>
+      <div class="candle__copy">
+        <span class="script-accent">Welcome</span>
+        <h2 id="candle-title" class="pullquote">“{home.quote}”</h2>
+        <div class="ornament"><b>◆</b></div>
+        <p>From a daydream to the last candle of the night, every piece is chosen with purpose, so your guests feel the difference long after the evening ends.</p>
+      </div>
+      <span class="candle-cursor" aria-hidden="true"></span>
+    </section>
+
+    <!-- ACT VI · THE TABLE -->
+    <section class="act act-table" id="table" aria-labelledby="table-title">
+      <div class="wrap center table__head">
+        <span class="eyebrow">Recent Work</span>
+        <h2 id="table-title">Portfolio</h2>
+        <p class="table__hint">Swipe through our real events. Tap the heart, or double-tap a photo, to save a look to your quote request.</p>
+      </div>
+      <div class="placecards">
+        {looks.map((p, i) => (
+          <figure class="placecard" data-look={p.id} data-title={p.data.title}>
+            <div class="placecard__img">
+              <img src={p.data.cover.replace('.webp', '-640.webp')} alt={p.data.alt ?? p.data.title} loading="lazy" width="640" height="800" style={p.data.position ? `object-position:${p.data.position}` : undefined} />
+              <span class="heart-pop" aria-hidden="true">♥</span>
+            </div>
+            <figcaption>
+              {p.data.category && <span class="cat">{p.data.category}</span>}
+              <h3>{p.data.title}</h3>
+            </figcaption>
+            <button class="heart" type="button" aria-pressed="false" aria-label={`Save “${p.data.title}” to my quote request`}><span aria-hidden="true">♥</span></button>
+          </figure>
+        ))}
+      </div>
+      <div class="saved-bar" hidden>
+        <p><span class="saved-count">0</span> saved <span class="saved-word">look</span>, ready to send with your request.</p>
+        <a class="btn btn--gold" href="/quote/#saved-looks-field">Add to my quote request</a>
+      </div>
+      <div class="wrap center">
+        <p><a class="btn btn--glass" href="/portfolio/">View Full Portfolio</a></p>
+        <div class="reviews">
+          <span class="eyebrow">From Google reviews</span>
+          <blockquote class="review-card">“The setup was elegant, creative, and perfectly brought the vision to life.”</blockquote>
+          <blockquote class="review-card">“Amazing design and reasonable pricing!”</blockquote>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACT VII · CURTAIN CALL -->
+    <section class="act act-curtain" id="curtain" aria-labelledby="curtain-title">
+      <div class="curtain__stage">
+        <div class="curtain__glow" aria-hidden="true"></div>
+        <div class="curtain__copy wrap narrow center">
+          <span class="script-accent">Let's create</span>
+          <h2 id="curtain-title">{home.ctaHeading}</h2>
+          <div class="ornament"><b>◆</b></div>
+          <p>{home.ctaBody}</p>
+          <p class="curtain__ctas">
+            <a class="btn btn--gold" href={site.cta.href}>{site.cta.label}</a>
+            {ig && <a class="btn btn--glass" href={`https://instagram.com/${ig}`} target="_blank" rel="noopener">Follow @{ig}</a>}
+          </p>
+        </div>
+        <img class="velvet velvet--left" src={`${D}/velvet.webp`} alt="" aria-hidden="true" loading="lazy" width="900" height="1500" />
+        <img class="velvet velvet--right" src={`${D}/velvet.webp`} alt="" aria-hidden="true" loading="lazy" width="900" height="1500" />
+      </div>
+    </section>
+  </div>
+
+  <script>
+    import { initDream } from '../scripts/dream';
+    initDream();
+  </script>
 </Base>
