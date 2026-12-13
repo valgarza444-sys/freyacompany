@@ -364,3 +364,5 @@ html.intro-done .site-header .skip-intro { opacity: 0; visibility: hidden; point
 @keyframes savedIn { from { opacity: 0; transform: translateY(6px); } }
 /* See Our Work: a touch more presence */
 .btn--work { border-color: rgba(160, 110, 70, .7) !important; color: #4a2c2e !important; background: rgba(255, 248, 242, .55) !important; font-weight: 600; box-shadow: 0 10px 24px -16px rgba(90, 40, 30, .6); }
+.veil__sign { display: flex; align-items: center; justify-content: center; gap: 1.1rem; flex-wrap: wrap; }
+.veil__sign .signature { font-family: var(--font-script); font-size: clamp(2rem, 1.6rem + 1.2vw, 2.6rem); color: #8f5a3a; line-height: 1; padding: .1em .15em; }

@@ -2,16 +2,9 @@
 // Nothing here depends on the visitor's clock: every visit gets the full daylight-to-candlelight arc.
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { initSavedLooks } from './saved-looks';
 
-const STORE = 'freya-saved-looks';
 const BUFFER = 24; // px kept clear around every word and control
-
-function readSaved(): { id: string; title: string }[] {
-  try { return JSON.parse(localStorage.getItem(STORE) || '[]'); } catch { return []; }
-}
-function writeSaved(list: { id: string; title: string }[]) {
-  try { localStorage.setItem(STORE, JSON.stringify(list)); } catch { /* storage unavailable: keep in memory only */ }
-}
 
 export function initDream() {
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -308,43 +301,7 @@ function initHeaderNight() {
 
 /* ---------------- Heart-a-look (works with or without motion) ---------------- */
 function initHearts() {
-  const cards = Array.from(document.querySelectorAll<HTMLElement>('.placecard'));
-  const bar = document.querySelector<HTMLElement>('.saved-bar');
-  const count = document.querySelector<HTMLElement>('.saved-count');
-  const word = document.querySelector<HTMLElement>('.saved-word');
-  let saved = readSaved();
-  const render = () => {
-    const ids = new Set(saved.map((s) => s.id));
-    cards.forEach((c) => c.querySelector('.heart')?.setAttribute('aria-pressed', String(ids.has(c.dataset.look || ''))));
-    if (bar && count && word) {
-      bar.hidden = saved.length === 0;
-      count.textContent = String(saved.length);
-      word.textContent = saved.length === 1 ? 'look' : 'looks';
-    }
-  };
-  const toggle = (card: HTMLElement, forceOn = false) => {
-    const id = card.dataset.look || '', title = card.dataset.title || id;
-    const has = saved.some((s) => s.id === id);
-    if (has && forceOn) return;
-    saved = has ? saved.filter((s) => s.id !== id) : [...saved, { id, title }];
-    writeSaved(saved);
-    render();
-    if (!has) {
-      const pop = card.querySelector('.heart-pop');
-      pop?.classList.remove('go'); void (pop as HTMLElement | null)?.offsetWidth; pop?.classList.add('go');
-    }
-  };
-  cards.forEach((card) => {
-    card.querySelector('.heart')?.addEventListener('click', () => toggle(card));
-    const img = card.querySelector<HTMLElement>('.placecard__img');
-    img?.addEventListener('dblclick', () => toggle(card, true));
-    let last = 0;
-    img?.addEventListener('touchend', (e) => {
-      const now = Date.now();
-      if (now - last < 320) { e.preventDefault(); toggle(card, true); last = 0; } else last = now;
-    });
-  });
-  render();
+  initSavedLooks('.placecard');
 }
 
 /* ---------------- Portfolio row: centre card lifts, arrows, click a side card to centre it ---------------- */

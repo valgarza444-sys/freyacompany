@@ -1,6 +1,6 @@
 ---
 title: Audio Guestbook
-summary: A vintage-style phone where guests leave heartfelt voice messages you'll keep forever.
+summary: "A vintage-style phone that captures the voices, laughter and heartfelt messages of the people who shared your celebration."
 icon: "☎"
 page: /audio-guestbook/
 order: 7

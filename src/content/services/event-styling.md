@@ -1,6 +1,6 @@
 ---
 title: Event Styling
-summary: Thoughtfully curated decorative elements, from statement backdrops and balloon installations to tablescapes and finishing touches, designed to create a cohesive and elevated atmosphere.
+summary: "Every celebration begins with a feeling. From the backdrop to the tables and finishing touches, I bring the design together to create that experience."
 icon: "✶"
 order: 6
 ---

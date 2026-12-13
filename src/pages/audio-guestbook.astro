@@ -5,7 +5,7 @@ import site from '../data/site.json';
 const desc = `Audio guestbook rental in League City & the Houston Bay Area: a vintage-style phone where guests record voice messages at weddings, showers, birthdays and business events. From ${site.name}.`;
 const faq = [
   ['How does an audio guestbook work?', 'Guests pick up the receiver, listen for the welcome greeting, leave their message after the tone and hang up when they\'re done.'],
-  ['Do I keep the recordings?', 'Yes. You receive every recording after the celebration.'],
+  ['Do I get to keep the recordings?', 'Absolutely. After your celebration, I’ll send you your guests’ recorded messages to keep and revisit whenever you like.'],
   ['What events is it good for?', 'Weddings, showers, milestone birthdays, anniversaries, retirements and business events, anywhere you want to keep guests\' words in their own voices.'],
   ['How much does it cost?', 'The audio guestbook is quoted with your event. Share your date and location and we\'ll send a personalized quote.'],
 ];
@@ -16,10 +16,10 @@ const faq = [
       <div>
         <span class="eyebrow">Audio Guestbook</span>
         <h1 class="h1-page">Audio guestbook rental</h1>
-        <p>A vintage-style phone where guests leave heartfelt voice messages. Instead of a few words in a book, you keep laughter, advice and well wishes in your guests' own voices, and you receive every recording after the celebration.</p>
-        <p style="margin-top:2rem;display:flex;gap:1rem;flex-wrap:wrap;"><a class="btn btn--gold" href="/quote/?service=Audio%20Guestbook">Check Availability</a><a class="btn btn--ghost" href="/services/">All Services</a></p>
+        <p>Some memories are best heard. Our vintage-style audio guestbook captures the laughter, stories, advice and heartfelt messages of your guests, in the voices you know and love.</p>
+        <p style="margin-top:2rem;display:flex;gap:1rem;flex-wrap:wrap;"><a class="btn btn--gold" href="/quote/?service=Audio%20Guestbook">Request a Quote</a><a class="btn btn--ghost" href="/services/">All Services</a></p>
       </div>
-      <img src="/images/portfolio/audio-guestbook-phone.webp" alt="White vintage-style rotary telephone audio guestbook beside a sign with recording instructions on a styled event table" width="600" height="450" style="width:100%;height:auto;" fetchpriority="high" />
+      <img class="photo-feather" src="/images/portfolio/audio-guestbook-phone.webp" alt="White vintage-style rotary telephone audio guestbook beside a sign with recording instructions on a styled event table" width="600" height="450" style="width:100%;height:auto;" fetchpriority="high" />
     </div>
   </section>
 
@@ -30,9 +30,9 @@ const faq = [
         <li>Guests pick up the receiver and listen for the welcome greeting.</li>
         <li>After the tone, they leave a message for you.</li>
         <li>They hang up when they're done, and the next guest can begin.</li>
-        <li>After the celebration, you receive every recording.</li>
+        <li>After your celebration, I’ll send you your guests’ recorded messages.</li>
       </ol>
-      <p>A printed sign with simple instructions sits beside the phone, so guests know just what to do.</p>
+      <p>Every Audio Guestbook booking includes a guest instruction sign beside the phone, so guests know just what to do.</p>
     </div>
   </section>
 
@@ -42,16 +42,25 @@ const faq = [
       <div class="grid grid--3" style="margin-top:1.5rem;">
         <article class="card"><h3>Weddings and showers</h3><p>Messages from family and friends you can listen to for years to come.</p></article>
         <article class="card"><h3>Milestones</h3><p>Birthdays, anniversaries, graduations and retirements, captured in voices instead of signatures.</p></article>
-        <article class="card"><h3>Business events</h3><p>A memorable guest moment at appreciation events, open houses and celebrations. <a class="textlink" href="/business-events/">Corporate décor</a></p></article>
+        <article class="card"><h3>Business events</h3><p>Give employees and guests a personal way to celebrate the people behind your business. Capture messages of appreciation, favorite memories and well wishes at retirement celebrations, company anniversaries and employee recognition events. <a class="textlink" href="/business-events/">Corporate décor</a></p></article>
       </div>
     </div>
   </section>
 
+  <section class="section keepsake">
+    <div class="wrap narrow center">
+      <span class="eyebrow">For private and corporate clients</span>
+      <h2>More than a recording.</h2>
+      <div class="ornament"><b>◆</b></div>
+      <p>Bring your memories to life with a personalized keepsake video. By combining your guests’ recorded messages with the photographs and video clips you provide, I can create something uniquely yours to watch, listen to and revisit long after the celebration.</p>
+      <p><em>Available as an optional upgrade. Custom pricing upon request.</em></p>
+    </div>
+  </section>
   <section class="section bg-alt">
     <div class="wrap narrow">
       <h2>Questions</h2>
       {faq.map(([q, a]) => <details style="border-bottom:1px solid var(--line);padding:1rem 0;"><summary style="cursor:pointer;font-weight:600;">{q}</summary><p style="margin-top:.75rem;">{a}</p></details>)}
-      <p class="center" style="margin-top:2.5rem;"><a class="btn btn--gold" href="/quote/?service=Audio%20Guestbook">Check Availability</a></p>
+      <p class="center" style="margin-top:2.5rem;"><a class="btn btn--gold" href="/quote/?service=Audio%20Guestbook">Request a Quote</a></p>
     </div>
   </section>
 
