@@ -169,11 +169,16 @@ export function initDream() {
     const room = side < 0 ? left - 24 - edge : window.innerWidth - right - 24 - edge;
     return room >= 0 ? 0 : side < 0 ? room : -room;
   };
-  // closed: each panel is drawn in from its outer edge until its narrowest point nearly meets the centre
-  const closed = (el: Element) => gsap.utils.clamp(1, 1.8, (window.innerWidth / 2 - 30) / (W(el) * 0.41));
-  const ct = gsap.timeline({ scrollTrigger: { trigger: '.curtain__stage', start: 'top top', end: small ? '+=80%' : '+=110%', pin: true, scrub: 1.4, invalidateOnRefresh: true, anticipatePin: 1 } });
-  ct.fromTo('.velvet--left', { x: 0, scaleX: (_i: number, el: Element) => closed(el), transformOrigin: '0% 50%' }, { x: (_i: number, el: Element) => clearX(el, -1), scaleX: 1, ease: 'power2.inOut', duration: 1 }, 0.12)
-    .fromTo('.velvet--right', { x: 0, scaleX: (_i: number, el: Element) => closed(el), transformOrigin: '100% 50%' }, { x: (_i: number, el: Element) => clearX(el, 1), scaleX: 1, ease: 'power2.inOut', duration: 1 }, 0.12)
+    const ct = gsap.timeline({ scrollTrigger: { trigger: '.curtain__stage', start: 'top top', end: small ? '+=80%' : '+=110%', pin: true, scrub: 1.4, invalidateOnRefresh: true, anticipatePin: 1 } });
+  // closed flat panels draw apart, gathering (compressing) toward each side, then hand over to the full drapes
+  const flatEnd = (el: Element) => gsap.utils.clamp(0.12, 1, (W(el) * 0.5) / (window.innerWidth * 0.505));
+  ct.set('.velvet', { opacity: 0 }, 0)
+    .fromTo('.drape--left', { scaleX: 1, x: 0 }, { scaleX: (_i: number) => flatEnd(document.querySelector('.velvet--left')!), x: 0, ease: 'power1.inOut', duration: 1 }, 0.12)
+    .fromTo('.drape--right', { scaleX: 1, x: 0 }, { scaleX: (_i: number) => flatEnd(document.querySelector('.velvet--right')!), x: 0, ease: 'power1.inOut', duration: 1 }, 0.12)
+    .fromTo('.velvet--left', { x: (_i: number, el: Element) => clearX(el, -1) }, { x: (_i: number, el: Element) => clearX(el, -1), duration: 0.01 }, 0.12)
+    .fromTo('.velvet--right', { x: (_i: number, el: Element) => clearX(el, 1) }, { x: (_i: number, el: Element) => clearX(el, 1), duration: 0.01 }, 0.12)
+    .to('.velvet', { opacity: 1, ease: 'sine.inOut', duration: 0.42 }, 0.7)
+    .to('.drape', { opacity: 0, ease: 'sine.in', duration: 0.36 }, 0.82)
     .fromTo('.curtain__glow', { opacity: 0.1, scale: 0.6 }, { opacity: 1, scale: 1, ease: 'none', duration: 1 }, 0.12)
     .fromTo('.curtain__copy', { opacity: 0, y: 24 }, { opacity: 1, y: 0, ease: 'power2.out', duration: 0.3 }, 1.14)
     .to({}, { duration: 0.15 });
@@ -292,7 +297,9 @@ function initHeaderNight() {
     const header = document.querySelector('.site-header')?.getBoundingClientRect().bottom ?? 80;
     const links = document.querySelector('.svc-links');
     const top = (links ?? candle).getBoundingClientRect().top;
-    root.classList.toggle('header-night', top <= window.innerHeight * 0.88 && dream.getBoundingClientRect().bottom > header);
+    root.classList.toggle('header-night', top <= window.innerHeight * 0.88); void dream;
+    const garden = document.querySelector('#garden');
+    if (garden) root.classList.toggle('intro-done', garden.getBoundingClientRect().top <= header + 4);
   };
   window.addEventListener('scroll', update, { passive: true });
   window.addEventListener('resize', update);

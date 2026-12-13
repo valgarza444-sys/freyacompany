@@ -8,3 +8,8 @@
 - Candlelight: one smoothed cursor light from the dark foliage through services, quote and candles, fading into the portfolio; ambient drift on touch. Candle photo feathered with an ellipse.
 - Saved looks: compact espresso bar with heart, count and gold link.
 - Curtains: supplied full velvet panels; stage holds while they part from nearly closed to the sides, text appears only when clear.
+
+## Round 6 — final refinements
+- Curtain: supplied closed velvet split into two flat panels; they part and gather toward the sides, then hand over to the full drapes. No centre diamond. Footer line removed, footer matches the stage.
+- Header: blurred, feathered lower edge; Skip intro fades out once the garden is reached; night styling holds through the footer.
+- Sprig moved further left; service card links share a baseline; branded round portfolio arrows; saved look + View Full Portfolio centred; See Our Work more prominent and jumps to the portfolio.

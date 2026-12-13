@@ -14,7 +14,7 @@ const isActive = (href: string) =>
   href === '/' ? path === '/' : path.startsWith(href);
 ---
 
-<header class="site-header">
+<header class={`site-header${path === '/' ? ' site-header--home' : ''}`}>
   <div class="wrap bar">
     <a class="brand brand--lockup" href="/" aria-label={`${site.name} — home`}>
       <img class="brand__logo" src="/images/logo/freya-logo-header.webp" width="589" height="168" alt={site.name} />

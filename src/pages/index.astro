@@ -65,7 +65,7 @@ const flames = [[76, 57.6], [57.3, 71.4], [59, 79.4], [87.5, 78.3], [37.5, 75.4]
         <p class="dd-intro dd-reveal">{home.heroIntro}</p>
         <p class="dd-ctas dd-reveal">
           <a class="btn btn--pearl" href={site.cta.href}>{site.cta.label}</a>
-          <a class="btn btn--glass" href="#table">See Our Work</a>
+          <a class="btn btn--glass btn--work" href="#table">See Our Work</a>
         </p>
         {showPromo && (
           <p class="promo-pill dd-reveal" id="promo-pill" data-until={promoUntil}>
@@ -224,6 +224,8 @@ const flames = [[76, 57.6], [57.3, 71.4], [59, 79.4], [87.5, 78.3], [37.5, 75.4]
             {ig && <a class="btn btn--glass" href={`https://instagram.com/${ig}`} target="_blank" rel="noopener">Follow @{ig}</a>}
           </p>
         </div>
+        <span class="drape drape--left" aria-hidden="true"></span>
+        <span class="drape drape--right" aria-hidden="true"></span>
         <img class="velvet velvet--left" src={`${D}/curtain-l.webp`} alt="" aria-hidden="true" loading="lazy" width="768" height="1024" />
         <img class="velvet velvet--right" src={`${D}/curtain-r.webp`} alt="" aria-hidden="true" loading="lazy" width="768" height="1024" />
       </div>

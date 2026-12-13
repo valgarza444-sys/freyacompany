@@ -319,6 +319,48 @@ html.header-night .site-header { background: rgba(27, 18, 13, .62) !important; b
 .brand__logo { transition: opacity .6s ease; }
 .header-night .site-header .brand__logo:not(.brand__logo--ivory) { opacity: 0; }
 .header-night .site-header .brand__logo--ivory { opacity: 1; }
-.header-night .site-header::after { background: linear-gradient(rgba(27,18,13,.45), rgba(27,18,13,0)); }
+.header-night .site-header::after { background: linear-gradient(rgba(27,18,13,.6), rgba(27,18,13,0)); }
 .header-night .mobile-nav { background: rgba(27, 18, 13, .95); }
 .header-night .mobile-nav a { color: #fff4e6; }
+
+/* ---------- Round 6 ---------- */
+/* closed opera curtain: two flat velvet panels that gather toward the sides, handing over to the full drapes */
+.drape { position: absolute; top: 0; bottom: 0; width: 50.5%; z-index: 2; pointer-events: none; display: none; background-size: cover; background-repeat: no-repeat; }
+.drape--left { left: 0; background-image: url(/images/dream/curtain-closed-l.webp); background-position: right center; transform-origin: 0 50%; }
+.drape--right { right: 0; background-image: url(/images/dream/curtain-closed-r.webp); background-position: left center; transform-origin: 100% 50%; }
+.drape::after { content: ""; position: absolute; top: 0; bottom: 0; width: 18%; pointer-events: none; }
+.drape--left::after { right: 0; background: linear-gradient(90deg, transparent, rgba(10, 2, 3, .45)); }
+.drape--right::after { left: 0; background: linear-gradient(270deg, transparent, rgba(10, 2, 3, .45)); }
+.dream-motion .drape { display: block; }
+.drape { -webkit-mask-image: linear-gradient(transparent 0, #000 9%, #000 86%, transparent); mask-image: linear-gradient(transparent 0, #000 9%, #000 86%, transparent); }
+.curtain__copy { z-index: 3; }
+.velvet { filter: brightness(.9) saturate(1.2); }
+.act-curtain::after { display: none; }
+.act-curtain { background: #160f0b; }
+body:has(.act-curtain) .site-footer { background: #160f0b; }
+body:has(.act-curtain) .site-footer::before { display: none; }
+/* header: Skip intro steps away once the introduction is over */
+.site-header .skip-intro { transition: opacity .5s ease, visibility .5s; }
+html.intro-done .site-header .skip-intro { opacity: 0; visibility: hidden; pointer-events: none; }
+/* service cards: links rest on a shared baseline */
+.doors { align-items: stretch; }
+.door { display: flex; flex-direction: column; }
+.door .textlink { margin-top: auto; padding-top: 1.1rem; align-self: center; }
+.bloom--sprig { margin-left: -5vw; }
+@media (max-width: 900px) { .bloom--sprig { margin-left: -7vw; } }
+/* portfolio controls */
+.placecards-wrap { position: relative; }
+.pc-arrow { display: none; }
+@media (min-width: 760px) and (hover: hover) {
+  .pc-arrow { display: grid; place-items: center; position: absolute; top: 42%; z-index: 4; width: 52px; height: 52px; padding: 0; border-radius: 50%;
+    border: 1px solid rgba(233, 207, 166, .55); background: rgba(27, 18, 13, .62); color: var(--champ); font: 300 1.9rem/1 var(--font-display);
+    cursor: pointer; backdrop-filter: blur(8px); transition: background .3s ease, transform .3s ease, color .3s ease; }
+  .pc-arrow:hover, .pc-arrow:focus-visible { background: var(--champ); color: #1b120d; transform: scale(1.06); }
+  .pc-prev { left: max(1.5rem, calc(50% - 34rem)); }
+  .pc-next { right: max(1.5rem, calc(50% - 34rem)); }
+}
+.table__actions { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: .9rem 1.2rem; margin: 2rem auto 0; padding-inline: 1rem; text-align: center; }
+.saved-bar { animation: savedIn .5s ease both; }
+@keyframes savedIn { from { opacity: 0; transform: translateY(6px); } }
+/* See Our Work: a touch more presence */
+.btn--work { border-color: rgba(160, 110, 70, .7) !important; color: #4a2c2e !important; background: rgba(255, 248, 242, .55) !important; font-weight: 600; box-shadow: 0 10px 24px -16px rgba(90, 40, 30, .6); }

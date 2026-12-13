@@ -449,7 +449,8 @@ body { overflow-x: clip; }
    carried from the homepage onto every page.
    ============================================================ */
 .site-header { background: linear-gradient(100deg, rgba(255,250,247,.8), rgba(253,240,240,.76) 50%, rgba(250,238,228,.78)); border-bottom: 0; box-shadow: none; backdrop-filter: blur(14px) saturate(1.1); }
-.site-header::after { content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 18px; pointer-events: none; background: linear-gradient(rgba(252,242,236,.5), rgba(252,242,236,0)); transition: background .6s ease; }
+.site-header::after { content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 34px; pointer-events: none; background: linear-gradient(rgba(252,242,236,.55), rgba(252,242,236,0)); backdrop-filter: blur(8px);
+  -webkit-mask-image: linear-gradient(#000, transparent); mask-image: linear-gradient(#000, transparent); transition: background .6s ease; }
 .site-header.scrolled { box-shadow: none; }
 .menu-toggle { border-color: rgba(184,154,94,.55); border-radius: 999px; padding: .55rem 1.1rem; }
 main > section.section:first-child { background: linear-gradient(180deg, rgba(255,249,240,.42) 0%, rgba(255,246,240,.82) 55%, var(--cream) 100%), url('/images/dream/sky-sm.webp') center 35% / cover; position: relative; overflow: hidden; }
