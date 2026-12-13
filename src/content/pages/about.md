@@ -1,7 +1,7 @@
 ---
 title: About Freya & Company
 intro: Refined, romantic, and timeless event styling — defined by detail.
-image: /images/uploads/about-photo.webp
+image: /images/about-emblem.webp
 ---
 Hi, I'm Valerie, founder of Freya & Company.
 
