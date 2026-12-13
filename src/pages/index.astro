@@ -45,8 +45,11 @@ const flames = [[76, 57.6], [57.3, 71.4], [59, 79.4], [87.5, 78.3], [37.5, 75.4]
       <div class="sky__layer sky__gold"></div>
       <div class="sky__layer sky__rose"></div>
       <div class="sky__layer sky__night"><img src={`${D}/evening.webp`} alt="" loading="lazy" /></div>
+      <div class="lantern"><img src={`${D}/evening.webp`} alt="" loading="lazy" /></div>
       <div class="sky__grain"></div>
     </div>
+
+    <span class="candle-cursor" aria-hidden="true"></span>
 
     <!-- ACT I · THE DAYDREAM -->
     <section class="act act-daydream" id="daydream" aria-labelledby="dream-title">
@@ -97,8 +100,8 @@ const flames = [[76, 57.6], [57.3, 71.4], [59, 79.4], [87.5, 78.3], [37.5, 75.4]
       <div class="veil__stage">
         <img class="chiffon" src={`${D}/chiffon.webp`} alt="" aria-hidden="true" loading="lazy" width="900" height="1350" />
         <div class="veil__copy wrap narrow center">
-          <span class="script-accent veil__script">Where Details Tell the Story</span>
-          <h2 id="veil-title">{home.introHeading}</h2>
+          <p class="veil__script">Where Details<br /> Tell the Story</p>
+          <h2 id="veil-title" class="veil__title">{home.introHeading}</h2>
           <div class="ornament"><b>◆</b></div>
           <p>{home.introBody}</p>
           <p><a class="btn btn--glass" href="/about/">Our Story</a></p>
@@ -136,7 +139,10 @@ const flames = [[76, 57.6], [57.3, 71.4], [59, 79.4], [87.5, 78.3], [37.5, 75.4]
             <span class="textlink">Tell us about your event</span>
           </a>
         </div>
-        <div class="bloom bloom--ranunculus" aria-hidden="true"><img src={`${D}/flora-ranunculus.webp`} alt="" loading="lazy" width="1100" height="739" /></div>
+        <div class="bloom-row" aria-hidden="true">
+          <div class="bloom bloom--sprig"><img src={`${D}/flora-ranunculus-small.webp`} alt="" loading="lazy" width="760" height="713" /></div>
+          <div class="bloom bloom--ranunculus"><img src={`${D}/flora-ranunculus.webp`} alt="" loading="lazy" width="1100" height="739" /></div>
+        </div>
         <nav class="svc-links" aria-label="What we offer">
           <span class="eyebrow">What We Offer</span>
           <ul>
@@ -160,7 +166,6 @@ const flames = [[76, 57.6], [57.3, 71.4], [59, 79.4], [87.5, 78.3], [37.5, 75.4]
         <div class="ornament"><b>◆</b></div>
         <p>From a daydream to the last candle of the night, every piece is chosen with purpose, so your guests feel the difference long after the evening ends.</p>
       </div>
-      <span class="candle-cursor" aria-hidden="true"></span>
     </section>
 
     <!-- ACT VI · THE TABLE -->
@@ -191,8 +196,9 @@ const flames = [[76, 57.6], [57.3, 71.4], [59, 79.4], [87.5, 78.3], [37.5, 75.4]
       </div>
       <div class="table__actions">
       <div class="saved-bar" hidden>
-        <p><span class="saved-count">0</span> saved <span class="saved-word">look</span>, ready to send with your request.</p>
-        <a class="btn btn--gold" href="/quote/#saved-looks-field">Add to my quote request</a>
+        <span class="saved-bar__heart" aria-hidden="true">♥</span>
+        <p><span class="saved-count">0</span> saved <span class="saved-word">look</span></p>
+        <a class="saved-bar__go" href="/quote/#saved-looks-field">Add to my quote request <span aria-hidden="true">→</span></a>
       </div>
         <a class="btn btn--glass" href="/portfolio/">View Full Portfolio</a>
       </div>
@@ -218,8 +224,8 @@ const flames = [[76, 57.6], [57.3, 71.4], [59, 79.4], [87.5, 78.3], [37.5, 75.4]
             {ig && <a class="btn btn--glass" href={`https://instagram.com/${ig}`} target="_blank" rel="noopener">Follow @{ig}</a>}
           </p>
         </div>
-        <img class="velvet velvet--left" src={`${D}/velvet-l.webp`} alt="" aria-hidden="true" loading="lazy" width="512" height="1536" />
-        <img class="velvet velvet--right" src={`${D}/velvet-r.webp`} alt="" aria-hidden="true" loading="lazy" width="512" height="1536" />
+        <img class="velvet velvet--left" src={`${D}/curtain-l.webp`} alt="" aria-hidden="true" loading="lazy" width="768" height="1024" />
+        <img class="velvet velvet--right" src={`${D}/curtain-r.webp`} alt="" aria-hidden="true" loading="lazy" width="768" height="1024" />
       </div>
     </section>
   </div>

@@ -18,6 +18,7 @@ const isActive = (href: string) =>
   <div class="wrap bar">
     <a class="brand brand--lockup" href="/" aria-label={`${site.name} — home`}>
       <img class="brand__logo" src="/images/logo/freya-logo-header.webp" width="589" height="168" alt={site.name} />
+      {path === '/' && <img class="brand__logo brand__logo--ivory" src="/images/logo/freya-logo-header-ivory.webp" width="589" height="168" alt="" aria-hidden="true" />}
     </a>
 
     <nav class="nav" aria-label="Primary">

@@ -191,7 +191,9 @@ a { color: inherit; }
 .brand__mark { width: 42px; height: 42px; color: var(--gold); flex: none; }
 .brand__mark text { font-family: var(--font-display); }
 .brand__text { line-height: 1.05; }
-.brand__logo { display: block; height: clamp(44px, 1.8rem + 2.2vw, 68px); width: auto; }
+.brand { flex: none; }
+.brand--lockup { position: relative; }
+.brand__logo { display: block; height: clamp(46px, 2rem + 1.9vw, 66px); width: auto; max-width: none; aspect-ratio: 589 / 168; object-fit: contain; }
 .nav { display: none; gap: 2rem; align-items: center; }
 .nav a:not(.btn) { font-family: var(--font-body); text-decoration: none; font-size: 0.78rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink); opacity: 0.8; }
 .nav a:not(.btn):hover, .nav a:not(.btn)[aria-current="page"] { opacity: 1; color: var(--gold-ink); }
@@ -446,7 +448,10 @@ body { overflow-x: clip; }
    Daydream theme, sitewide (Dec 2026): pearl, blush and sky accents
    carried from the homepage onto every page.
    ============================================================ */
-.site-header { background: linear-gradient(100deg, rgba(255,250,247,.88), rgba(253,238,245,.86) 50%, rgba(250,236,226,.86)); border-bottom-color: rgba(255,255,255,.9); box-shadow: 0 1px 0 rgba(184,154,94,.25); }
+.site-header { background: linear-gradient(100deg, rgba(255,250,247,.8), rgba(253,240,240,.76) 50%, rgba(250,238,228,.78)); border-bottom: 0; box-shadow: none; backdrop-filter: blur(14px) saturate(1.1); }
+.site-header::after { content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 18px; pointer-events: none; background: linear-gradient(rgba(252,242,236,.5), rgba(252,242,236,0)); transition: background .6s ease; }
+.site-header.scrolled { box-shadow: none; }
+.menu-toggle { border-color: rgba(184,154,94,.55); border-radius: 999px; padding: .55rem 1.1rem; }
 main > section.section:first-child { background: linear-gradient(180deg, rgba(255,249,240,.42) 0%, rgba(255,246,240,.82) 55%, var(--cream) 100%), url('/images/dream/sky-sm.webp') center 35% / cover; position: relative; overflow: hidden; }
 main > section.section:first-child::before, main > section.section:first-child::after { content: ""; position: absolute; width: clamp(70px, 9vw, 130px); aspect-ratio: 420 / 470; background: url('/images/dream/b-pink.webp') center / contain no-repeat; top: 7%; right: 1.5%; opacity: .7; pointer-events: none; animation: bob 6s ease-in-out infinite; z-index: 0; }
 main > section.section:first-child::after { background-image: url('/images/dream/b-clear.webp'); right: 8.5%; top: 52%; width: clamp(44px, 5vw, 80px); animation-delay: -3s; opacity: .55; }

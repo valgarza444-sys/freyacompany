@@ -80,9 +80,10 @@ export function initDream() {
 
   /* ---------------- Act II · scale (balloons pass behind the words) ---------------- */
   const st2 = { trigger: '#scale', start: 'top bottom', end: 'bottom top', scrub: true };
-  gsap.fromTo('.giant .g1', { xPercent: 14 }, { xPercent: -10, ease: 'none', scrollTrigger: st2 });
-  gsap.fromTo('.giant .g2', { xPercent: -8 }, { xPercent: 8, ease: 'none', scrollTrigger: st2 });
-  gsap.fromTo('.giant .g3', { xPercent: -12 }, { xPercent: 8, ease: 'none', scrollTrigger: st2 });
+  // gentle editorial drift, small enough that no letter ever leaves the frame
+  gsap.fromTo('.giant .g1', { xPercent: 3 }, { xPercent: -3, ease: 'none', scrollTrigger: st2 });
+  gsap.fromTo('.giant .g2', { xPercent: -4 }, { xPercent: 4, ease: 'none', scrollTrigger: st2 });
+  gsap.fromTo('.giant .g3', { xPercent: -3 }, { xPercent: 3, ease: 'none', scrollTrigger: st2 });
   const drifters = gsap.utils.toArray<HTMLElement>('.drifter');
   drifters.forEach((d, i) => {
     const av = d.querySelector<HTMLElement>('.avoid');
@@ -96,7 +97,7 @@ export function initDream() {
 
   /* ---------------- Act III · the veil: the chiffon drifts slowly behind the words ---------------- */
   gsap.to('.chiffon', { y: -14, rotation: 1.2, scale: 1.02, duration: 9, ease: 'sine.inOut', yoyo: true, repeat: -1 });
-  gsap.fromTo('.chiffon', { yPercent: 6, xPercent: -4, opacity: 0.4 }, { yPercent: -6, xPercent: 2, opacity: 1, ease: 'none', scrollTrigger: { trigger: '#veil', start: 'top bottom', end: 'bottom top', scrub: 1.2 } });
+  gsap.fromTo('.chiffon', { yPercent: 4, xPercent: -3, opacity: 0.4 }, { yPercent: -4, xPercent: 2, opacity: 1, ease: 'none', scrollTrigger: { trigger: '#veil', start: 'top bottom', end: 'bottom top', scrub: 1.2 } });
   gsap.from('.veil__copy > *', { y: 26, opacity: 0, duration: 1.1, stagger: 0.1, ease: 'power3.out', scrollTrigger: { trigger: '#veil', start: 'top 75%' } });
 
   /* ---------------- Ribbon: speed follows scrolling ---------------- */
@@ -111,9 +112,12 @@ export function initDream() {
   }
 
   /* ---------------- Act IV · the garden ---------------- */
-  // the blooms emerge gradually as the visitor arrives, then breathe very gently
-  gsap.fromTo('.bloom--baccara img', { opacity: 0, x: -50, scale: 0.94 }, { opacity: 1, x: 0, scale: 1, ease: 'none', transformOrigin: '0% 50%', scrollTrigger: { trigger: '.bloom--baccara', start: 'top 95%', end: 'top 35%', scrub: 1 } });
-  gsap.fromTo('.bloom--ranunculus img', { opacity: 0, x: 50, scale: 0.94 }, { opacity: 1, x: 0, scale: 1, ease: 'none', transformOrigin: '100% 60%', scrollTrigger: { trigger: '.bloom--ranunculus', start: 'top 95%', end: 'top 45%', scrub: 1 } });
+  // the blooms grow into the scene from their own side, then breathe very gently
+  const grow = (sel: string, x: number, rot: number, origin: string, trig: string, start: string, end: string) =>
+    gsap.fromTo(sel, { opacity: 0, x, rotation: rot, scale: 0.86 }, { opacity: 1, x: 0, rotation: 0, scale: 1, transformOrigin: origin, ease: 'power1.out', scrollTrigger: { trigger: trig, start, end, scrub: 1.2 } });
+  grow('.bloom--baccara img', -60, -6, '0% 50%', '.bloom--baccara', 'top 95%', 'top 40%');
+  grow('.bloom--ranunculus img', 60, 5, '100% 80%', '.bloom-row', 'top 95%', 'top 45%');
+  grow('.bloom--sprig img', -40, -9, '0% 100%', '.bloom-row', 'top 80%', 'top 30%');
   gsap.to('.bloom', { rotation: 0.8, duration: 6, ease: 'sine.inOut', yoyo: true, repeat: -1, transformOrigin: '50% 100%', stagger: 1.5 });
   gsap.from('.door', { y: 40, opacity: 0, duration: 1.1, ease: 'power3.out', stagger: 0.14, scrollTrigger: { trigger: '.doors', start: 'top 85%' } });
   gsap.from('.svc-links li', { y: 20, opacity: 0, duration: 0.7, ease: 'power2.out', stagger: 0.05, scrollTrigger: { trigger: '.svc-links', start: 'top 88%' } });
@@ -121,7 +125,6 @@ export function initDream() {
   /* ---------------- Act V · candlelight ---------------- */
   const candle = document.querySelector<HTMLElement>('#candlelight');
   const photo = document.querySelector<HTMLElement>('.candle__photo');
-  const cursor = document.querySelector<HTMLElement>('.candle-cursor');
   if (candle && photo) {
     gsap.from('.candle__copy > *', { y: 30, opacity: 0, duration: 1.2, stagger: 0.12, ease: 'power3.out', scrollTrigger: { trigger: candle, start: 'top 60%' } });
     // the room comes alive as the visitor arrives
@@ -133,11 +136,11 @@ export function initDream() {
       photo.style.setProperty('--ly', `${((clientY - r.top) / r.height) * 100}%`);
     };
     if (fine) {
-      const cx = cursor ? gsap.quickTo(cursor, 'x', { duration: 0.25, ease: 'power3' }) : null;
-      const cy = cursor ? gsap.quickTo(cursor, 'y', { duration: 0.25, ease: 'power3' }) : null;
-      candle.addEventListener('pointermove', (e) => { light(e.clientX, e.clientY); cx?.(e.clientX); cy?.(e.clientY); }, { passive: true });
-      candle.addEventListener('pointerenter', () => candle.classList.add('is-lit'));
-      candle.addEventListener('pointerleave', () => { candle.classList.remove('is-lit'); photo.style.removeProperty('--lx'); photo.style.removeProperty('--ly'); });
+      candle.addEventListener('pointermove', (e) => { light(e.clientX, e.clientY); }, { passive: true });
+      let over = 0, dim = 0;
+      photo.addEventListener('pointerenter', () => { over = 1; });
+      photo.addEventListener('pointerleave', () => { over = 0; });
+      gsap.ticker.add(() => { dim += (over - dim) * 0.06; photo.style.setProperty('--dim', dim.toFixed(3)); });
     } else {
       // touch: a gentle base glow that wanders slowly among the candles, and follows a finger when touched
       const glow = { x: 66, y: 70 };
@@ -153,25 +156,29 @@ export function initDream() {
   gsap.from('.review-card', { y: 40, opacity: 0, duration: 1, stagger: 0.15, ease: 'power3.out', scrollTrigger: { trigger: '.reviews', start: 'top 85%' }, clearProps: 'opacity' });
 
   /* ---------------- Act VII · curtain call ----------------
-     The drapes start closed over the centre, part to their natural place (or further on narrow
-     screens, so they always clear the words), and only then does the text appear. */
+     The stage holds while full velvet panels part slowly from the centre to their natural place
+     (further out on narrow screens, so they always clear the words); only then does the text appear. */
   const curtainCopy = document.querySelector<HTMLElement>('.curtain__copy');
-  const innerEdge = (el: Element) => (el as HTMLElement).offsetWidth * 0.34;
+  const W = (el: Element) => (el as HTMLElement).offsetWidth;
   const clearX = (el: Element, side: 1 | -1) => {
-    const copy = curtainCopy?.querySelector('h2')?.getBoundingClientRect();
-    const vw = window.innerWidth;
-    if (!copy) return 0;
-    const edge = innerEdge(el);
-    // left drape: its inner edge must end left of the copy (minus 24px); right drape mirrors that
-    const room = side < 0 ? copy.left - 24 - edge : vw - copy.right - 24 - edge;
-    if (room >= 0) return 0;
-    return side < 0 ? room : -room; // move outward just enough
+    const box = curtainCopy?.getBoundingClientRect();
+    const h2 = curtainCopy?.querySelector('h2')?.getBoundingClientRect();
+    if (!box || !h2) return 0;
+    const left = Math.min(h2.left, box.left + (box.width - h2.width) / 2), right = window.innerWidth - left;
+    const edge = W(el) * 0.58; // widest reach of the drape across the text's height band
+    const room = side < 0 ? left - 24 - edge : window.innerWidth - right - 24 - edge;
+    return room >= 0 ? 0 : side < 0 ? room : -room;
   };
-  const ct = gsap.timeline({ scrollTrigger: { trigger: '.act-curtain', start: 'top 90%', end: small ? 'top 5%' : 'top 10%', scrub: 0.6, invalidateOnRefresh: true } });
-  ct.fromTo('.velvet--left', { x: (_i: number, el: Element) => window.innerWidth / 2 - innerEdge(el) }, { x: (_i: number, el: Element) => clearX(el, -1), ease: 'power1.inOut', duration: 1 }, 0)
-    .fromTo('.velvet--right', { x: (_i: number, el: Element) => -(window.innerWidth / 2 - innerEdge(el)) }, { x: (_i: number, el: Element) => clearX(el, 1), ease: 'power1.inOut', duration: 1 }, 0)
-    .fromTo('.curtain__glow', { opacity: 0.15, scale: 0.7 }, { opacity: 1, scale: 1, ease: 'none', duration: 1 }, 0)
-    .fromTo('.curtain__copy', { opacity: 0, y: 20 }, { opacity: 1, y: 0, ease: 'power2.out', duration: 0.3 }, 1.02);
+  // closed: each panel is drawn in from its outer edge until its narrowest point nearly meets the centre
+  const closed = (el: Element) => gsap.utils.clamp(1, 1.8, (window.innerWidth / 2 - 30) / (W(el) * 0.41));
+  const ct = gsap.timeline({ scrollTrigger: { trigger: '.curtain__stage', start: 'top top', end: small ? '+=80%' : '+=110%', pin: true, scrub: 1.4, invalidateOnRefresh: true, anticipatePin: 1 } });
+  ct.fromTo('.velvet--left', { x: 0, scaleX: (_i: number, el: Element) => closed(el), transformOrigin: '0% 50%' }, { x: (_i: number, el: Element) => clearX(el, -1), scaleX: 1, ease: 'power2.inOut', duration: 1 }, 0.12)
+    .fromTo('.velvet--right', { x: 0, scaleX: (_i: number, el: Element) => closed(el), transformOrigin: '100% 50%' }, { x: (_i: number, el: Element) => clearX(el, 1), scaleX: 1, ease: 'power2.inOut', duration: 1 }, 0.12)
+    .fromTo('.curtain__glow', { opacity: 0.1, scale: 0.6 }, { opacity: 1, scale: 1, ease: 'none', duration: 1 }, 0.12)
+    .fromTo('.curtain__copy', { opacity: 0, y: 24 }, { opacity: 1, y: 0, ease: 'power2.out', duration: 0.3 }, 1.14)
+    .to({}, { duration: 0.15 });
+
+  initLantern(fine);
 
   // triggers were created before the veil's pin: sort them by page position so every start/end accounts for the pinned spacing
   ScrollTrigger.sort();
@@ -236,6 +243,42 @@ function keepClear(items: HTMLElement[], scope: string, protectSel: string) {
       host.style.setProperty('--ax', `${(s.ax + s.nx).toFixed(1)}px`);
       host.style.setProperty('--ay', `${(s.ay + s.ny).toFixed(1)}px`);
     });
+  });
+}
+
+/* ---------------- Candlelight through the whole dark botanical environment ----------------
+   One warm light follows the pointer (smoothly, never switching on or off at a section edge) from
+   the moment the dark foliage appears, through the blooms, services, quote and candles, and fades
+   as the portfolio arrives. It reveals a brighter copy of the foliage beneath the pointer. On touch
+   screens it drifts slowly on its own. */
+function initLantern(fine: boolean) {
+  const lantern = document.querySelector<HTMLElement>('.lantern');
+  const dot = document.querySelector<HTMLElement>('.candle-cursor');
+  const doors = document.querySelector('.doors'), links = document.querySelector('.svc-links'), table = document.querySelector('#table');
+  if (!lantern || !doors || !links || !table) return;
+  const fadeIn = ScrollTrigger.create({ trigger: doors, start: 'center 35%', endTrigger: links, end: 'top 80%' });
+  const fadeOut = ScrollTrigger.create({ trigger: table, start: 'top 70%', end: 'top 10%' });
+  const target = { x: window.innerWidth * 0.62, y: window.innerHeight * 0.55 };
+  const pos = { ...target }, dotPos = { ...target };
+  if (fine) window.addEventListener('pointermove', (e) => { target.x = e.clientX; target.y = e.clientY; }, { passive: true });
+  const t0 = performance.now();
+  gsap.ticker.add(() => {
+    const y = window.scrollY;
+    const a = gsap.utils.clamp(0, 1, (y - fadeIn.start) / Math.max(1, fadeIn.end - fadeIn.start)) * (1 - gsap.utils.clamp(0, 1, (y - fadeOut.start) / Math.max(1, fadeOut.end - fadeOut.start)));
+    if (!fine) { // ambient drift for touch screens
+      const t = (performance.now() - t0) / 1000;
+      target.x = window.innerWidth * (0.5 + 0.28 * Math.sin(t * 0.13));
+      target.y = window.innerHeight * (0.52 + 0.2 * Math.sin(t * 0.09 + 1.3));
+    }
+    pos.x += (target.x - pos.x) * 0.1; pos.y += (target.y - pos.y) * 0.1;
+    dotPos.x += (target.x - dotPos.x) * 0.35; dotPos.y += (target.y - dotPos.y) * 0.35;
+    lantern.style.opacity = (a * (fine ? 1 : 0.7)).toFixed(3);
+    lantern.style.setProperty('--lx', `${pos.x.toFixed(1)}px`);
+    lantern.style.setProperty('--ly', `${pos.y.toFixed(1)}px`);
+    if (dot) {
+      dot.style.setProperty('--glow', fine ? a.toFixed(3) : '0');
+      dot.style.transform = `translate(${dotPos.x.toFixed(1)}px, ${dotPos.y.toFixed(1)}px)`;
+    }
   });
 }
 

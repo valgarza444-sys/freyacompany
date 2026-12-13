@@ -38,3 +38,12 @@ print('velvet-l', save('velvet-l.webp', cur[:, : w // 2], q=84))
 print('velvet-r', save('velvet-r.webp', cur[:, w // 2:], q=84))
 ch = dehaze(load('5a3796db-image.png'), sat_full=0.08, keep_alpha=120)
 print('chiffon', save('chiffon.webp', ch, 900, 84))
+
+# ---- round 5: fuller velvet curtains, small ranunculus, ivory logo variant ----
+if os.path.exists(os.path.join(SRC, 'c9c5efe2-image.png')):
+    cur = load('c9c5efe2-image.png')
+    h, w = cur.shape[:2]
+    print('curtain-l', save('curtain-l.webp', cur[:, : w // 2], q=84))
+    print('curtain-r', save('curtain-r.webp', cur[:, w // 2:], q=84))
+if os.path.exists(os.path.join(SRC, '1335dbe4-image.png')):
+    print('ranunculus-small', save('flora-ranunculus-small.webp', trim(load('1335dbe4-image.png')), 760))
