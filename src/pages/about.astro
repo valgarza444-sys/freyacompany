@@ -39,7 +39,8 @@ const ig = site.social.instagram;
 </Base>
 
 <style>
-  .about-emblem { margin: 0; position: relative; }
+  .about-emblem { margin: 0 -14%; position: relative; }
+  @media (min-width: 900px) { .about-emblem { margin: -4rem -22% -4rem -18%; } }
   /* a soft cloud halo so the emblem's sky melts into the page's sky */
   .about-emblem::before { content: ""; position: absolute; inset: 6% 4%; border-radius: 50%; background: radial-gradient(closest-side, rgba(255, 238, 232, .55), rgba(255, 238, 232, 0)); filter: blur(18px); pointer-events: none; }
   .about-emblem__float { position: relative; animation: emblemFloat 9s ease-in-out infinite; }
