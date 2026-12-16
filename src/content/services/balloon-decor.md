@@ -6,4 +6,4 @@ page: /balloon-garlands/
 order: 3
 ---
 
-Balloon garlands start at $18 a foot. [See garland options and pricing](/balloon-garlands/).
+Grab & Go garlands start at $72 for 4 feet ($18 per foot). Delivery and installation are priced separately. [See garland options and pricing](/balloon-garlands/).

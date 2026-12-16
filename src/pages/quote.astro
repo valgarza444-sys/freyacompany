@@ -14,7 +14,7 @@ const serviceOptions = [
   'Backdrop Rentals', 'Tablescapes', 'Event Styling', 'Audio Guestbook',
 ];
 const budgets = [
-  'Under $500', '$500 – $1,000', '$1,000 – $2,500', '$2,500 – $5,000', '$5,000+', 'Not sure yet',
+  'Under $500', '$500–$999', '$1,000–$2,499', '$2,500–$4,999', '$5,000+', 'Not sure yet',
 ];
 const ig = site.social.instagram;
 ---
@@ -25,7 +25,8 @@ const ig = site.social.instagram;
       <span class="eyebrow">Let's Begin</span>
       <h1>Request a Quote</h1>
       <div class="ornament"><b>◆</b></div>
-      <p style="color:var(--muted);">Share a few details about your event and we'll be in touch with a custom proposal. Fields marked <span style="color:var(--rose);">*</span> are required.</p>
+      <p style="color:var(--muted);">Tell me a little about what you’re planning. You don’t need to have every detail figured out. We’ll work through the possibilities together before I prepare your personalized proposal.</p>
+      <p style="color:var(--muted);">Fields marked <span style="color:var(--rose);">*</span> are required.</p>
     </div>
   </section>
 
@@ -110,8 +111,9 @@ const ig = site.social.instagram;
         </div>
 
         <div class="field">
-          <label for="vision">Tell Us About Your Vision — Backdrop, Colors, Theme &amp; Details</label>
-          <textarea id="vision" name="vision" placeholder="Describe the look and feel you're dreaming of…"></textarea>
+          <label for="vision">How do you want your guests to feel?</label>
+          <p class="field-help" id="vision-help">Tell me about your vision, the atmosphere you want to create, your preferred colors, theme or any details that are important to you.</p>
+          <textarea id="vision" name="vision" aria-describedby="vision-help"></textarea>
         </div>
 
         <div class="field">
@@ -133,6 +135,17 @@ const ig = site.social.instagram;
 
         <button class="btn btn--gold" type="submit" style="width:100%;">{site.cta.label}</button>
       </form>
+
+      <section class="good-to-know" aria-labelledby="gtk-title">
+        <h2 id="gtk-title">Good to know</h2>
+        <ul>
+          <li>A 25% nonrefundable retainer secures your event date, with the remaining balance due 14 days before your event. Bookings made within 14 days require full payment. Any alternative payment arrangements will be outlined in your proposal.</li>
+          <li>For services involving rented items, collection or return arrangements will be outlined in your personalized proposal.</li>
+          <li>When a refund is approved, it will be issued within 7 business days. The time it takes to appear in your account may depend on your payment provider.</li>
+          <li>I may request permission to photograph and share completed installations for my portfolio and marketing. Client privacy and any agreed photography restrictions will be respected.</li>
+          <li>Your information is used to respond to your inquiry, prepare your proposal and coordinate your services. I do not sell your personal information. Information may be processed through the systems necessary to provide these services.</li>
+        </ul>
+      </section>
 
       <p class="center" style="margin-top:2rem; color:var(--muted); font-size:0.9rem;">
         Prefer to reach out directly?

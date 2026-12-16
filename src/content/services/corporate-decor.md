@@ -1,5 +1,5 @@
 ---
-title: Corporate & Business Décor
+title: Corporate Décor
 summary: Professional, dependable décor for grand openings, ribbon cuttings, employee and client appreciation events, and seasonal displays, for one event or all year.
 icon: "◇"
 page: /business-events/

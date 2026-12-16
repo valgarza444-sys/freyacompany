@@ -14,10 +14,11 @@ const isActive = (href: string) =>
   href === '/' ? path === '/' : path.startsWith(href);
 ---
 
-<header class="site-header">
+<header class={`site-header${path === '/' ? ' site-header--home' : ''}`}>
   <div class="wrap bar">
     <a class="brand brand--lockup" href="/" aria-label={`${site.name} — home`}>
       <img class="brand__logo" src="/images/logo/freya-logo-header.webp" width="589" height="168" alt={site.name} />
+      {path === '/' && <img class="brand__logo brand__logo--ivory" src="/images/logo/freya-logo-header-ivory.webp" width="589" height="168" alt="" aria-hidden="true" />}
     </a>
 
     <nav class="nav" aria-label="Primary">
@@ -27,6 +28,7 @@ const isActive = (href: string) =>
       <a class="btn" href={site.cta.href}>{site.cta.label}</a>
     </nav>
 
+    {path === '/' && <a class="skip-intro" href="#garden">Skip intro</a>}
     <button class="menu-toggle" aria-expanded="false" aria-controls="mobile-nav">Menu</button>
   </div>
 

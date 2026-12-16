@@ -26,7 +26,7 @@ const tiers = [
 
   <section class="section bg-alt">
     <div class="wrap">
-      <p class="center" style="color:var(--muted);max-width:60ch;margin:0 auto 2rem;">Starting points, not set packages. Final pricing depends on size, design, materials and installation requirements.</p>
+      <p class="center" style="color:var(--muted);max-width:60ch;margin:0 auto 2rem;">Every garland is designed for your space. Final pricing reflects the length, materials and installation requirements of your design.</p>
       <div class="grid grid--3">
         {tiers.map((t, i) => (
           <article class="card" data-reveal style={`--d:${i * 0.07}s`}>
@@ -36,6 +36,15 @@ const tiers = [
           </article>
         ))}
       </div>
+      <p class="center" style="max-width:60ch;margin:2.5rem auto 0;">Not sure which collection is right for your event? Share your inspiration and a photo of your space, and I’ll help you choose the best fit.</p>
+    </div>
+  </section>
+  <section class="section garland-photo">
+    <div class="wrap">
+      <figure class="photo-pair">
+        <img class="photo-feather" src="/images/portfolio/cherry-on-top.webp" srcset="/images/portfolio/cherry-on-top-640.webp 640w, /images/portfolio/cherry-on-top.webp 1086w" sizes="(min-width:760px) 34vw, 86vw" alt="Pink and burgundy organic balloon garland framing an arched backdrop that reads She's the Cherry on Top" width="1086" height="1448" loading="lazy" />
+        <img class="photo-feather" src="/images/portfolio/convocation-booth.webp" srcset="/images/portfolio/convocation-booth-640.webp 640w, /images/portfolio/convocation-booth.webp 1446w" sizes="(min-width:760px) 46vw, 92vw" alt="Royal blue, white and green organic balloon garland with silver starburst balloons across two arched backdrops" width="1446" height="1087" loading="lazy" />
+      </figure>
     </div>
   </section>
 
@@ -43,7 +52,7 @@ const tiers = [
     <div class="wrap narrow">
       <h2>Delivery and installation</h2>
       <ul>
-        <li><strong>Delivery:</strong> starting at $25. Longer trips are quoted once we know the address.</li>
+        <li><strong>Delivery:</strong> Local delivery starts at $25 for the first 10 driving miles. Additional travel is quoted based on your event location.</li>
         <li><strong>Installation:</strong> starting at $35. We hang and finish the garland on site.</li>
       </ul>
       <p style="color:var(--muted);">Specialty balloons, premium embellishments, custom designs and complex installations may add to the price. We'll always confirm the total before you book.</p>
@@ -54,12 +63,12 @@ const tiers = [
       <h2 style="margin-top:3rem;">Pair it with a backdrop</h2>
       <p>A garland draped across an arched backdrop makes a complete photo moment for birthdays, showers and booths. <a class="textlink" href="/backdrop-rentals/">See backdrop rentals</a></p>
 
-      <h2 style="margin-top:3rem;">Bigger or custom projects</h2>
-      <p>Corporate event styling, custom backdrops and larger installations are quoted for each event. <a href="/business-events/">See corporate décor</a>, or tell us what you have in mind.</p>
-      <p>Closing-day HOME displays for realtors are a separate package. <a href="/realtor-homebuilder-decor/">See realtor and homebuilder décor</a>.</p>
+      <h2 style="margin-top:3rem;">Something on a larger scale?</h2>
+      <p>Share your vision with me, and we’ll explore what’s possible for your space. <a href="/quote/?service=Balloon%20Garlands%20%26%20Installations">Tell me what you have in mind</a>.</p>
+      <p>Closing-day Signature HOME Displays for realtors are a separate package. <a href="/realtor-homebuilder-decor/">See realtor and homebuilder décor</a>.</p>
 
-      <h2 style="margin-top:3rem;">Areas we serve</h2>
-      <p>{site.serviceArea}</p>
+      <h2 style="margin-top:3rem;">Travel</h2>
+      <p>Local delivery starts at $25 for the first 10 driving miles. Additional travel is quoted based on your event location.</p>
 
       <p class="center" style="margin-top:3rem;"><a class="btn btn--gold" href="/quote/?service=Balloon%20Garlands%20%26%20Installations">Request a Garland Quote</a></p>
     </div>

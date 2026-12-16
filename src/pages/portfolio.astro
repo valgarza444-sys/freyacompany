@@ -14,16 +14,27 @@ const events = (await getCollection('portfolio')).sort(
       <span class="eyebrow">Our Work</span>
       <h1>Portfolio</h1>
       <div class="ornament"><b>◆</b></div>
-                <p style="color:var(--muted);">Real tables, backdrops and installations, designed and set up by Valerie.</p>
+      <p style="color:var(--muted);">A collection of my work, from the details you discover up close to the designs that transform an entire space.</p>
+      <p class="signed"><em>Valerie, Founder of Freya &amp; Company</em></p>
+      <p class="pf-hint">Explore our real events and save the looks you love.</p>
       </div>
   </section>
 
   <section class="section" style="padding-top:0;">
     <div class="wrap">
+      <div class="saved-bar pf-saved" id="saved" hidden>
+        <span class="saved-bar__heart" aria-hidden="true">♥</span>
+        <p><span class="saved-count">0</span> saved <span class="saved-word">look</span></p>
+        <button class="saved-bar__go" type="button" id="pf-filter" aria-pressed="false">Show saved looks</button>
+      </div>
       <div class="gallery">
         {events.map((p, i) => (
-          <figure class="shot">
+          <figure class="shot" data-look={p.id} data-title={p.data.title}>
+            <div class="look-img">
             <img src={p.data.cover} srcset={`${p.data.cover.replace('.webp','-400.webp')} 400w, ${p.data.cover.replace('.webp','-640.webp')} 640w, ${p.data.cover.replace('.webp','-800.webp')} 800w, ${p.data.cover} ${p.data.width}w`} sizes="(min-width:960px) 360px, (min-width:560px) 45vw, 92vw" alt={p.data.alt ?? p.data.title} width={p.data.width} height={p.data.height} loading={i ? "lazy" : "eager"} fetchpriority={i ? "auto" : "high"} />
+            <span class="heart-pop" aria-hidden="true">♥</span>
+            </div>
+            <button class="heart" type="button" aria-pressed="false" aria-label={`Save “${p.data.title}” to your saved looks`}><span aria-hidden="true">♥</span></button>
             <figcaption><h2>{p.data.title}</h2><span>{p.data.category}</span></figcaption>
           </figure>
         ))}
@@ -33,10 +44,25 @@ const events = (await getCollection('portfolio')).sort(
 
   <section class="section bg-dark center" style="padding-top:0; background:var(--black);">
     <div class="wrap narrow" style="padding-top:var(--section-y);">
-      <h2>Your event could be next.</h2>
+      <h2>Inspired by something you see?</h2>
       <hr class="rule" />
-      <p style="color:rgba(255,249,240,0.85);">Let's design something unforgettable together.</p>
+      <p style="color:rgba(255,249,240,0.85);">Let’s create something that feels entirely yours.</p>
       <p style="margin-top:2rem;"><a class="btn btn--gold" href={site.cta.href}>{site.cta.label}</a></p>
     </div>
   </section>
 </Base>
+
+<script>
+  import { initSavedLooks } from '../scripts/saved-looks';
+  const filterBtn = document.getElementById('pf-filter');
+  let only = false;
+  const apply = (saved: { id: string }[]) => {
+    const ids = new Set(saved.map((x) => x.id));
+    if (!saved.length) only = false;
+    document.querySelectorAll<HTMLElement>('.shot').forEach((el) => { el.hidden = only && !ids.has(el.dataset.look || ''); });
+    if (filterBtn) { filterBtn.setAttribute('aria-pressed', String(only)); filterBtn.textContent = only ? 'Show all work' : 'Show saved looks'; }
+  };
+  const looks = initSavedLooks('.shot', apply);
+  filterBtn?.addEventListener('click', () => { only = !only; apply(looks.get()); });
+  if (location.hash === '#saved' && looks.get().length) { only = true; apply(looks.get()); }
+</script>

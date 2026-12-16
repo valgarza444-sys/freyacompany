@@ -15,34 +15,35 @@ const cfg = JSON.stringify({
 });
 ---
 
-<Base title="Reserve Your HOME — 2027 Promotion" description="Reserve Signature HOME installations for your 2027 closings at promotional pricing. Reservations close December 31, 2026." image={homePhoto ?? undefined}>
+<Base title="Reserve Your HOME — 2027 Promotion" description="Reserve Signature HOME Displays for your 2027 closings at promotional pricing. Reserve and pay by December 31, 2026." image={homePhoto ?? undefined}>
   <section class="section rh-hero">
     <div class="wrap narrow center">
       <span class="rh-kick">The 2027 HOME Promotion</span>
       <h1>Elevate Your Closing Day Experience</h1>
       <div class="ornament"><b>◆</b></div>
-      <p class="rh-lead">Lock in your $150 Signature HOME installation rate now and schedule your closings throughout 2027. No closing dates, addresses or balloon colors needed today.</p>
-      <p class="rh-pill">BOOK &amp; PAY BY DECEMBER 31, 2026 AT 11:59 PM CENTRAL TIME</p>
-      <p><a class="btn btn--gold" href="#reserve">Reserve your installations</a></p>
+      <p class="rh-lead">Lock in your $150 Signature HOME Display rate now. Once your payment is confirmed, you may schedule your Signature HOME Display for any available date through December 31, 2027. No closing dates, addresses or balloon colors needed today.</p>
+      <p class="rh-pill">RESERVE &amp; PAY BY DECEMBER 31, 2026 AT 11:59 PM CENTRAL TIME</p>
+      <p><a class="btn btn--gold" href="#reserve">Reserve a HOME Display</a></p>
     </div>
   </section>
 
   <section class="wrap rh-offer" aria-label="What you can reserve">
-    <article class="rh-print">
-      <div class="rh-photo">
-        {homePhoto ? <img src={homePhoto} alt="A Freya & Company Signature HOME balloon installation" loading="lazy" /> : <span>Photo coming soon:<br />Signature HOME installation</span>}
+    <article class="rh-print rh-print--home">
+      <div class="rh-photo rh-photo--home">
+        {homePhoto ? <img src={homePhoto} alt="A Freya & Company Signature HOME Display: HOME balloon letters with bows on a balloon base" loading="lazy" width="768" height="499" /> : <span>Photo coming soon:<br />Signature HOME Display</span>}
       </div>
-      <h2>Signature HOME installation</h2>
+      <h2>Signature HOME Display</h2>
       <p class="rh-price">${PROMO.priceHome} <small>each</small></p>
-      <p>Our signature HOME balloon installation in your choice of standard colors, finished with decorative bows, delivered and installed for you.</p>
+      <p>Our Signature HOME balloon display in your choice of standard colors, finished with decorative bows, delivered and installed for you within the first 10 driving miles. Includes applicable sales tax.</p>
     </article>
-    <article class="rh-print">
+    <article class="rh-print rh-print--stack">
       <div class="rh-photo">
         {stackPhoto ? <img src={stackPhoto} alt="A Freya & Company personalized branded balloon stack" loading="lazy" /> : <span>Photo coming soon:<br />Personalized branded balloon stack</span>}
       </div>
-      <h2>Personalized branded balloon stack</h2>
-      <p class="rh-price">${PROMO.priceStack} <small>each · optional</small></p>
-      <p>Your name, team or brokerage branding, set beside the HOME installation. Up to one per HOME. We'll collect your branding details when you schedule.</p>
+      <span class="tag">Optional upgrade</span>
+      <h2>Personalized balloon stack</h2>
+      <p class="rh-price">${PROMO.priceStack} <small>each</small></p>
+      <p>Make the moment your own with a personalized balloon stack featuring your name, team or brokerage logo, or social media handle. Designed to complement your Signature HOME Display. Promotional price, up to one per HOME.</p>
     </article>
   </section>
 
@@ -50,15 +51,15 @@ const cfg = JSON.stringify({
     <div class="wrap">
       <div>
         <h3>Included</h3>
-        <ul><li>Custom standard balloon colors</li><li>Decorative bows and connectors</li><li>Delivery and installation for the first 10 driving miles from our League City base</li></ul>
+        <ul><li>Custom standard balloon colors</li><li>Decorative bows and connectors</li><li>Delivery and installation within the first 10 driving miles</li></ul>
       </div>
       <div>
         <h3>Quoted separately</h3>
-        <ul><li>Additional upgrades, specialty colors and premium embellishments, such as pearls, can be purchased separately when you schedule an installation, subject to current pricing</li><li>Travel beyond 10 miles, quoted once the address is confirmed</li></ul>
+        <ul><li>Additional upgrades, specialty colors and premium embellishments, such as pearls, can be purchased separately when you schedule an installation, subject to current pricing</li><li>Additional travel, quoted based on the installation address</li></ul>
       </div>
       <div>
         <h3>How it works</h3>
-        <ol><li>Reserve up to 3 HOME installations below.</li><li>Pay by Zelle within 48 hours.</li><li>Schedule each one as your 2027 closings come up.</li></ol>
+        <ol><li>Reserve up to 3 Signature HOME Displays below.</li><li>Full payment via Zelle is due within 48 hours of submitting your reservation request, or by December 31, 2026, at 11:59 PM Central Time, whichever comes first.</li><li>Schedule your displays as your closings come up. Please request each installation at least 7 days in advance. Need something sooner? Reach out and I’ll do my best to accommodate you. All dates are subject to availability.</li></ol>
       </div>
     </div>
   </section>
@@ -66,7 +67,7 @@ const cfg = JSON.stringify({
   <section class="section rh-res" id="reserve">
     <div class="wrap">
       <div class="rh-card" id="rh-formcard">
-        <h2>Reserve your installations</h2>
+        <h2>Reserve a HOME Display</h2>
         <p class="rh-sub">Your reservation is confirmed once your Zelle payment is received and verified.</p>
         <div id="rh-closed" class="rh-note" hidden>The 2027 HOME promotion closed on {PROMO.deadlineText}. Thank you for your interest — please <a href="/quote/">request a quote</a> for current pricing.</div>
         <form id="rh-form" novalidate>
@@ -79,26 +80,28 @@ const cfg = JSON.stringify({
           </div>
 
           <div class="rh-qty">
-            <div><b>Signature HOME installations</b><small>${PROMO.priceHome} each · up to {PROMO.maxHomes} per reservation</small></div>
-            <div class="rh-step"><button type="button" data-q="homes" data-d="-1" aria-label="One fewer HOME installation">−</button><output id="rh-homes" aria-live="polite">1</output><button type="button" data-q="homes" data-d="1" aria-label="One more HOME installation">+</button></div>
+            <div><b>Signature HOME Displays</b><small>${PROMO.priceHome} each · up to {PROMO.maxHomes} per reservation</small></div>
+            <div class="rh-step"><button type="button" data-q="homes" data-d="-1" aria-label="One fewer HOME Display">−</button><output id="rh-homes" aria-live="polite">1</output><button type="button" data-q="homes" data-d="1" aria-label="One more HOME Display">+</button></div>
           </div>
           <div class="rh-qty">
-            <div><b>Branded balloon stacks</b><small>${PROMO.priceStack} each · up to one per HOME</small></div>
+            <div><b>Personalized balloon stacks</b><small>Optional upgrade · ${PROMO.priceStack} each · up to one per HOME</small></div>
             <div class="rh-step"><button type="button" data-q="stacks" data-d="-1" aria-label="One fewer balloon stack">−</button><output id="rh-stacks" aria-live="polite">0</output><button type="button" data-q="stacks" data-d="1" aria-label="One more balloon stack">+</button></div>
           </div>
           <div class="rh-total"><span>Total due</span><b id="rh-total">${PROMO.priceHome}</b></div>
-          <p class="rh-lines" id="rh-lines">1 HOME installation × ${PROMO.priceHome} · Prices include applicable sales tax.</p>
-          <p class="rh-exp"><b>Expiration Date: {PROMO.expirationText}.</b> The $150 promotional installation rate is valid through this date. Any unused prepaid amounts after that date convert to a credit toward Freya &amp; Company services at then-current pricing, subject to applicable law.</p>
+          <p class="rh-due">Full payment via Zelle is due within 48 hours of submitting your reservation request, or by December 31, 2026, at 11:59 PM Central Time, whichever comes first.</p>
+          <p class="rh-lines" id="rh-lines">1 Signature HOME Display × ${PROMO.priceHome} · Prices include applicable sales tax.</p>
+          <p class="rh-exp"><b>The promotional rate expires {PROMO.expirationText}.</b> Any unused prepaid amount remains available as a credit toward future services at then-current pricing.</p>
 
           <label class="rh-agree"><input type="checkbox" id="rh-agree" /><span>I've read and agree to the <a href="#terms">promotional terms</a>, including that my reservation is confirmed only after payment is received and verified.</span></label>
           <div id="rh-err" class="rh-err" role="alert" hidden></div>
-          <button class="btn btn--gold rh-go" type="submit" id="rh-go">Reserve &amp; see payment instructions</button>
+          <button class="btn btn--gold rh-go" type="submit" id="rh-go">Submit Reservation Request</button>
+          <p class="rh-small">Payment instructions will appear after you submit your request. Your reservation is confirmed once I receive and verify your payment.</p>
           <p class="rh-small">No closing dates, addresses or balloon colors needed today.</p>
         </form>
       </div>
 
       <div class="rh-card" id="rh-done" hidden tabindex="-1">
-        <h2>Reservation received</h2>
+        <h2>Reservation request received</h2>
         <p class="rh-sub">Thank you, <span id="d-name"></span>.</p>
         <p class="rh-lab">Your booking reference</p>
         <p class="rh-ref" id="d-ref"></p>
@@ -117,7 +120,7 @@ const cfg = JSON.stringify({
           </div>
         </div>
         <p class="rh-small" id="d-mail"></p>
-        <p class="rh-exp"><b>Expiration Date: {PROMO.expirationText}.</b></p>
+        <p class="rh-exp"><b>The promotional rate expires {PROMO.expirationText}.</b> Any unused prepaid amount remains available as a credit toward future services at then-current pricing.</p>
       </div>
     </div>
   </section>
@@ -129,39 +132,37 @@ const cfg = JSON.stringify({
         <div class="rh-tbody">
           <h4>1. The offer</h4>
           <ul>
-            <li>Signature HOME installation: ${PROMO.priceHome} each. Personalized branded balloon stack (optional): ${PROMO.priceStack} each. Prices include applicable sales tax.</li>
-            <li>Each reservation may include up to {PROMO.maxHomes} HOME installations, and up to one branded balloon stack per HOME installation.</li>
+            <li>Signature HOME Display: ${PROMO.priceHome} each. Personalized balloon stack (optional upgrade): ${PROMO.priceStack} each. Prices include applicable sales tax.</li>
+            <li>Each reservation may include up to {PROMO.maxHomes} Signature HOME Displays, and up to one personalized balloon stack per HOME Display.</li>
             <li>Reservations must be submitted by {PROMO.deadlineText}. Closing dates, addresses and balloon colors are not needed to reserve.</li>
-            <li><b>Expiration Date: {PROMO.expirationText}.</b> The $150 promotional installation rate is valid through this date. Any unused prepaid amounts after that date convert to a credit toward Freya &amp; Company services at then-current pricing, subject to applicable law.</li>
+            <li><b>The promotional rate expires {PROMO.expirationText}.</b> Any unused prepaid amount remains available as a credit toward future services at then-current pricing.</li>
           </ul>
           <h4>2. What's included and what costs extra</h4>
           <ul>
-            <li>Included: custom standard balloon colors, decorative bows and connectors, and delivery and installation for the first 10 driving miles from our League City base.</li>
-            <li>Additional upgrades, specialty colors and premium embellishments, such as pearls, can be purchased separately when you schedule an installation, subject to current pricing. Travel beyond the first 10 driving miles is quoted once the installation address is confirmed. Extra charges are agreed with you before your installation and never added without your approval.</li>
+            <li>Included: custom standard balloon colors, decorative bows and connectors, and delivery and installation within the first 10 driving miles.</li>
+            <li>Additional upgrades, specialty colors and premium embellishments, such as pearls, can be purchased separately when you schedule an installation, subject to current pricing. Additional travel will be quoted based on the installation address. Extra charges are agreed with you before your installation and never added without your approval.</li>
           </ul>
           <h4>3. Reserving and paying</h4>
           <ul>
             <li>Your reservation is confirmed only after your payment has been received and verified by Freya &amp; Company.</li>
-            <li>Pay the full total by Zelle with your booking reference in the memo, within 48 hours of reserving and no later than {PROMO.deadlineText}, whichever comes first. Unpaid reservations are released and the promotional price no longer applies.</li>
+            <li>Full payment via Zelle is due within 48 hours of submitting your reservation request, or by December 31, 2026, at 11:59 PM Central Time, whichever comes first. Please include your booking reference in the memo. Unpaid reservations are released and the promotional price no longer applies.</li>
             <li>Zelle payments can't be reversed, so please double-check the recipient and amount. If your payment doesn't match your total, we'll contact you before confirming anything.</li>
           </ul>
-          <h4>4. Using your prepaid installations in 2027</h4>
+          <h4>4. Scheduling your Signature HOME Displays</h4>
           <ul>
-            <li>Each prepaid installation covers one property on one installation date between January 1 and December 31, 2027.</li>
-            <li>To schedule, send us the address, date and preferred colors at least 7 days ahead. Shorter notice may be accommodated at Freya &amp; Company's discretion.</li>
-            <li>All installation dates are subject to availability. Rescheduling is permitted, subject to availability.</li>
+            <li>Once your payment is confirmed, you may schedule your Signature HOME Display for any available date through December 31, 2027. Each prepaid display covers one property on one installation date.</li>
+            <li>To schedule, send the address, date and preferred colors at least 7 days ahead. Shorter notice may be accommodated at Freya &amp; Company's discretion.</li>
+            <li>All installation dates are subject to availability.</li>
             <li>You're responsible for permission to place the installation at the property and for access details.</li>
-            <li>Standard HOME installations remain with the recipient. Removal is not included.</li>
-            <li><b>Expiration Date: {PROMO.expirationText}.</b> The $150 promotional installation rate is valid through this date. Any unused prepaid amounts after that date convert to a credit toward Freya &amp; Company services at then-current pricing, subject to applicable law. We'll send a reminder on November 1, 2027 if you have installations left.</li>
+            <li>The client keeps the HOME display. No removal or collection is required.</li>
           </ul>
-          <h4>5. Personalized branded balloon stacks</h4>
-          <ul><li>A stack is paired with one HOME installation, at the same property on the same day. We'll collect your logo or wording when you schedule and confirm the design with you first. You're responsible for having the right to use any branding you send.</li></ul>
-          <h4>6. Cancellations, refunds and transfers</h4>
+          <h4>5. Personalized balloon stacks</h4>
+          <ul><li>An optional upgrade. A stack is paired with one Signature HOME Display, at the same property on the same day. We'll collect your logo or wording when you schedule and confirm the design with you first. You're responsible for having the right to use any branding you send.</li></ul>
+          <h4>6. Cancellations and refunds</h4>
           <ul>
             <li>Before payment, you can cancel an unpaid reservation at any time. Nothing is owed.</li>
             <li>After payment: all sales are final and non-refundable once payment is verified, except where required by law or if Freya &amp; Company can't provide the service.</li>
-            <li>Transfers to another agent on the same real estate team may be approved at Freya &amp; Company's discretion.</li>
-            <li>If we can't complete a scheduled installation, we'll offer another date, or refund that installation in full if no date works for you. Applicable refunds are processed within 7 business days.</li>
+            <li>If we can't complete a scheduled installation, we'll offer another date, or refund that installation in full if no date works for you. When a refund is approved, it will be issued within 7 business days. The time it takes to appear in your account may depend on your payment provider.</li>
             <li>There are no fees that reduce the value of a prepaid installation. This offer can't be combined with other offers.</li>
           </ul>
           <h4>7. Installation day, weather and safety</h4>
@@ -172,7 +173,7 @@ const cfg = JSON.stringify({
           <h4>8. Other terms</h4>
           <ul>
             <li>We may photograph completed installations for our portfolio, without house numbers, street signs or personal information.</li>
-            <li>Your information is used only to manage your reservation and installations. It isn't sold or shared.</li>
+            <li>Your information is used to respond to your inquiry, prepare your proposal and coordinate your services. I do not sell your personal information. Information may be processed through the systems necessary to provide these services.</li>
             <li>Questions? Email freyaco.htx@gmail.com.</li>
           </ul>
         </div>
@@ -195,7 +196,7 @@ const cfg = JSON.stringify({
       q.stacks = Math.max(0, Math.min(q.homes, q.stacks));
       const t = q.homes * C.home + q.stacks * C.stack;
       $('rh-homes').textContent = q.homes; $('rh-stacks').textContent = q.stacks; $('rh-total').textContent = usd(t);
-      $('rh-lines').textContent = `${q.homes} HOME installation${q.homes > 1 ? 's' : ''} × ${usd(C.home)}` + (q.stacks ? ` · ${q.stacks} branded stack${q.stacks > 1 ? 's' : ''} × ${usd(C.stack)}` : '') + ' · Prices include applicable sales tax.';
+      $('rh-lines').textContent = `${q.homes} Signature HOME Display${q.homes > 1 ? 's' : ''} × ${usd(C.home)}` + (q.stacks ? ` · ${q.stacks} personalized stack${q.stacks > 1 ? 's' : ''} × ${usd(C.stack)}` : '') + ' · Prices include applicable sales tax.';
       const b = (k, d) => document.querySelector(`[data-q="${k}"][data-d="${d}"]`);
       b('homes', -1).disabled = q.homes <= 1; b('homes', 1).disabled = q.homes >= C.maxHomes;
       b('stacks', -1).disabled = q.stacks <= 0; b('stacks', 1).disabled = q.stacks >= q.homes;
@@ -236,7 +237,7 @@ const cfg = JSON.stringify({
       } catch (e) {
         showErr(e.message);
       } finally {
-        busy = false; go.disabled = false; go.textContent = 'Reserve & see payment instructions';
+        busy = false; go.disabled = false; go.textContent = 'Submit Reservation Request';
       }
     });
 
@@ -245,9 +246,10 @@ const cfg = JSON.stringify({
       $('d-name').textContent = v('rh-name').split(/\s+/)[0];
       $('d-ref').textContent = o.ref; $('d-ref2').textContent = o.ref; $('d-due').textContent = due; $('d-due2').textContent = due; $('d-amt').textContent = usd(o.total);
       const tb = $('d-sum'); tb.textContent = '';
-      const rows = [[`Signature HOME installation × ${o.homes}`, usd(o.homes * C.home)]];
-      if (o.stacks) rows.push([`Branded balloon stack × ${o.stacks}`, usd(o.stacks * C.stack)]);
+      const rows = [[`Signature HOME Display × ${o.homes}`, usd(o.homes * C.home)]];
+      if (o.stacks) rows.push([`Personalized balloon stack × ${o.stacks}`, usd(o.stacks * C.stack)]);
       rows.push(['Total due (includes applicable sales tax)', usd(o.total)]);
+      rows.push(['Payment due', due]);
       rows.forEach(([a, b], i) => { const tr = tb.insertRow(); if (i === rows.length - 1) tr.className = 't'; tr.insertCell().textContent = a; tr.insertCell().textContent = b; });
       const z = o.zelle || {};
       $('d-zelle').textContent = [z.name, z.contact && `(${z.contact})`].filter(Boolean).join(' ');
@@ -280,6 +282,15 @@ const cfg = JSON.stringify({
   .rh-price { font-family: var(--font-display); color: var(--gold-ink) !important; font-size: 2rem; margin-bottom: 0.4rem !important; }
   .rh-price small { font-family: var(--font-body); font-size: 0.8rem; letter-spacing: 0.08em; color: var(--muted); }
   @media (max-width: 680px) { .rh-offer { grid-template-columns: minmax(0, 1fr); } .rh-photo { aspect-ratio: 5 / 4; } }
+  /* #56: the Signature HOME Display leads, landscape; the optional stack supports it */
+  .rh-offer { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); align-items: end; }
+  .rh-photo--home { aspect-ratio: 768 / 499; }
+  .rh-print--stack .rh-photo { aspect-ratio: 267 / 307; }
+  .rh-print--stack h2 { font-size: clamp(1.3rem, 1.1rem + .8vw, 1.7rem); }
+  .rh-print .tag { margin: 1rem .6rem 0; }
+  .rh-print--stack .tag + h2 { margin-top: .5rem; }
+  .rh-due { margin: .4rem 0 0; font-size: .9rem; color: var(--ink); background: rgba(184, 154, 94, .12); border-left: 2px solid rgba(184, 154, 94, .7); padding: .55rem .75rem; }
+  @media (max-width: 680px) { .rh-offer { grid-template-columns: minmax(0, 1fr); } .rh-print--stack { max-width: 72%; justify-self: center; } }
 
   .rh-incl .wrap { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem; }
   .rh-incl ul, .rh-incl ol { padding-left: 1.2rem; margin: 0; color: var(--muted); }
