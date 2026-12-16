@@ -272,11 +272,7 @@
 .curtain__copy h2 { color: #fff4e6; }
 .curtain__copy p { color: rgba(255,244,230,.85); }
 .curtain__ctas { margin-top: 2rem; display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
-.velvet { position: absolute; top: 0; height: 100%; width: auto; max-width: none; z-index: 2; pointer-events: none; display: none;
-  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 22%, #000 80%, transparent 100%); mask-image: linear-gradient(to bottom, transparent 0, #000 22%, #000 80%, transparent 100%); }
-.velvet--left { left: 0; }
-.velvet--right { right: 0; }
-.dream-motion .velvet { display: block; }
+
 .act-curtain::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 18vh; z-index: 3; pointer-events: none; background: linear-gradient(rgba(22,15,11,0), #1c1a17); }
 
 /* ---------- Opening copy fade ---------- */
@@ -324,7 +320,7 @@ html.header-night .site-header { background: rgba(27, 18, 13, .62) !important; b
 .header-night .mobile-nav a { color: #fff4e6; }
 
 /* ---------- Round 6 ---------- */
-/* closed opera curtain: two flat velvet panels that gather toward the sides, handing over to the full drapes */
+/* closing curtain: two flat velvet panels that part and stop partly open, hanging straight to the floor */
 .drape { position: absolute; top: 0; bottom: 0; width: 50.5%; z-index: 2; pointer-events: none; display: none; background-size: cover; background-repeat: no-repeat; }
 .drape--left { left: 0; background-image: url(/images/dream/curtain-closed-l.webp); background-position: right center; transform-origin: 0 50%; }
 .drape--right { right: 0; background-image: url(/images/dream/curtain-closed-r.webp); background-position: left center; transform-origin: 100% 50%; }
@@ -332,9 +328,15 @@ html.header-night .site-header { background: rgba(27, 18, 13, .62) !important; b
 .drape--left::after { right: 0; background: linear-gradient(90deg, transparent, rgba(10, 2, 3, .45)); }
 .drape--right::after { left: 0; background: linear-gradient(270deg, transparent, rgba(10, 2, 3, .45)); }
 .dream-motion .drape { display: block; }
-.drape { -webkit-mask-image: linear-gradient(transparent 0, #000 9%, #000 86%, transparent); mask-image: linear-gradient(transparent 0, #000 9%, #000 86%, transparent); }
+.drape { -webkit-mask-image: linear-gradient(transparent 0, #000 9%); mask-image: linear-gradient(transparent 0, #000 9%); }
+/* the hems meet the floor: a low, soft shadow grounds the full-length velvet */
+.curtain__stage::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 14%; z-index: 2; pointer-events: none; background: linear-gradient(rgba(14, 8, 6, 0), rgba(14, 8, 6, .62)); }
+@media (max-width: 899px) {
+  /* words layered over velvet stay readable */
+  .curtain__copy::before { content: ""; position: absolute; inset: -6% -14%; z-index: -1; pointer-events: none; background: radial-gradient(closest-side, rgba(16, 9, 7, .82), rgba(16, 9, 7, .6) 60%, rgba(16, 9, 7, 0)); }
+  .curtain__copy h2, .curtain__copy p { text-shadow: 0 2px 14px rgba(10, 5, 4, .85); }
+}
 .curtain__copy { z-index: 3; }
-.velvet { filter: brightness(.9) saturate(1.2); }
 .act-curtain::after { display: none; }
 .act-curtain { background: #160f0b; }
 body:has(.act-curtain) .site-footer { background: #160f0b; }
@@ -366,3 +368,9 @@ html.intro-done .site-header .skip-intro { opacity: 0; visibility: hidden; point
 .btn--work { border-color: rgba(160, 110, 70, .7) !important; color: #4a2c2e !important; background: rgba(255, 248, 242, .55) !important; font-weight: 600; box-shadow: 0 10px 24px -16px rgba(90, 40, 30, .6); }
 .veil__sign { display: flex; align-items: center; justify-content: center; gap: 1.1rem; flex-wrap: wrap; }
 .veil__sign .signature { font-family: var(--font-script); font-size: clamp(2rem, 1.6rem + 1.2vw, 2.6rem); color: #8f5a3a; line-height: 1; padding: .1em .15em; }
+
+@media (min-width: 900px) {
+  /* a composed column so the curtains can stay about 30% closed on each side */
+  .curtain__copy p { max-width: 34ch; margin-inline: auto; text-wrap: balance; }
+  .curtain__ctas { gap: .75rem; }
+}

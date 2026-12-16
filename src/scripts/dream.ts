@@ -151,27 +151,29 @@ export function initDream() {
   /* ---------------- Act VII · curtain call ----------------
      The stage holds while full velvet panels part slowly from the centre to their natural place
      (further out on narrow screens, so they always clear the words); only then does the text appear. */
+  /* The flat velvet panels part with the same movement as before, but stop only partly open.
+     Desktop: each panel covers about 30% of the width, and the opening hugs the words so it never feels too wide.
+     Phones and small tablets: the velvet stays fuller and the words layer over it on a soft shadow. */
   const curtainCopy = document.querySelector<HTMLElement>('.curtain__copy');
-  const W = (el: Element) => (el as HTMLElement).offsetWidth;
-  const clearX = (el: Element, side: 1 | -1) => {
-    const box = curtainCopy?.getBoundingClientRect();
-    const h2 = curtainCopy?.querySelector('h2')?.getBoundingClientRect();
-    if (!box || !h2) return 0;
-    const left = Math.min(h2.left, box.left + (box.width - h2.width) / 2), right = window.innerWidth - left;
-    const edge = W(el) * 0.58; // widest reach of the drape across the text's height band
-    const room = side < 0 ? left - 24 - edge : window.innerWidth - right - 24 - edge;
-    return room >= 0 ? 0 : side < 0 ? room : -room;
+  const textWidth = () => {
+    if (!curtainCopy) return 0;
+    let w = 0;
+    const range = document.createRange();
+    curtainCopy.querySelectorAll('h2, p').forEach((el) => { range.selectNodeContents(el); w = Math.max(w, range.getBoundingClientRect().width); });
+    const ctas = curtainCopy.querySelector('.curtain__ctas');
+    if (ctas) { const k = Array.from(ctas.children).map((c) => c.getBoundingClientRect()); if (k.length) w = Math.max(w, Math.max(...k.map((r) => r.right)) - Math.min(...k.map((r) => r.left))); }
+    return w;
   };
-    const ct = gsap.timeline({ scrollTrigger: { trigger: '.curtain__stage', start: 'top top', end: small ? '+=80%' : '+=110%', pin: true, scrub: 1.4, invalidateOnRefresh: true, anticipatePin: 1 } });
-  // closed flat panels draw apart, gathering (compressing) toward each side, then hand over to the full drapes
-  const flatEnd = (el: Element) => gsap.utils.clamp(0.12, 1, (W(el) * 0.5) / (window.innerWidth * 0.505));
-  ct.set('.velvet', { opacity: 0 }, 0)
-    .fromTo('.drape--left', { scaleX: 1, x: 0 }, { scaleX: (_i: number) => flatEnd(document.querySelector('.velvet--left')!), x: 0, ease: 'power1.inOut', duration: 1 }, 0.12)
-    .fromTo('.drape--right', { scaleX: 1, x: 0 }, { scaleX: (_i: number) => flatEnd(document.querySelector('.velvet--right')!), x: 0, ease: 'power1.inOut', duration: 1 }, 0.12)
-    .fromTo('.velvet--left', { x: (_i: number, el: Element) => clearX(el, -1) }, { x: (_i: number, el: Element) => clearX(el, -1), duration: 0.01 }, 0.12)
-    .fromTo('.velvet--right', { x: (_i: number, el: Element) => clearX(el, 1) }, { x: (_i: number, el: Element) => clearX(el, 1), duration: 0.01 }, 0.12)
-    .to('.velvet', { opacity: 1, ease: 'sine.inOut', duration: 0.42 }, 0.7)
-    .to('.drape', { opacity: 0, ease: 'sine.in', duration: 0.36 }, 0.82)
+  const panelCover = () => {
+    const vw = window.innerWidth;
+    if (vw < 900) return vw * (vw < 600 ? 0.3 : 0.26); // fuller velvet; the words sit over it
+    const fit = (vw - textWidth() - 48) / 2; // the opening just clears the words
+    return gsap.utils.clamp(vw * 0.24, vw * 0.34, fit);
+  };
+  const endScale = () => panelCover() / (window.innerWidth * 0.505);
+  const ct = gsap.timeline({ scrollTrigger: { trigger: '.curtain__stage', start: 'top top', end: small ? '+=80%' : '+=110%', pin: true, scrub: 1.4, invalidateOnRefresh: true, anticipatePin: 1 } });
+  ct.fromTo('.drape--left', { scaleX: 1, x: 0 }, { scaleX: endScale, x: 0, ease: 'power1.inOut', duration: 1 }, 0.12)
+    .fromTo('.drape--right', { scaleX: 1, x: 0 }, { scaleX: endScale, x: 0, ease: 'power1.inOut', duration: 1 }, 0.12)
     .fromTo('.curtain__glow', { opacity: 0.1, scale: 0.6 }, { opacity: 1, scale: 1, ease: 'none', duration: 1 }, 0.12)
     .fromTo('.curtain__copy', { opacity: 0, y: 24 }, { opacity: 1, y: 0, ease: 'power2.out', duration: 0.3 }, 1.14)
     .to({}, { duration: 0.15 });
