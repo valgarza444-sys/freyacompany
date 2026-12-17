@@ -1,6 +1,6 @@
 ---
 title: "Candlelit Centerpiece"
-category: "Tablescape"
+category: "Tablescape · Venue Showcase"
 cover: /images/portfolio/candlelit-centerpiece.webp
 alt: "Ivory hydrangeas, roses and flameless candles on black lace"
 width: 1000

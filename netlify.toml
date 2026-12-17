@@ -41,3 +41,16 @@
   for = "/_astro/*"
   [headers.values]
     Cache-Control = "public, max-age=31536000, immutable"
+
+# Old realtor page address (renamed Dec 2026) — keep old links and search results working
+[[redirects]]
+  from = "/realtor-homebuilder-decor/*"
+  to = "/realtor-decor/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/realtor-homebuilder-decor"
+  to = "/realtor-decor/"
+  status = 301
+  force = true

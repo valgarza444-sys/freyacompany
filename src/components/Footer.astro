@@ -1,7 +1,7 @@
 ---
 import site from '../data/site.json';
 const ig = site.social.instagram;
-const year = 2026;
+const year = new Date().getFullYear();
 ---
 
 <footer class="site-footer">
@@ -16,7 +16,7 @@ const year = 2026;
       <ul>
         <li><a href="/services/">Services</a></li>
         <li><a href="/business-events/">Corporate</a></li>
-        <li><a href="/realtor-homebuilder-decor/">Realtors</a></li>
+        <li><a href="/realtor-decor/">Realtors</a></li>
         <li><a href="/portfolio/">Portfolio</a></li>
         <li><a href="/about/">About</a></li>
         <li><a href={site.cta.href}>{site.cta.label}</a></li>
@@ -34,7 +34,9 @@ const year = 2026;
   </div>
 
   <div class="wrap footer-bottom">
-    <span>© {year} {site.name}. All rights reserved.</span>
+    <span>© <span data-year>{year}</span> {site.name}. All rights reserved.</span>
     <span>{site.serviceArea}</span>
   </div>
 </footer>
+
+<script is:inline>document.querySelectorAll("[data-year]").forEach(function(e){e.textContent=new Date().getFullYear()});</script>

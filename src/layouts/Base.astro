@@ -13,9 +13,10 @@ interface Props {
   title?: string;
   description?: string;
   image?: string;
+  noindex?: boolean;
 }
 
-const { title, description = site.description, image = '/images/share-preview.jpg' } = Astro.props;
+const { title, description = site.description, image = '/images/share-preview.jpg', noindex = false } = Astro.props;
 const pageTitle = title ? `${title} — ${site.name}` : `${site.name} — ${site.tagline}`;
 const canonical = new URL(Astro.url.pathname, Astro.site ?? Astro.url).toString();
 // Netlify sets CONTEXT at build time: 'production' for the live site, 'deploy-preview' or 'branch-deploy' for staging links.
@@ -35,7 +36,7 @@ const ogImage = new URL(image, Astro.site ?? Astro.url).toString();
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="icon" type="image/png" href="/favicon.png" />
     <title>{pageTitle}</title>
-    {PREVIEW && <meta name="robots" content="noindex, nofollow" />}
+    {PREVIEW ? <meta name="robots" content="noindex, nofollow" /> : noindex && <meta name="robots" content="noindex" />}
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
 
