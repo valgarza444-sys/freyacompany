@@ -1,9 +1,9 @@
 ---
-title: Realtor & Homebuilder Décor
-summary: Closing-day HOME displays, branded balloon stacks, open house displays and model home event décor.
+title: Realtor Décor
+summary: Closing-day HOME displays, branded balloon stacks and open house displays.
 icon: "⌂"
-page: /realtor-homebuilder-decor/
+page: /realtor-decor/
 order: 2
 ---
 
-[See realtor and homebuilder options](/realtor-homebuilder-decor/).
+[Explore Realtor services](/realtor-decor/).
