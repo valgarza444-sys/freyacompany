@@ -76,7 +76,7 @@ function check_(d) {
   if (!r.name || !r.brokerage) return { error: 'Missing name or brokerage' };
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(r.email)) return { error: 'Invalid email' };
   if (!(Number.isInteger(r.homes) && r.homes >= 1 && r.homes <= CFG.maxHomes)) return { error: 'Invalid HOME quantity' };
-  if (!(Number.isInteger(r.stacks) && r.stacks >= 0 && r.stacks <= r.homes)) return { error: 'More stacks than HOME installations' };
+  if (!(Number.isInteger(r.stacks) && r.stacks >= 0 && r.stacks <= r.homes)) return { error: 'More stacks than Signature HOME Displays' };
   if (isNaN(r.at) || r.at > CFG.deadline || r.at > new Date(Date.now() + 5 * 60e3)) return { error: 'Outside the promotion window' };
   r.total = r.homes * CFG.price.home + r.stacks * CFG.price.stack;
   if (Number(d.total) !== r.total) return { error: 'Total did not match the promotional prices' };
@@ -88,8 +88,8 @@ function check_(d) {
 const money_ = n => '$' + Number(n).toLocaleString('en-US');
 const esc_ = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const when_ = d => Utilities.formatDate(d, CFG.tz, "EEEE, MMMM d 'at' h:mm a") + ' Central Time';
-const lines_ = r => [['Signature HOME installation × ' + r.homes, r.homes * CFG.price.home]]
-  .concat(r.stacks ? [['Personalized branded balloon stack × ' + r.stacks, r.stacks * CFG.price.stack]] : []);
+const lines_ = r => [['Signature HOME Display × ' + r.homes, r.homes * CFG.price.home]]
+  .concat(r.stacks ? [['Personalized balloon stack (optional upgrade) × ' + r.stacks, r.stacks * CFG.price.stack]] : []);
 
 function emailCustomer_(r) {
   const first = esc_(r.name.split(/\s+/)[0]);
@@ -101,10 +101,10 @@ function emailCustomer_(r) {
     '<div style="max-width:560px;margin:0 auto;background:#fff9f0;border:1px solid #e3d5bb;padding:28px">' +
     '<p style="font-size:13px;letter-spacing:.18em;margin:0 0 18px;color:#b89a5e">FREYA &amp; COMPANY</p>' +
     (r.test ? '<p style="font-family:Arial,sans-serif;font-size:14px;background:#1c1a17;color:#fff9f0;padding:10px 14px;margin:0 0 16px">TEST RESERVATION from a preview link. Nothing is booked and no payment is expected.</p>' : '') +
-    '<h1 style="font-weight:600;font-size:28px;margin:0 0 10px">Your HOME reservation</h1>' +
-    '<p style="' + p + '">Thank you, ' + first + '. We\'ve received your reservation for the 2027 HOME promotion.</p>' +
+    '<h1 style="font-weight:600;font-size:28px;margin:0 0 10px">Your HOME reservation request</h1>' +
+    '<p style="' + p + '">Thank you, ' + first + '. I\'ve received your reservation request for the 2027 Signature HOME Display promotion.</p>' +
     '<p style="' + p + ';background:#f3e6cf;padding:12px 14px;margin:18px 0"><b>Payment has not been verified yet.</b> ' +
-    'Your reservation is confirmed only after we receive and verify your Zelle payment. Please pay by <b>' + when_(r.due) + '</b>.</p>' +
+    'Your reservation is confirmed once I receive and verify your Zelle payment. Please pay by <b>' + when_(r.due) + '</b>.</p>' +
     '<p style="' + p + ';margin:0;color:#6a635a;font-size:13px">Booking reference</p>' +
     '<p style="font-size:26px;font-weight:600;letter-spacing:.06em;margin:0 0 14px">' + esc_(r.ref) + '</p>' +
     '<table width="100%" style="' + p + ';border-collapse:collapse">' + rows + '</table>' +
@@ -114,16 +114,17 @@ function emailCustomer_(r) {
     '<li>Open Zelle in your mobile banking app and scan this QR code, or enter the recipient\'s phone number manually: <b>' + esc_(r.zelle.name) + '</b> (' + esc_(r.zelle.contact) + ').</li>' +
     '<li>Send exactly <b>' + money_(r.total) + '</b>.</li>' +
     '<li>Put <b>' + esc_(r.ref) + '</b> in the Zelle memo.</li>' +
-    '<li>Pay within 48 hours, by <b>' + when_(r.due) + '</b>. Unpaid reservations are released after that.</li></ol>' +
-    '<p style="' + p + '">Once we\'ve verified your payment, we\'ll email you to confirm your reservation. No dates, addresses or colors are needed until you schedule.</p>' +
-    '<p style="' + p + '">Once your payment is confirmed, you may schedule your Signature HOME Display for any available date through ' + CFG.expiration + '. <b>The promotional rate expires ' + CFG.expiration + '.</b> Any unused prepaid amount remains available as a credit toward future services at then-current pricing.</p>' +
+    '<li>Full payment is due within 48 hours of submitting your reservation request, or by December 31, 2026, at 11:59 PM Central Time, whichever comes first. For this reservation, that\'s <b>' + when_(r.due) + '</b>. Unpaid reservations are released after that.</li></ol>' +
+    '<p style="' + p + '">Once I\'ve verified your payment, I\'ll email you to confirm your reservation. No dates, addresses or colors are needed until you schedule.</p>' +
+    '<p style="' + p + '">Once your payment is confirmed, you may schedule your Signature HOME Display for any available date through ' + CFG.expiration + '. Please request each installation at least 7 days in advance. <b>The promotional rate expires ' + CFG.expiration + '.</b> Any unused prepaid amount remains available as a credit toward future services at then-current pricing.</p>' +
     '<p style="' + p + ';font-size:13px;color:#6a635a">Promotional terms: <a href="' + r.pageUrl + '#terms" style="color:#b89a5e">' + r.pageUrl + '#terms</a><br>Questions? Just reply to this email.</p>' +
     '</div></div>';
-  const text = 'Your HOME reservation ' + r.ref + '\n\nPAYMENT HAS NOT BEEN VERIFIED YET. Your reservation is confirmed only after we receive and verify your Zelle payment.\n\n' +
+  const text = 'Your HOME reservation request ' + r.ref + '\n\nThank you, ' + r.name.split(/\s+/)[0] + '. I\'ve received your reservation request for the 2027 Signature HOME Display promotion.\n\nPAYMENT HAS NOT BEEN VERIFIED YET. Your reservation is confirmed once I receive and verify your Zelle payment. Please pay by ' + when_(r.due) + '.\n\n' +
     lines_(r).map(l => l[0] + ': ' + money_(l[1])).join('\n') + '\nTotal due (includes applicable sales tax): ' + money_(r.total) +
-    '\n\nOpen Zelle in your mobile banking app and scan the QR code, or enter the recipient\'s phone number manually: ' + r.zelle.name + ' (' + r.zelle.contact + '). Memo: ' + r.ref + '. Pay within 48 hours, by ' + when_(r.due) + '. Unpaid reservations are released after that.' +
-    '\n\nOnce your payment is confirmed, you may schedule your Signature HOME Display for any available date through ' + CFG.expiration + '. The promotional rate expires ' + CFG.expiration + '. Any unused prepaid amount remains available as a credit toward future services at then-current pricing.\nTerms: ' + r.pageUrl + '#terms';
-  MailApp.sendEmail({ to: r.email, replyTo: CFG.notify, name: 'Freya & Company', subject: (r.test ? '[TEST] ' : '') + 'Your HOME reservation ' + r.ref + ' — payment not yet verified', htmlBody: html, body: text });
+    '\n\nOpen Zelle in your mobile banking app and scan the QR code, or enter the recipient\'s phone number manually: ' + r.zelle.name + ' (' + r.zelle.contact + '). Memo: ' + r.ref + '. Full payment is due within 48 hours of submitting your reservation request, or by December 31, 2026, at 11:59 PM Central Time, whichever comes first. For this reservation, that\'s ' + when_(r.due) + '. Unpaid reservations are released after that.' +
+    '\n\nOnce I\'ve verified your payment, I\'ll email you to confirm your reservation. No dates, addresses or colors are needed until you schedule.' +
+    '\n\nOnce your payment is confirmed, you may schedule your Signature HOME Display for any available date through ' + CFG.expiration + '. Please request each installation at least 7 days in advance. The promotional rate expires ' + CFG.expiration + '. Any unused prepaid amount remains available as a credit toward future services at then-current pricing.\nTerms: ' + r.pageUrl + '#terms';
+  MailApp.sendEmail({ to: r.email, replyTo: CFG.notify, name: 'Freya & Company', subject: (r.test ? '[TEST] ' : '') + 'Your HOME reservation request ' + r.ref + ' — payment not yet verified', htmlBody: html, body: text });
 }
 
 function emailValerie_(r, ids, emailed) {
@@ -143,12 +144,12 @@ function emailValerie_(r, ids, emailed) {
       r.name + ' (' + r.brokerage + ')',
       r.email + ' | ' + r.phone,
       '',
-      r.homes + ' HOME installation' + (r.homes > 1 ? 's' : '') + (r.stacks ? ', ' + r.stacks + ' branded stack' + (r.stacks > 1 ? 's' : '') : '') + ' · Total ' + money_(r.total),
+      r.homes + ' Signature HOME Display' + (r.homes > 1 ? 's' : '') + (r.stacks ? ', ' + r.stacks + ' personalized stack' + (r.stacks > 1 ? 's' : '') : '') + ' · Total ' + money_(r.total),
       'Zelle due by ' + when_(r.due),
       emailed ? 'The customer was emailed their summary and Zelle instructions.' : 'The customer email did NOT send. Please send them the Zelle instructions.',
       '',
       r.test ? 'Test only: nothing to add in Freya HQ.' : ids.length ? 'Added to Client Inquiries as Retainer Pending: ' + ids.join(', ') :
-        'To add in Freya HQ (+ New inquiry), one per installation:\n' + per.join('\n') +
+        'To add in Freya HQ (+ New inquiry), one per Signature HOME Display:\n' + per.join('\n') +
         '\n  Client: ' + r.name + ' (' + r.brokerage + ') · Contact: ' + r.email + ' | ' + r.phone + ' · Channel: Website — Reserve HOME' +
         '\n  Status: Retainer Pending · Payment due + Next follow-up: ' + dueDate +
         '\n  Notes: start with "Booking ref ' + r.ref + ' · Installation 1 of ' + r.homes + '" (2 of, 3 of…)',
