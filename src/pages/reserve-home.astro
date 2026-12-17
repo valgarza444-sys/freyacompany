@@ -105,7 +105,7 @@ const cfg = JSON.stringify({
         <p class="rh-sub">Thank you, <span id="d-name"></span>.</p>
         <p class="rh-lab">Your booking reference</p>
         <p class="rh-ref" id="d-ref"></p>
-        <div class="rh-pend"><b>Payment has not been verified yet.</b> Your reservation is confirmed only after we receive and verify your Zelle payment. Please pay by <b id="d-due"></b>.</div>
+        <div class="rh-pend"><b>Payment has not been verified yet.</b> Your reservation is confirmed once I receive and verify your Zelle payment. Please pay by <b id="d-due"></b>.</div>
         <table class="rh-sum"><tbody id="d-sum"></tbody></table>
         <div class="rh-zelle">
           <div class="rh-qr" id="d-qr">Zelle QR code</div>
@@ -247,7 +247,7 @@ const cfg = JSON.stringify({
       $('d-ref').textContent = o.ref; $('d-ref2').textContent = o.ref; $('d-due').textContent = due; $('d-due2').textContent = due; $('d-amt').textContent = usd(o.total);
       const tb = $('d-sum'); tb.textContent = '';
       const rows = [[`Signature HOME Display × ${o.homes}`, usd(o.homes * C.home)]];
-      if (o.stacks) rows.push([`Personalized balloon stack × ${o.stacks}`, usd(o.stacks * C.stack)]);
+      if (o.stacks) rows.push([`Personalized balloon stack (optional upgrade) × ${o.stacks}`, usd(o.stacks * C.stack)]);
       rows.push(['Total due (includes applicable sales tax)', usd(o.total)]);
       rows.push(['Payment due', due]);
       rows.forEach(([a, b], i) => { const tr = tb.insertRow(); if (i === rows.length - 1) tr.className = 't'; tr.insertCell().textContent = a; tr.insertCell().textContent = b; });

@@ -16,11 +16,6 @@ const ig = site.social.instagram;
         <h1>{about?.data.title}</h1>
         <div class="ornament" style="justify-content:flex-start;"><b>◆</b></div>
         {about?.data.intro && <p style="font-family:var(--font-display); font-size:1.4rem; font-style:italic; color:var(--ink);">{about.data.intro}</p>}
-        <div class="prose" style="color:var(--muted);"><Content /></div>
-        <p style="margin-top:2rem; display:flex; gap:1rem; flex-wrap:wrap;">
-          <a class="btn btn--gold" href={site.cta.href}>{site.cta.label}</a>
-          {ig && <a class="btn btn--ghost" href={`https://instagram.com/${ig}`} target="_blank" rel="noopener">@{ig}</a>}
-        </p>
       </div>
       <div data-reveal="right">
         {about?.data.image === '/images/about-emblem.webp' ? (
@@ -33,6 +28,21 @@ const ig = site.social.instagram;
         ) : (
           <img src={about?.data.image ?? '/images/about.svg'} alt={site.name} style="width:100%; aspect-ratio:4/5; object-fit:cover; border:1px solid var(--line);" />
         )}
+      </div>
+    </div>
+  </section>
+  <section class="section founder">
+    <div class="wrap founder__grid">
+      <figure class="founder__photo" data-reveal="left">
+        <img src="/images/about/valerie-arranging-balloons.webp" srcset="/images/about/valerie-arranging-balloons-640.webp 640w, /images/about/valerie-arranging-balloons.webp 1086w" sizes="(min-width: 900px) 34vw, 86vw" alt="Valerie placing a silver starburst balloon on a blue, white and green organic balloon garland" width="1086" height="1448" loading="lazy" />
+        <figcaption><span class="founder__name">Valerie</span><span class="founder__role">Founder &amp; Creative Director</span></figcaption>
+      </figure>
+      <div data-reveal="right">
+        <div class="prose" style="color:var(--muted);"><Content /></div>
+        <p style="margin-top:2rem; display:flex; gap:1rem; flex-wrap:wrap;">
+          <a class="btn btn--gold" href={site.cta.href}>{site.cta.label}</a>
+          {ig && <a class="btn btn--ghost" href={`https://instagram.com/${ig}`} target="_blank" rel="noopener">@{ig}</a>}
+        </p>
       </div>
     </div>
   </section>
@@ -51,5 +61,16 @@ const ig = site.social.instagram;
     -webkit-mask: url(/images/about-emblem-gold.png) center / 100% 100% no-repeat; mask: url(/images/about-emblem-gold.png) center / 100% 100% no-repeat; mask-mode: luminance; }
   @keyframes emblemFloat { 0%, 100% { transform: translateY(0) rotate(-.4deg); } 50% { transform: translateY(-12px) rotate(.4deg); } }
   @keyframes emblemShimmer { 0% { background-position: 150% 0; } 45%, 100% { background-position: -50% 0; } }
+  /* #51 founder photograph: portrait, an arched top that echoes the site's arches, and a softly feathered base */
+  .founder { padding-top: 0; }
+  .founder__grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(2rem, 5vw, 4.5rem); align-items: center; }
+  .founder__photo { margin: 0; max-width: 460px; justify-self: center; width: 100%; }
+  .founder__photo img { display: block; width: 100%; height: auto; border-top-left-radius: 50% 22%; border-top-right-radius: 50% 22%;
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 3%, #000 97%, transparent), linear-gradient(to bottom, #000 95%, transparent); -webkit-mask-composite: source-in;
+    mask-image: linear-gradient(to right, transparent, #000 3%, #000 97%, transparent), linear-gradient(to bottom, #000 95%, transparent); mask-composite: intersect; }
+  .founder__photo figcaption { margin-top: .4rem; text-align: center; }
+  .founder__name { display: block; font-family: var(--font-script); font-size: clamp(2rem, 1.6rem + 1.2vw, 2.6rem); line-height: 1.1; color: #8f5a3a; padding: .1em .2em; }
+  .founder__role { display: block; font-size: .7rem; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); }
+  @media (max-width: 899px) { .founder__grid { grid-template-columns: minmax(0, 1fr); } .founder__photo { max-width: 360px; } }
   @media (prefers-reduced-motion: reduce) { .about-emblem__float, .about-emblem__shimmer { animation: none; } .about-emblem__shimmer { display: none; } }
 </style>
